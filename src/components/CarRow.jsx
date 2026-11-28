@@ -113,7 +113,7 @@ export default function CarRow({
                 </span>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-2 mt-0.5">
+            <div className="flex flex-wrap items-center gap-2 mt-1.5">
               <div
                 className="flex items-center gap-1"
                 title={`${riderIds.length} of ${car.seatsTotal} seats taken`}
