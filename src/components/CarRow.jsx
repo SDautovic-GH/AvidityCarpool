@@ -165,22 +165,29 @@ export default function CarRow({
           (!isReadOnly && !isMyDrive && isNeedsSub && canDrive && currentParent)) && (
           <div className="flex items-center gap-1.5 shrink-0 ml-auto">
             {!isReadOnly && !isNeedsSub && !isDrivingThisLeg && isMyKidGoing && !myKidCurrentCar && !isFull && (
-              <>
+              canRideBoth ? (
+                <>
+                  <button
+                    onClick={() => onJoinBoth(practice.id, car.driverParentId)}
+                    className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition whitespace-nowrap"
+                  >
+                    Ride Both Ways
+                  </button>
+                  <button
+                    onClick={() => onJoin(practice.id, leg, car.id)}
+                    className="px-4 py-1.5 rounded-full text-sm font-medium bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition whitespace-nowrap"
+                  >
+                    {leg === 'to' ? 'To Only' : 'From Only'}
+                  </button>
+                </>
+              ) : (
                 <button
                   onClick={() => onJoin(practice.id, leg, car.id)}
                   className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition whitespace-nowrap"
                 >
-                  {leg === 'to' ? 'Join To' : 'Join From'}
+                  {leg === 'to' ? 'Ride To' : 'Ride From'}
                 </button>
-                {canRideBoth && (
-                  <button
-                    onClick={() => onJoinBoth(practice.id, car.driverParentId)}
-                    className="px-4 py-1.5 rounded-full text-sm font-medium bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition whitespace-nowrap"
-                  >
-                    Both Ways
-                  </button>
-                )}
-              </>
+              )
             )}
 
             {!isReadOnly && !isMyDrive && isNeedsSub && canDrive && currentParent && (

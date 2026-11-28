@@ -116,10 +116,12 @@ export default function UserGuideModal({ isAdmin = false, onClose }) {
                     <strong className="text-slate-100">Out</strong>. This updates headcounts and frees their seat immediately.
                   </li>
                   <li>
-                    <strong className="text-slate-100">Joining a car:</strong> Tap{' '}
-                    <strong className="text-slate-100">Join To</strong> /{' '}
-                    <strong className="text-slate-100">Join From</strong> on a car with open seats (or{' '}
-                    <strong className="text-slate-100">Both Ways</strong> when available). Tap{' '}
+                    <strong className="text-slate-100">Claiming a ride:</strong> Tap{' '}
+                    <strong className="text-slate-100">Ride Both Ways</strong> when open seats are available both ways, or{' '}
+                    <strong className="text-slate-100">To Only</strong> /{' '}
+                    <strong className="text-slate-100">From Only</strong> (or{' '}
+                    <strong className="text-slate-100">Ride To</strong> /{' '}
+                    <strong className="text-slate-100">Ride From</strong>) for one direction. Tap{' '}
                     <strong className="text-slate-100">×</strong> next to your player&apos;s name to leave a car.
                   </li>
                   <li>
