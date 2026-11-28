@@ -404,7 +404,7 @@ export default function PracticeCard({
   const notesList = getPracticeNotes(practice);
 
   const adminPracticeActions = isAdmin ? (
-    <div className="flex items-center gap-0.5 shrink-0 -mr-1.5 -my-1">
+    <div className="flex items-center gap-0.5 shrink-0 -mr-1.5 -my-0.5">
       <button
         onClick={() => {
           setPracticeDraft({
@@ -417,7 +417,7 @@ export default function PracticeCard({
           });
           setEditingPractice((v) => !v);
         }}
-        className="p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-full text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition"
+        className="w-7 h-7 flex items-center justify-center rounded-full text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition"
         title="Edit / reschedule practice"
       >
         <Pencil className="w-3.5 h-3.5" />
@@ -432,7 +432,7 @@ export default function PracticeCard({
             onDeletePractice?.(practice.id);
           }
         }}
-        className="p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-full text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
+        className="w-7 h-7 flex items-center justify-center rounded-full text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
         title="Remove practice"
       >
         <Trash2 className="w-3.5 h-3.5" />
@@ -446,7 +446,7 @@ export default function PracticeCard({
         isFirstUpcoming && !isCancelled ? 'border-blue-500/55' : 'border-slate-700/80'
       } pt-3.5 px-3.5 sm:pt-4 sm:px-4 pb-0 space-y-3 min-w-0 overflow-hidden`}
     >
-      <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-start gap-3 min-w-0">
+      <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-start gap-2.5 min-w-0">
           <div
             className={`relative w-11 h-11 rounded-xl ${
               isSatisfied
@@ -479,18 +479,18 @@ export default function PracticeCard({
           </div>
 
           <div className="min-w-0 flex-1">
-            <div className="flex items-start justify-between gap-2 min-w-0">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+            <div className="flex items-start justify-between gap-1.5 min-w-0">
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 min-w-0">
                 <span className="font-bold text-lg leading-tight text-slate-100">
                   {fullDay}
                 </span>
                 {timingLabel && !isCancelled && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider leading-tight bg-blue-600 text-white">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider leading-tight bg-blue-600 text-white whitespace-nowrap">
                     {timingLabel}
                   </span>
                 )}
                 {isSatisfied && hasAnyCarpool && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-tight bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold leading-tight bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 whitespace-nowrap">
                     All Set
                   </span>
                 )}
