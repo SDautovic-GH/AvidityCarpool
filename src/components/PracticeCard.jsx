@@ -666,18 +666,20 @@ export default function PracticeCard({
         </form>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
+      <div className="flex items-center justify-between gap-2 min-w-0">
         <a
           href={getMapUrl(practice.location, practice.address)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:underline"
+          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:underline min-w-0 leading-snug"
         >
           <MapPin className="w-3.5 h-3.5 shrink-0" />
-          <span>{practice.location}</span>
-          <span className="text-slate-400 font-normal">↗</span>
+          <span className="break-words">
+            {(practice.location || '').replace(/^DIS\s*\((.+)\)$/i, '$1')}
+          </span>
+          <span className="text-slate-400 font-normal shrink-0">↗</span>
         </a>
-        <div className="flex flex-wrap items-center gap-2 shrink-0 ml-auto">
+        <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
           {!isCancelled && driveFlagText && (
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-100">
               {driveFlagText}

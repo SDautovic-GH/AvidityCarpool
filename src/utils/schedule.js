@@ -6,7 +6,7 @@ export const DEFAULT_FACILITIES = [
   },
   {
     key: 'dis',
-    name: 'DIS (Danvers Indoor Sports)',
+    name: 'Danvers Indoor Sports',
     address: '150R Andover St, Danvers, MA 01923',
   },
 ];
@@ -121,7 +121,7 @@ export function generateSeasonPractices(startDate, endDate) {
         id: isoDate,
         isoDate,
         timeLabel: isSunday ? '5:00 – 7:00 PM' : '7:15 – 9:15 PM',
-        location: isSunday ? 'DIS (Danvers Indoor Sports)' : "St. John's Prep",
+        location: isSunday ? 'Danvers Indoor Sports' : "St. John's Prep",
         address: isSunday ? '150R Andover St, Danvers, MA 01923' : '72 Spring St, Danvers, MA 01923',
         status: 'scheduled',
         absentPlayerIds: [],
