@@ -82,6 +82,9 @@ export default function CarRow({
   const otherRiders = sortedRiderIds
     .filter((id) => id !== myPlayerId && !myGuestIds.includes(id))
     .map((id) => (isGuestId(id) ? `${getPlayerName(id)} (Guest)` : getPlayerName(id)));
+  const legLabel = leg === 'to' ? 'To Practice' : 'From Practice';
+  const confirmRemoveRider = (riderName) =>
+    window.confirm(`Remove ${riderName} from ${car.driverName}'s car (${legLabel})?`);
 
   return (
     <div
@@ -237,7 +240,10 @@ export default function CarRow({
                       </span>
                     )}
                     <button
-                      onClick={() => onAdminRemoveRider(practice.id, leg, car.id, pid)}
+                      onClick={() => {
+                        if (!confirmRemoveRider(getPlayerName(pid))) return;
+                        onAdminRemoveRider(practice.id, leg, car.id, pid);
+                      }}
                       title="Remove rider"
                       className="px-1.5 py-0.5 rounded-full hover:bg-slate-700/60 hover:opacity-80 font-bold"
                     >
@@ -261,7 +267,10 @@ export default function CarRow({
                   {getPlayerName(myPlayerId)}
                   {!isReadOnly && !isMyDrive && (
                     <button
-                      onClick={() => onLeave(practice.id, leg, car.id)}
+                      onClick={() => {
+                        if (!confirmRemoveRider(getPlayerName(myPlayerId))) return;
+                        onLeave(practice.id, leg, car.id);
+                      }}
                       title="Leave car"
                       className="px-1.5 py-0.5 rounded-full hover:bg-blue-500/20 hover:opacity-80 font-bold"
                     >
@@ -281,7 +290,10 @@ export default function CarRow({
                   </span>
                   {!isReadOnly && (
                     <button
-                      onClick={() => onLeave(practice.id, leg, car.id, gid)}
+                      onClick={() => {
+                        if (!confirmRemoveRider(getPlayerName(gid))) return;
+                        onLeave(practice.id, leg, car.id, gid);
+                      }}
                       title="Remove guest from car"
                       className="px-1.5 py-0.5 rounded-full hover:bg-slate-700/60 hover:opacity-80 font-bold"
                     >
