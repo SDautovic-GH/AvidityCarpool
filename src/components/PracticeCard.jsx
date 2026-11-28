@@ -404,7 +404,7 @@ export default function PracticeCard({
   const notesList = getPracticeNotes(practice);
 
   const adminPracticeActions = isAdmin ? (
-    <div className="flex items-center gap-1 shrink-0">
+    <div className="flex items-center gap-0.5 shrink-0 -mr-1.5 -my-1">
       <button
         onClick={() => {
           setPracticeDraft({
@@ -417,7 +417,7 @@ export default function PracticeCard({
           });
           setEditingPractice((v) => !v);
         }}
-        className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition"
+        className="p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-full text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition"
         title="Edit / reschedule practice"
       >
         <Pencil className="w-3.5 h-3.5" />
@@ -432,7 +432,7 @@ export default function PracticeCard({
             onDeletePractice?.(practice.id);
           }
         }}
-        className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
+        className="p-1.5 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-full text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
         title="Remove practice"
       >
         <Trash2 className="w-3.5 h-3.5" />
@@ -446,54 +446,56 @@ export default function PracticeCard({
         isFirstUpcoming && !isCancelled ? 'border-blue-500/55' : 'border-slate-700/80'
       } pt-3.5 px-3.5 sm:pt-4 sm:px-4 pb-0 space-y-3 min-w-0 overflow-hidden`}
     >
-      <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-center justify-between gap-2 min-w-0">
-          <div className="flex items-center gap-3 min-w-0 flex-1">
-            <div
-              className={`relative w-11 h-11 rounded-xl ${
+      <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-start gap-3 min-w-0">
+          <div
+            className={`relative w-11 h-11 rounded-xl ${
+              isSatisfied
+                ? 'bg-emerald-500/15 border border-emerald-500/30'
+                : isFirstUpcoming && !isCancelled
+                  ? 'bg-blue-500/15 border border-blue-500/30'
+                  : 'bg-slate-950 border border-slate-800/80'
+            } flex flex-col items-center justify-center shrink-0`}
+          >
+            <span
+              className={`text-[10px] font-bold uppercase tracking-wider leading-none ${
                 isSatisfied
-                  ? 'bg-emerald-500/15 border border-emerald-500/30'
+                  ? 'text-emerald-400'
                   : isFirstUpcoming && !isCancelled
-                    ? 'bg-blue-500/15 border border-blue-500/30'
-                    : 'bg-slate-950 border border-slate-800/80'
-              } flex flex-col items-center justify-center shrink-0`}
+                    ? 'text-blue-400'
+                    : 'text-slate-400'
+              }`}
             >
+              {month}
+            </span>
+            <span className="text-lg font-extrabold leading-tight mt-0.5">{dateNum}</span>
+            {isSatisfied && (
               <span
-                className={`text-[10px] font-bold uppercase tracking-wider leading-none ${
-                  isSatisfied
-                    ? 'text-emerald-400'
-                    : isFirstUpcoming && !isCancelled
-                      ? 'text-blue-400'
-                      : 'text-slate-400'
-                }`}
+                className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center"
+                title={hasAnyCarpool ? 'Carpool covered' : 'No carpool needed'}
               >
-                {month}
+                <Check className="w-2.5 h-2.5" strokeWidth={3.5} />
               </span>
-              <span className="text-lg font-extrabold leading-tight mt-0.5">{dateNum}</span>
-              {isSatisfied && (
-                <span
-                  className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center"
-                  title={hasAnyCarpool ? "Carpool covered" : "No carpool needed"}
-                >
-                  <Check className="w-2.5 h-2.5" strokeWidth={3.5} />
-                </span>
-              )}
-            </div>
+            )}
+          </div>
 
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 min-w-0">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-start justify-between gap-2 min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
                 <span className="font-bold text-lg leading-tight text-slate-100">
                   {fullDay}
                 </span>
                 {timingLabel && !isCancelled && (
-                  <span className="self-center px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-600 text-white">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider leading-tight bg-blue-600 text-white">
                     {timingLabel}
                   </span>
                 )}
-                {isSatisfied && (
-                  <span className="text-[13px] font-semibold leading-none text-emerald-400">All Set</span>
+                {isSatisfied && hasAnyCarpool && (
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-tight bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+                    All Set
+                  </span>
                 )}
                 {hasAnySub && (
-                  <span className="self-center inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold leading-tight bg-amber-500/20 text-amber-300 border border-amber-500/40">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                     {subTo && subFrom
                       ? 'Needs Sub (Both)'
@@ -503,7 +505,7 @@ export default function PracticeCard({
                   </span>
                 )}
                 {!isCancelled && carpoolMode !== 'both' && (
-                  <span className="self-center px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-tight bg-slate-800 text-slate-300 border border-slate-700">
                     {carpoolMode === 'from_only'
                       ? 'Carpool From Only'
                       : carpoolMode === 'to_only'
@@ -512,13 +514,13 @@ export default function PracticeCard({
                   </span>
                 )}
               </div>
-              <div className="text-[13px] text-slate-400 mt-0.5 whitespace-nowrap">
-                {practice.timeLabel}
-                {!isCancelled && ` • ${goingCount}/${players.length} going`}
-              </div>
+              {adminPracticeActions}
+            </div>
+            <div className="text-[13px] text-slate-400 mt-1">
+              {practice.timeLabel}
+              {!isCancelled && ` • ${goingCount}/${players.length} going`}
             </div>
           </div>
-          {adminPracticeActions}
       </div>
 
       {!isCancelled && myPlayer && (
@@ -735,12 +737,8 @@ export default function PracticeCard({
         </div>
       )}
 
-      {!isCancelled && (
-        !hasAnyCarpool ? (
-          <div className="rounded-xl bg-slate-950/55 border border-slate-800/80 px-3.5 py-2.5 text-[13px] text-slate-400">
-            No carpool needed for this practice.
-          </div>
-        ) : toEnabled && fromEnabled ? (
+      {!isCancelled && hasAnyCarpool && (
+        toEnabled && fromEnabled ? (
           showConsolidated || isBothEmpty ? (
             <div className={`-mx-3.5 sm:mx-0 ${!addingGuest ? 'mb-0! sm:mb-3!' : ''}`}>
               <div
