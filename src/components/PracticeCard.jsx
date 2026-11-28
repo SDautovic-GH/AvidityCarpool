@@ -446,8 +446,8 @@ export default function PracticeCard({
         isFirstUpcoming && !isCancelled ? 'border-blue-500/55' : 'border-slate-700/80'
       } pt-3.5 px-3.5 sm:pt-4 sm:px-4 pb-0 space-y-3 min-w-0 overflow-hidden`}
     >
-      <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-start justify-between gap-2 min-w-0">
-          <div className="flex items-start gap-3 min-w-0 flex-1">
+      <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-center justify-between gap-2 min-w-0">
+          <div className="flex items-center gap-3 min-w-0 flex-1">
             <div
               className={`relative w-11 h-11 rounded-xl ${
                 isSatisfied
@@ -480,20 +480,20 @@ export default function PracticeCard({
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 min-w-0">
                 <span className="font-bold text-lg leading-tight text-slate-100">
                   {fullDay}
                 </span>
                 {timingLabel && !isCancelled && (
-                  <span className="px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-600 text-white">
+                  <span className="self-center px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-600 text-white">
                     {timingLabel}
                   </span>
                 )}
                 {isSatisfied && (
-                  <span className="text-[13px] font-semibold text-emerald-400">All Set</span>
+                  <span className="text-[13px] font-semibold leading-none text-emerald-400">All Set</span>
                 )}
                 {hasAnySub && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  <span className="self-center inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                     {subTo && subFrom
                       ? 'Needs Sub (Both)'
@@ -503,7 +503,7 @@ export default function PracticeCard({
                   </span>
                 )}
                 {!isCancelled && carpoolMode !== 'both' && (
-                  <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                  <span className="self-center px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
                     {carpoolMode === 'from_only'
                       ? 'Carpool From Only'
                       : carpoolMode === 'to_only'
