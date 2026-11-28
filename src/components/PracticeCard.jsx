@@ -742,7 +742,7 @@ export default function PracticeCard({
           </div>
         ) : toEnabled && fromEnabled ? (
           showConsolidated || isBothEmpty ? (
-            <div className="-mx-3.5 sm:mx-0">
+            <div className={`-mx-3.5 sm:mx-0 ${!addingGuest ? 'mb-0! sm:mb-3!' : ''}`}>
               <div
                 className={`rounded-none sm:rounded-xl bg-slate-950/55 border-t sm:border overflow-hidden ${
                   showConsolidated && isSatisfied
@@ -758,7 +758,7 @@ export default function PracticeCard({
               </div>
             </div>
           ) : (
-            <div className="-mx-3.5 sm:mx-0 grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-4">
+            <div className={`-mx-3.5 sm:mx-0 grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-4 ${!addingGuest ? 'mb-0! sm:mb-3!' : ''}`}>
               <div
                 className={`rounded-none sm:rounded-xl bg-slate-950/55 border-y sm:border overflow-hidden ${
                   subTo
@@ -784,7 +784,7 @@ export default function PracticeCard({
             </div>
           )
         ) : (
-          <div className="-mx-3.5 sm:mx-0">
+          <div className={`-mx-3.5 sm:mx-0 ${!addingGuest ? 'mb-0! sm:mb-3!' : ''}`}>
             <div className="rounded-none sm:rounded-xl bg-slate-950/55 border-t sm:border border-slate-800/80 overflow-hidden">
               {renderLegBody(toEnabled ? 'to' : 'from')}
             </div>
@@ -900,11 +900,7 @@ export default function PracticeCard({
         </div>
       ) : null}
 
-      <div
-        className={`-mx-3.5 px-3.5 bg-slate-950/55 sm:mx-0 sm:px-0 sm:bg-transparent sm:pb-1 ${
-          !isCancelled && hasAnyCarpool && !addingGuest ? 'mt-0! sm:mt-3!' : ''
-        }`}
-      >
+      <div className="-mx-3.5 px-3.5 bg-slate-950/55 sm:mx-0 sm:px-0 sm:bg-transparent sm:pb-1">
         {editingNote ? (
           <form
             onSubmit={(e) => {
