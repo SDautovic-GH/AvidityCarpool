@@ -900,7 +900,11 @@ export default function PracticeCard({
         </div>
       ) : null}
 
-      <div className="-mx-3.5 px-3.5 bg-slate-950/55 sm:mx-0 sm:px-0 sm:bg-transparent sm:pb-1">
+      <div
+        className={`-mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:bg-transparent sm:pb-1 ${
+          !isCancelled && hasAnyCarpool ? 'bg-slate-950/55' : 'bg-transparent pb-1'
+        }`}
+      >
         {editingNote ? (
           <form
             onSubmit={(e) => {
