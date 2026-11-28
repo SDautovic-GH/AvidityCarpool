@@ -16,10 +16,12 @@ Concise operating guide and durable project knowledge for AI assistants working 
 - **Auth & Access Model:** Email + Password only (no passwordless email links). Global admins live in `admins/{lowercaseEmail}` (seeded in Firebase Console, non-writable from client). Season members live in `seasons/{seasonId}/parents/{lowercaseEmail}` so security rules do O(1) `exists(...)` checks without UID pre-provisioning.
 - **Data Integrity:** All carpool seat/driver mutations use Firestore `runTransaction` to prevent race conditions. Players (`players/`) and parents (`parents/`) are separate subcollections to support multiple parents per player and per-parent `canDrive` exclusion.
 - **Carpool Scoping & Guests:** Practice cards scope to players with `inCarpool === true` (falling back to Melrose parent address if unset) plus optional **Guest Riders** (`isGuest: true`, `G` badge), while the **Team** tab shows the full roster.
-- **Auto-Consolidated Round-Trip Cards:** When all going carpool riders are covered and every driver/rider pairing is identical on both legs (regardless of car count), `PracticeCard.jsx` collapses `→ TO PRACTICE` and `← FROM PRACTICE` into one `⇄ TO & FROM` section with a `To / From ▾` expand toggle.
+- **Auto-Consolidated Round-Trip Cards:** When all going carpool riders are covered and every driver/rider pairing is identical on both legs (regardless of car count), `PracticeCard.jsx` collapses `→ TO PRACTICE` and `← FROM PRACTICE` into one `⇄ TO & FROM` section with a `To / From ▾` expand toggle. Empty practices (`0` drivers on both legs) also collapse into a single `⇄ TO & FROM · Need a driver` box until a driver signs up.
 - **Copy & Status Conventions:**
   - Singular vs. plural unassigned callout: `Needs ride: <Name>` (1 rider) vs. `Need ride: <Name>, <Name>` (2+ riders).
   - Header badges: `All Set` (green check, including `No Carpool` practices) and `Needs Sub` (amber) when a driver requests a sub.
+  - Rider CTAs prioritize the 90% round-trip case: `Ride Both Ways` (primary blue) + `To Only` / `From Only` (secondary), falling back to `Ride To` / `Ride From` on single-leg cars.
+  - Driver CTA: single practice-level `+ I can drive` button paired on the location row (with smart direction default), not duplicated in leg headers.
   - Calm App UI: no unexpected layout shifts; Light and Dark themes supported.
 - **Web Push & Alerts Inbox (Blaze):** Three Cloud Functions v2 in `functions/index.js`:
   - `onPracticeUpdatedNeedsSub`: notifies other carpool drivers when a car transitions to `needs_sub`, and auto-deletes resolved `needs_sub` docs from `seasons/{seasonId}/notifications` when taken over, withdrawn, dropped, or cancelled.
@@ -56,6 +58,7 @@ Concise operating guide and durable project knowledge for AI assistants working 
   ```bash
   pwsh -NoProfile -File ./SyncGit-macOS-AvidityCarpool.ps1
   ```
+  After building (`npm run build`) and verifying user-approved changes, push directly via the sync script (and update the Google Drive HTML mirror if guides changed) without asking for separate push confirmation.
 - **Firebase Rules, Indexes & Cloud Functions (Manual Deploy):** GitHub Actions deploys only `dist/` to GitHub Pages. Deploy backend changes manually:
   ```bash
   npx firebase-tools deploy --only firestore:rules,firestore:indexes --project avidity-carpool
