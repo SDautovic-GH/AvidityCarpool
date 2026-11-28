@@ -137,6 +137,30 @@ export default function PracticeCard({
   const drivesAllActive =
     hasAnyCarpool && (!toEnabled || drivesTo) && (!fromEnabled || drivesFrom);
 
+  const toConfirmedSeats = (practice.legs?.to || [])
+    .filter((c) => c.status !== 'needs_sub')
+    .reduce((s, c) => s + (c.seatsTotal || 0), 0);
+  const fromConfirmedSeats = (practice.legs?.from || [])
+    .filter((c) => c.status !== 'needs_sub')
+    .reduce((s, c) => s + (c.seatsTotal || 0), 0);
+  const toNeedsDrivers = toEnabled && toConfirmedSeats < goingCount;
+  const fromNeedsDrivers = fromEnabled && fromConfirmedSeats < goingCount;
+
+  const smartDriveDir =
+    toEnabled && !fromEnabled
+      ? 'to'
+      : !toEnabled && fromEnabled
+        ? 'from'
+        : drivesTo && !drivesFrom
+          ? 'from'
+          : !drivesTo && drivesFrom
+            ? 'to'
+            : toNeedsDrivers && !fromNeedsDrivers
+              ? 'to'
+              : !toNeedsDrivers && fromNeedsDrivers
+                ? 'from'
+                : defaultDriveDir;
+
   const driveFlagText =
     drivesTo && drivesFrom
       ? "You're driving Both Ways"
@@ -227,14 +251,7 @@ export default function PracticeCard({
   const renderLegBody = (leg, { consolidated = false, showCombineBtn = false } = {}) => {
     const cars = practice.legs?.[leg] || [];
     const unassigned = getUnassignedPlayers(practice, leg, effectivePlayers);
-    const isDrivingThisLeg = (practice.legs?.[leg] || []).some(
-      (c) => c.driverParentId === myParentId
-    );
     const summary = leg === 'to' ? toSum : fromSum;
-    const confirmedSeats = cars
-      .filter((c) => c.status !== 'needs_sub')
-      .reduce((s, c) => s + (c.seatsTotal || 0), 0);
-    const needsMoreDrivers = confirmedSeats < goingCount;
 
     const headerBg =
       summary.text === 'Needs Sub'
@@ -263,36 +280,28 @@ export default function PracticeCard({
               </span>
             )}
           </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            {consolidated && (
-              <button
-                type="button"
-                onClick={() => setSplitLegs(true)}
-                className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-slate-100 border border-slate-700/80 transition whitespace-nowrap"
-              >
-                To / From ▾
-              </button>
-            )}
-            {showCombineBtn && (
-              <button
-                type="button"
-                onClick={() => setSplitLegs(false)}
-                className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-slate-100 border border-slate-700/80 transition whitespace-nowrap"
-              >
-                Combine ▴
-              </button>
-            )}
-            {!isReadOnly && canDrive && !isDrivingThisLeg && needsMoreDrivers && (
-              <button
-                onClick={() =>
-                  onOpenDriveModal(practice.id, !drivesTo && !drivesFrom && toEnabled && fromEnabled ? 'both' : leg)
-                }
-                className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition whitespace-nowrap"
-              >
-                + I can drive
-              </button>
-            )}
-          </div>
+          {(consolidated || showCombineBtn) && (
+            <div className="flex items-center gap-1.5 shrink-0">
+              {consolidated && (
+                <button
+                  type="button"
+                  onClick={() => setSplitLegs(true)}
+                  className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-slate-100 border border-slate-700/80 transition whitespace-nowrap"
+                >
+                  To / From ▾
+                </button>
+              )}
+              {showCombineBtn && (
+                <button
+                  type="button"
+                  onClick={() => setSplitLegs(false)}
+                  className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900/80 hover:bg-slate-800 text-slate-300 hover:text-slate-100 border border-slate-700/80 transition whitespace-nowrap"
+                >
+                  Combine ▴
+                </button>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="px-3.5 py-2.5 space-y-2">
@@ -557,8 +566,8 @@ export default function PracticeCard({
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && (!isSatisfied || isAdmin) && (
               <button
-                onClick={() => onOpenDriveModal(practice.id, defaultDriveDir)}
-                className={`${isAdmin ? 'inline-flex' : 'hidden md:inline-flex'} items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition`}
+                onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
+                className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
               >
                 + I can drive
               </button>
