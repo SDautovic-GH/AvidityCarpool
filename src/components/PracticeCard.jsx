@@ -444,7 +444,7 @@ export default function PracticeCard({
     <div
       className={`rounded-2xl bg-slate-900 border ${
         isFirstUpcoming && !isCancelled ? 'border-blue-500/55' : 'border-slate-700/80'
-      } p-3.5 sm:p-4 space-y-3 min-w-0 overflow-hidden`}
+      } pt-3.5 px-3.5 sm:pt-4 sm:px-4 pb-0 space-y-3 min-w-0 overflow-hidden`}
     >
       <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-start justify-between gap-2 min-w-0">
           <div className="flex items-start gap-3 min-w-0 flex-1">
@@ -744,7 +744,7 @@ export default function PracticeCard({
           showConsolidated || isBothEmpty ? (
             <div className="-mx-3.5 sm:mx-0">
               <div
-                className={`rounded-none sm:rounded-xl bg-slate-950/55 border-y sm:border overflow-hidden ${
+                className={`rounded-none sm:rounded-xl bg-slate-950/55 border-t sm:border overflow-hidden ${
                   showConsolidated && isSatisfied
                     ? 'border-emerald-500/25'
                     : showConsolidated && subTo
@@ -771,7 +771,7 @@ export default function PracticeCard({
                 {renderLegBody('to', { showCombineBtn: canConsolidate })}
               </div>
               <div
-                className={`rounded-none sm:rounded-xl bg-slate-950/55 border-y sm:border overflow-hidden ${
+                className={`rounded-none sm:rounded-xl bg-slate-950/55 border-t sm:border overflow-hidden ${
                   subFrom
                     ? 'border-amber-500/45'
                     : fromSum.tone === 'error'
@@ -785,7 +785,7 @@ export default function PracticeCard({
           )
         ) : (
           <div className="-mx-3.5 sm:mx-0">
-            <div className="rounded-none sm:rounded-xl bg-slate-950/55 border-y sm:border border-slate-800/80 overflow-hidden">
+            <div className="rounded-none sm:rounded-xl bg-slate-950/55 border-t sm:border border-slate-800/80 overflow-hidden">
               {renderLegBody(toEnabled ? 'to' : 'from')}
             </div>
           </div>
@@ -900,82 +900,88 @@ export default function PracticeCard({
         </div>
       ) : null}
 
-      {editingNote ? (
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (!noteDraft.trim()) return;
-            onAddNote?.(practice.id, noteDraft);
-            setNoteDraft('');
-            setEditingNote(false);
-          }}
-          className={`flex flex-wrap items-center gap-2 ${!isCancelled ? 'pt-2.5 border-t border-slate-800/60' : ''}`}
-        >
-          <input
-            type="text"
-            maxLength={500}
-            value={noteDraft}
-            onChange={(e) => setNoteDraft(e.target.value)}
-            placeholder="Add a note for this practice (e.g. pickup spot, early dismissal)..."
-            className="w-full sm:w-auto sm:flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-blue-500"
-            autoFocus
-          />
-          <button
-            type="submit"
-            className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+      <div
+        className={`-mx-3.5 sm:-mx-4 px-3.5 sm:px-4 bg-slate-950/55 ${
+          !isCancelled && hasAnyCarpool && !addingGuest ? 'mt-0! sm:mt-3!' : ''
+        }`}
+      >
+        {editingNote ? (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!noteDraft.trim()) return;
+              onAddNote?.(practice.id, noteDraft);
+              setNoteDraft('');
+              setEditingNote(false);
+            }}
+            className="flex flex-wrap items-center gap-2 py-2.5 border-t border-slate-800/70"
           >
-            Add
-          </button>
-          <button
-            type="button"
-            onClick={() => setEditingNote(false)}
-            className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
-          >
-            Cancel
-          </button>
-        </form>
-      ) : (
-        <div className={`flex flex-wrap items-center gap-2 ${!isCancelled ? 'pt-2.5 border-t border-slate-800/60' : ''}`}>
-          {!isReadOnly && onAddNote && (
+            <input
+              type="text"
+              maxLength={500}
+              value={noteDraft}
+              onChange={(e) => setNoteDraft(e.target.value)}
+              placeholder="Add a note for this practice (e.g. pickup spot, early dismissal)..."
+              className="w-full sm:w-auto sm:flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-blue-500"
+              autoFocus
+            />
             <button
-              onClick={() => {
-                setNoteDraft('');
-                setEditingNote(true);
-                setAddingGuest(false);
-              }}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition"
+              type="submit"
+              className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
             >
-              <MessageSquare className="w-3.5 h-3.5" />
-              + Note
+              Add
             </button>
-          )}
-          {isAdmin && !isReadOnly && !isCancelled && hasAnyCarpool && onAddGuest && guestRiders.length < 10 && (
             <button
               type="button"
-              onClick={() => {
-                setGuestDraft('');
-                setAddingGuest(true);
-                setEditingNote(false);
-              }}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition"
-              title="Add a guest or sibling rider for this practice"
+              onClick={() => setEditingNote(false)}
+              className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
             >
-              <UserPlus className="w-3.5 h-3.5" />
-              + Guest
+              Cancel
             </button>
-          )}
-          {myCarSmsUrl && (
-            <a
-              href={myCarSmsUrl}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition"
-              title="Text parents in your car for this practice"
-            >
-              <MessageCircle className="w-3.5 h-3.5" />
-              Text My Car
-            </a>
-          )}
-        </div>
-      )}
+          </form>
+        ) : (
+          <div className="flex flex-wrap items-center gap-2 py-2.5 border-t border-slate-800/70">
+            {!isReadOnly && onAddNote && (
+              <button
+                onClick={() => {
+                  setNoteDraft('');
+                  setEditingNote(true);
+                  setAddingGuest(false);
+                }}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700/70 text-slate-200 transition"
+              >
+                <MessageSquare className="w-3.5 h-3.5" />
+                + Note
+              </button>
+            )}
+            {isAdmin && !isReadOnly && !isCancelled && hasAnyCarpool && onAddGuest && guestRiders.length < 10 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setGuestDraft('');
+                  setAddingGuest(true);
+                  setEditingNote(false);
+                }}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700/70 text-slate-200 transition"
+                title="Add a guest or sibling rider for this practice"
+              >
+                <UserPlus className="w-3.5 h-3.5" />
+                + Guest
+              </button>
+            )}
+            {myCarSmsUrl && (
+              <a
+                href={myCarSmsUrl}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700/70 text-slate-200 transition"
+                title="Text parents in your car for this practice"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                Text My Car
+              </a>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -1261,7 +1261,7 @@ export default function App() {
                 ? visiblePractices.slice(0, 10)
                 : visiblePractices;
               return (
-                <div className="space-y-5">
+                <div className="space-y-6">
                   {displayedPractices.map(renderPracticeCard)}
                   {shouldCapUpcoming && (
                     <div className="flex justify-center pt-1">
