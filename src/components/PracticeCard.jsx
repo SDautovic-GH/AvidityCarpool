@@ -114,7 +114,7 @@ export default function PracticeCard({
         (!fromEnabled || fromSum.tone === 'success')));
 
   const canConsolidate = (() => {
-    if (!toEnabled || !fromEnabled || !isSatisfied) return false;
+    if (!toEnabled || !fromEnabled) return false;
     const toCars = practice.legs?.to || [];
     const fromCars = practice.legs?.from || [];
     if (toCars.length === 0 || toCars.length !== fromCars.length) return false;
@@ -150,6 +150,7 @@ export default function PracticeCard({
     .reduce((s, c) => s + (c.seatsTotal || 0), 0);
   const toNeedsDrivers = toEnabled && toConfirmedSeats < goingCount;
   const fromNeedsDrivers = fromEnabled && fromConfirmedSeats < goingCount;
+  const needsAnyDrivers = toNeedsDrivers || fromNeedsDrivers;
 
   const smartDriveDir =
     toEnabled && !fromEnabled
@@ -375,6 +376,8 @@ export default function PracticeCard({
                 practice={practice}
                 leg={leg}
                 car={car}
+                consolidated={consolidated}
+                onSplitLegs={() => setSplitLegs(true)}
                 players={effectivePlayers}
                 shortPlayerNames={shortNames}
                 currentParent={currentParent}
@@ -680,7 +683,7 @@ export default function PracticeCard({
               {driveFlagText}
             </span>
           )}
-          {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && (!isSatisfied || isAdmin) && (
+          {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && (needsAnyDrivers || isAdmin) && (
             <button
               onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
               className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
@@ -740,11 +743,13 @@ export default function PracticeCard({
             <div className="-mx-3.5 sm:mx-0">
               <div
                 className={`rounded-none sm:rounded-xl bg-slate-950/55 border-y sm:border overflow-hidden ${
-                  showConsolidated
+                  showConsolidated && isSatisfied
                     ? 'border-emerald-500/25'
-                    : toSum.tone === 'error'
-                      ? 'border-rose-500/30'
-                      : 'border-slate-800/80'
+                    : showConsolidated && subTo
+                      ? 'border-amber-500/45'
+                      : toSum.tone === 'error'
+                        ? 'border-rose-500/30'
+                        : 'border-slate-800/80'
                 }`}
               >
                 {renderLegBody('to', { consolidated: true, allowSplit: showConsolidated })}
