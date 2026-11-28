@@ -481,7 +481,7 @@ export default function PracticeCard({
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 min-w-0">
-                <span className="font-bold text-xl leading-tight text-slate-100">
+                <span className="font-bold text-lg leading-tight text-slate-100">
                   {fullDay}
                 </span>
                 {timingLabel && !isCancelled && (

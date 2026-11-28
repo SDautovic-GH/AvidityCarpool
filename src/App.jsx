@@ -516,7 +516,7 @@ export default function App() {
             />
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-lg sm:text-xl font-extrabold tracking-tight leading-tight truncate text-slate-100">
+                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight truncate text-slate-100">
                   {activeSeason
                     ? `${activeSeason.clubName} ${activeSeason.teamName}`
                     : 'Avidity Carpool'}
