@@ -901,7 +901,7 @@ export default function PracticeCard({
       ) : null}
 
       <div
-        className={`-mx-3.5 sm:-mx-4 px-3.5 sm:px-4 bg-slate-950/55 ${
+        className={`-mx-3.5 px-3.5 bg-slate-950/55 sm:mx-0 sm:px-0 sm:bg-transparent sm:pb-1 ${
           !isCancelled && hasAnyCarpool && !addingGuest ? 'mt-0! sm:mt-3!' : ''
         }`}
       >
