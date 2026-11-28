@@ -468,7 +468,7 @@ export default function PracticeCard({
               >
                 {month}
               </span>
-              <span className="text-base font-extrabold leading-tight mt-0.5">{dateNum}</span>
+              <span className="text-lg font-extrabold leading-tight mt-0.5">{dateNum}</span>
               {isSatisfied && (
                 <span
                   className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center"
@@ -481,7 +481,7 @@ export default function PracticeCard({
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 min-w-0">
-                <span className="font-bold text-base leading-tight text-slate-100">
+                <span className="font-bold text-xl leading-tight text-slate-100">
                   {fullDay}
                 </span>
                 {timingLabel && !isCancelled && (
