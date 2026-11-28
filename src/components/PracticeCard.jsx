@@ -128,6 +128,11 @@ export default function PracticeCard({
         .join(';;');
     return serialize(toCars) === serialize(fromCars);
   })();
+  const isBothEmpty =
+    toEnabled &&
+    fromEnabled &&
+    (practice.legs?.to || []).length === 0 &&
+    (practice.legs?.from || []).length === 0;
   const showConsolidated = canConsolidate && !splitLegs;
 
   const drivesTo =
@@ -248,7 +253,10 @@ export default function PracticeCard({
     .map((p) => p.phone);
   const myCarSmsUrl = buildSmsUrl(myCarPhones);
 
-  const renderLegBody = (leg, { consolidated = false, showCombineBtn = false } = {}) => {
+  const renderLegBody = (
+    leg,
+    { consolidated = false, allowSplit = true, showCombineBtn = false } = {}
+  ) => {
     const cars = practice.legs?.[leg] || [];
     const unassigned = getUnassignedPlayers(practice, leg, effectivePlayers);
     const summary = leg === 'to' ? toSum : fromSum;
@@ -280,9 +288,9 @@ export default function PracticeCard({
               </span>
             )}
           </div>
-          {(consolidated || showCombineBtn) && (
+          {((consolidated && allowSplit) || showCombineBtn) && (
             <div className="flex items-center gap-1.5 shrink-0">
-              {consolidated && (
+              {consolidated && allowSplit && (
                 <button
                   type="button"
                   onClick={() => setSplitLegs(true)}
@@ -510,77 +518,50 @@ export default function PracticeCard({
           {adminPracticeActions}
       </div>
 
-      {((!isCancelled && myPlayer) ||
-        (!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && (!isSatisfied || isAdmin)) ||
-        (!isCancelled && !isReadOnly && hasAnyCarpool && isAdmin && (!canDrive || drivesAllActive))) && (
-        <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
-          <div className="flex flex-wrap items-center gap-2 min-w-0">
-          {!isCancelled &&
-            myPlayer && (
-              <>
-                {isReadOnly ? (
-                  <span
-                    className={`inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold border ${
-                      isOut
-                        ? 'bg-rose-500/15 border-rose-500/30 text-rose-300'
-                        : 'bg-slate-800/80 border-slate-700/80 text-slate-300'
-                    }`}
-                  >
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full ${
-                        isOut ? 'bg-rose-400' : 'bg-emerald-400'
-                      }`}
-                    />
-                    {shortNameOf(myPlayer)}: {isOut ? 'Out' : 'Going'}
-                  </span>
-                ) : (
-                  <button
-                    onClick={() => onToggleAttendance(practice.id, myPlayer.id)}
-                    title="Tap to toggle Going / Out"
-                    className={`inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold border transition ${
-                      isOut
-                        ? 'bg-rose-500/15 border-rose-500/30 hover:bg-rose-500/25 text-rose-300'
-                        : 'bg-slate-800/90 border-slate-700/80 hover:bg-slate-700 text-slate-100'
-                    }`}
-                  >
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full ${
-                        isOut ? 'bg-rose-400' : 'bg-emerald-400'
-                      }`}
-                    />
-                    {shortNameOf(myPlayer)}: {isOut ? 'Out' : 'Going'}
-                  </button>
-                )}
-                {myRideStatus && (
-                  <span
-                    className={`text-[13px] font-medium ${
-                      myRideStatus.warning ? 'text-amber-300' : 'text-slate-300'
-                    }`}
-                  >
-                    {myRideStatus.text}
-                  </span>
-                )}
-              </>
-            )}
-          </div>
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && (!isSatisfied || isAdmin) && (
-              <button
-                onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
-                className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
-              >
-                + I can drive
-              </button>
-            )}
-            {!isCancelled && !isReadOnly && hasAnyCarpool && isAdmin && (!canDrive || drivesAllActive) && (
-              <button
-                onClick={() => onOpenDriveModal(practice.id, defaultDriveDir)}
-                className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition"
-              >
-                + Assign driver
-              </button>
-            )}
-          </div>
+      {!isCancelled && myPlayer && (
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          {isReadOnly ? (
+            <span
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold border ${
+                isOut
+                  ? 'bg-rose-500/15 border-rose-500/30 text-rose-300'
+                  : 'bg-slate-800/80 border-slate-700/80 text-slate-300'
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  isOut ? 'bg-rose-400' : 'bg-emerald-400'
+                }`}
+              />
+              {shortNameOf(myPlayer)}: {isOut ? 'Out' : 'Going'}
+            </span>
+          ) : (
+            <button
+              onClick={() => onToggleAttendance(practice.id, myPlayer.id)}
+              title="Tap to toggle Going / Out"
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold border transition ${
+                isOut
+                  ? 'bg-rose-500/15 border-rose-500/30 hover:bg-rose-500/25 text-rose-300'
+                  : 'bg-slate-800/90 border-slate-700/80 hover:bg-slate-700 text-slate-100'
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  isOut ? 'bg-rose-400' : 'bg-emerald-400'
+                }`}
+              />
+              {shortNameOf(myPlayer)}: {isOut ? 'Out' : 'Going'}
+            </button>
+          )}
+          {myRideStatus && (
+            <span
+              className={`text-[13px] font-medium ${
+                myRideStatus.warning ? 'text-amber-300' : 'text-slate-300'
+              }`}
+            >
+              {myRideStatus.text}
+            </span>
+          )}
         </div>
       )}
 
@@ -682,7 +663,7 @@ export default function PracticeCard({
         </form>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 min-w-0">
         <a
           href={getMapUrl(practice.location, practice.address)}
           target="_blank"
@@ -693,11 +674,29 @@ export default function PracticeCard({
           <span>{practice.location}</span>
           <span className="text-slate-400 font-normal">↗</span>
         </a>
-        {!isCancelled && driveFlagText && (
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-100">
-            {driveFlagText}
-          </span>
-        )}
+        <div className="flex flex-wrap items-center gap-2 shrink-0 ml-auto">
+          {!isCancelled && driveFlagText && (
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-100">
+              {driveFlagText}
+            </span>
+          )}
+          {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && (!isSatisfied || isAdmin) && (
+            <button
+              onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
+              className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+            >
+              + I can drive
+            </button>
+          )}
+          {!isCancelled && !isReadOnly && hasAnyCarpool && isAdmin && (!canDrive || drivesAllActive) && (
+            <button
+              onClick={() => onOpenDriveModal(practice.id, defaultDriveDir)}
+              className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition"
+            >
+              + Assign driver
+            </button>
+          )}
+        </div>
       </div>
 
       {notesList.length > 0 && (
@@ -737,10 +736,18 @@ export default function PracticeCard({
             No carpool needed for this practice.
           </div>
         ) : toEnabled && fromEnabled ? (
-          showConsolidated ? (
+          showConsolidated || isBothEmpty ? (
             <div className="-mx-3.5 sm:mx-0">
-              <div className="rounded-none sm:rounded-xl bg-slate-950/55 border-y sm:border border-emerald-500/25 overflow-hidden">
-                {renderLegBody('to', { consolidated: true })}
+              <div
+                className={`rounded-none sm:rounded-xl bg-slate-950/55 border-y sm:border overflow-hidden ${
+                  showConsolidated
+                    ? 'border-emerald-500/25'
+                    : toSum.tone === 'error'
+                      ? 'border-rose-500/30'
+                      : 'border-slate-800/80'
+                }`}
+              >
+                {renderLegBody('to', { consolidated: true, allowSplit: showConsolidated })}
               </div>
             </div>
           ) : (
