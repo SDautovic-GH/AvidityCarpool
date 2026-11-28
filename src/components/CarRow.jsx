@@ -67,16 +67,19 @@ export default function CarRow({
 
   const shortNames = shortPlayerNames || getShortPlayerNames(players);
   const isGuestId = (pid) => Boolean(players.find((p) => p.id === pid)?.isGuest);
+  const sortedRiderIds = [...riderIds].sort(
+    (a, b) => Number(isGuestId(a)) - Number(isGuestId(b))
+  );
   const getPlayerName = (pid) => {
     const pl = players.find((p) => p.id === pid);
     if (pl?.isGuest) return pl.name || 'Guest';
     return shortNames[pid] || pl?.name || 'Player';
   };
-  const myGuestIds = riderIds.filter((id) => {
+  const myGuestIds = sortedRiderIds.filter((id) => {
     const pl = players.find((p) => p.id === id);
     return Boolean(pl?.isGuest && pl.addedByParentId === myParentId);
   });
-  const otherRiders = riderIds
+  const otherRiders = sortedRiderIds
     .filter((id) => id !== myPlayerId && !myGuestIds.includes(id))
     .map((id) => (isGuestId(id) ? `${getPlayerName(id)} (Guest)` : getPlayerName(id)));
 
@@ -215,10 +218,10 @@ export default function CarRow({
       <div className="mt-2 sm:pl-10 flex flex-wrap items-center justify-between gap-2 text-sm min-w-0">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
           {isAdmin ? (
-            riderIds.length === 0 ? (
+            sortedRiderIds.length === 0 ? (
               <span className="text-[13px] text-slate-400 italic">No riders yet</span>
             ) : (
-              riderIds.map((pid) => {
+              sortedRiderIds.map((pid) => {
                 const isMine = pid === myPlayerId;
                 return (
                   <span

@@ -900,9 +900,10 @@ export default function PracticeCard({
 
       <div
         className={`-mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:bg-transparent sm:pb-1 ${
-          !isCancelled && hasAnyCarpool ? 'bg-slate-950/55' : 'bg-transparent pb-1'
+          !isCancelled && hasAnyCarpool ? 'bg-slate-950/55 pt-2 sm:pt-0' : 'bg-transparent pb-1'
         }`}
       >
+        <div className="h-px bg-gradient-to-r from-transparent via-slate-600/60 to-transparent" />
         {editingNote ? (
           <form
             onSubmit={(e) => {
