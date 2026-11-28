@@ -215,7 +215,7 @@ export default function CarRow({
         )}
       </div>
 
-      <div className="mt-2 sm:pl-10 flex flex-wrap items-center justify-between gap-2 text-sm min-w-0">
+      <div className="mt-2 sm:pl-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-3 text-sm min-w-0">
         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
           {isAdmin ? (
             sortedRiderIds.length === 0 ? (
