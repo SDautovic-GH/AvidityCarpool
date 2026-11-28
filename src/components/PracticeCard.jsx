@@ -914,7 +914,7 @@ export default function PracticeCard({
               setNoteDraft('');
               setEditingNote(false);
             }}
-            className="flex flex-wrap items-center gap-2 py-2.5 border-t border-slate-800/70"
+            className="flex flex-wrap items-center gap-2 py-2.5"
           >
             <input
               type="text"
@@ -940,7 +940,7 @@ export default function PracticeCard({
             </button>
           </form>
         ) : (
-          <div className="flex flex-wrap items-center gap-2 py-2.5 border-t border-slate-800/70">
+          <div className="flex flex-wrap items-center gap-2 py-2.5">
             {!isReadOnly && onAddNote && (
               <button
                 onClick={() => {
