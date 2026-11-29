@@ -935,7 +935,7 @@ export default function PracticeCard({
             </button>
           </form>
         ) : (
-          <div className="flex flex-wrap items-center gap-2 py-2.5">
+          <div className="flex flex-wrap items-center justify-center gap-2 py-2.5">
             {!isReadOnly && onAddNote && (
               <button
                 onClick={() => {
