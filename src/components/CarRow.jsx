@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ChevronDown, MapPin } from 'lucide-react';
+import ConfirmModal from './ConfirmModal';
 import { getAvatarColor, getInitials, getShortPlayerNames } from '../utils/schedule';
 
 export default function CarRow({
@@ -82,9 +83,15 @@ export default function CarRow({
   const otherRiders = sortedRiderIds
     .filter((id) => id !== myPlayerId && !myGuestIds.includes(id))
     .map((id) => (isGuestId(id) ? `${getPlayerName(id)} (Guest)` : getPlayerName(id)));
+  const [pendingConfirm, setPendingConfirm] = useState(null);
   const legLabel = leg === 'to' ? 'To Practice' : 'From Practice';
-  const confirmRemoveRider = (riderName) =>
-    window.confirm(`Remove ${riderName} from ${car.driverName}'s car (${legLabel})?`);
+  const requestRemoveRider = (riderName, onConfirm) =>
+    setPendingConfirm({
+      title: `Remove ${riderName}?`,
+      message: `Remove ${riderName} from ${car.driverName}'s car (${legLabel}).`,
+      confirmLabel: 'Remove',
+      onConfirm,
+    });
 
   return (
     <div
@@ -240,10 +247,11 @@ export default function CarRow({
                       </span>
                     )}
                     <button
-                      onClick={() => {
-                        if (!confirmRemoveRider(getPlayerName(pid))) return;
-                        onAdminRemoveRider(practice.id, leg, car.id, pid);
-                      }}
+                      onClick={() =>
+                        requestRemoveRider(getPlayerName(pid), () =>
+                          onAdminRemoveRider(practice.id, leg, car.id, pid)
+                        )
+                      }
                       title="Remove rider"
                       className="px-1.5 py-0.5 rounded-full hover:bg-slate-700/60 hover:opacity-80 font-bold"
                     >
@@ -267,10 +275,11 @@ export default function CarRow({
                   {getPlayerName(myPlayerId)}
                   {!isReadOnly && !isMyDrive && (
                     <button
-                      onClick={() => {
-                        if (!confirmRemoveRider(getPlayerName(myPlayerId))) return;
-                        onLeave(practice.id, leg, car.id);
-                      }}
+                      onClick={() =>
+                        requestRemoveRider(getPlayerName(myPlayerId), () =>
+                          onLeave(practice.id, leg, car.id)
+                        )
+                      }
                       title="Leave car"
                       className="px-1.5 py-0.5 rounded-full hover:bg-blue-500/20 hover:opacity-80 font-bold"
                     >
@@ -290,10 +299,11 @@ export default function CarRow({
                   </span>
                   {!isReadOnly && (
                     <button
-                      onClick={() => {
-                        if (!confirmRemoveRider(getPlayerName(gid))) return;
-                        onLeave(practice.id, leg, car.id, gid);
-                      }}
+                      onClick={() =>
+                        requestRemoveRider(getPlayerName(gid), () =>
+                          onLeave(practice.id, leg, car.id, gid)
+                        )
+                      }
                       title="Remove guest from car"
                       className="px-1.5 py-0.5 rounded-full hover:bg-slate-700/60 hover:opacity-80 font-bold"
                     >
@@ -331,10 +341,13 @@ export default function CarRow({
             {(isMyDrive || isAdmin) && (
               <button
                 onClick={() => {
-                  if (
-                    !isMyDrive &&
-                    !window.confirm(`Remove ${car.driverName}'s car from this leg?`)
-                  ) {
+                  if (!isMyDrive) {
+                    setPendingConfirm({
+                      title: `Drop ${car.driverName}'s car?`,
+                      message: `Remove ${car.driverName}'s car from ${legLabel}.`,
+                      confirmLabel: 'Drop Car',
+                      onConfirm: () => onDropDrive(practice.id, leg, car.id),
+                    });
                     return;
                   }
                   onDropDrive(practice.id, leg, car.id);
@@ -347,6 +360,19 @@ export default function CarRow({
           </div>
         )}
       </div>
+
+      <ConfirmModal
+        open={Boolean(pendingConfirm)}
+        title={pendingConfirm?.title || ''}
+        message={pendingConfirm?.message || ''}
+        confirmLabel={pendingConfirm?.confirmLabel || 'Remove'}
+        onCancel={() => setPendingConfirm(null)}
+        onConfirm={() => {
+          const action = pendingConfirm?.onConfirm;
+          setPendingConfirm(null);
+          action?.();
+        }}
+      />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Check, MapPin, MessageCircle, MessageSquare, Pencil, Trash2, UserPlus } from 'lucide-react';
 import CarRow from './CarRow';
+import ConfirmModal from './ConfirmModal';
 import { buildSmsUrl, getMapUrl } from '../utils/maps';
 import {
   formatPracticeDate,
@@ -56,6 +57,7 @@ export default function PracticeCard({
   const [noteDraft, setNoteDraft] = useState('');
   const [addingGuest, setAddingGuest] = useState(false);
   const [guestDraft, setGuestDraft] = useState('');
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [editingPractice, setEditingPractice] = useState(false);
   const [practiceDraft, setPracticeDraft] = useState({
     isoDate: practice.isoDate,
@@ -423,15 +425,7 @@ export default function PracticeCard({
         <Pencil className="w-3.5 h-3.5" />
       </button>
       <button
-        onClick={() => {
-          if (
-            window.confirm(
-              `Remove practice on ${fullDay}, ${month} ${dateNum}?`
-            )
-          ) {
-            onDeletePractice?.(practice.id);
-          }
-        }}
+        onClick={() => setConfirmDeleteOpen(true)}
         className="w-7 h-7 flex items-center justify-center rounded-full text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
         title="Remove practice"
       >
@@ -687,7 +681,7 @@ export default function PracticeCard({
               {driveFlagText}
             </span>
           )}
-          {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && (needsAnyDrivers || isAdmin) && (
+          {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && needsAnyDrivers && (
             <button
               onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
               className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
@@ -695,9 +689,9 @@ export default function PracticeCard({
               + I can drive
             </button>
           )}
-          {!isCancelled && !isReadOnly && hasAnyCarpool && isAdmin && (!canDrive || drivesAllActive) && (
+          {!isCancelled && !isReadOnly && hasAnyCarpool && isAdmin && (!canDrive || drivesAllActive) && needsAnyDrivers && (
             <button
-              onClick={() => onOpenDriveModal(practice.id, defaultDriveDir)}
+              onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
               className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition"
             >
               + Assign driver
@@ -983,6 +977,18 @@ export default function PracticeCard({
           </div>
         )}
       </div>
+
+      <ConfirmModal
+        open={confirmDeleteOpen}
+        title="Remove practice?"
+        message={`Remove practice on ${fullDay}, ${month} ${dateNum}?`}
+        confirmLabel="Remove"
+        onCancel={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => {
+          setConfirmDeleteOpen(false);
+          onDeletePractice?.(practice.id);
+        }}
+      />
     </div>
   );
 }
