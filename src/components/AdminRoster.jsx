@@ -590,7 +590,7 @@ export default function AdminRoster({
                           >
                             {getInitials(player.name)}
                           </span>
-                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 min-w-0">
+                          <div className="min-h-8 flex flex-wrap items-center content-center gap-x-1.5 gap-y-1 min-w-0">
                             <span className="text-[15px] font-bold text-slate-100 leading-snug">
                               {player.name}
                             </span>
