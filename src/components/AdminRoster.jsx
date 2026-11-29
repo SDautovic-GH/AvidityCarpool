@@ -582,7 +582,7 @@ export default function AdminRoster({
                   ) : (
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
                       <div className="flex items-center justify-between sm:justify-start gap-2 min-w-0">
-                        <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="flex items-start gap-2.5 min-w-0">
                           <span
                             className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 ${getAvatarColor(
                               player.name
