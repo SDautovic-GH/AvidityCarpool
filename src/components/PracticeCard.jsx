@@ -903,7 +903,7 @@ export default function PracticeCard({
             : 'bg-transparent pb-1'
         }`}
       >
-        <div className="h-px bg-gradient-to-r from-transparent via-slate-600/60 to-transparent" />
+        <div className="sm:hidden h-px bg-gradient-to-r from-transparent via-slate-600/60 to-transparent" />
         {editingNote ? (
           <form
             onSubmit={(e) => {
