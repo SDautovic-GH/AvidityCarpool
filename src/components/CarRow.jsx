@@ -85,13 +85,29 @@ export default function CarRow({
     .map((id) => (isGuestId(id) ? `${getPlayerName(id)} (Guest)` : getPlayerName(id)));
   const [pendingConfirm, setPendingConfirm] = useState(null);
   const legLabel = leg === 'to' ? 'To Practice' : 'From Practice';
-  const requestRemoveRider = (riderName, onConfirm) =>
+  const singleLegBtnLabel = leg === 'to' ? 'To Only' : 'From Only';
+  const requestRemoveRider = (riderId, riderName, onSingle, onBoth) => {
+    const inOtherLegCar = Boolean(otherCar && (otherCar.riderIds || []).includes(riderId));
+    if (inOtherLegCar) {
+      setPendingConfirm({
+        title: `Remove ${riderName}?`,
+        message: `${riderName} is riding with ${car.driverName} both ways.`,
+        secondaryLabel: singleLegBtnLabel,
+        confirmLabel: 'Both Ways',
+        tone: 'danger',
+        onSecondary: onSingle,
+        onConfirm: onBoth,
+      });
+      return;
+    }
     setPendingConfirm({
       title: `Remove ${riderName}?`,
       message: `Remove ${riderName} from ${car.driverName}'s car (${legLabel}).`,
       confirmLabel: 'Remove',
-      onConfirm,
+      tone: 'danger',
+      onConfirm: onSingle,
     });
+  };
 
   return (
     <div
@@ -248,8 +264,11 @@ export default function CarRow({
                     )}
                     <button
                       onClick={() =>
-                        requestRemoveRider(getPlayerName(pid), () =>
-                          onAdminRemoveRider(practice.id, leg, car.id, pid)
+                        requestRemoveRider(
+                          pid,
+                          getPlayerName(pid),
+                          () => onAdminRemoveRider(practice.id, leg, car.id, pid),
+                          () => onAdminRemoveRider(practice.id, leg, car.id, pid, otherCar?.id)
                         )
                       }
                       title="Remove rider"
@@ -276,8 +295,11 @@ export default function CarRow({
                   {!isReadOnly && !isMyDrive && (
                     <button
                       onClick={() =>
-                        requestRemoveRider(getPlayerName(myPlayerId), () =>
-                          onLeave(practice.id, leg, car.id)
+                        requestRemoveRider(
+                          myPlayerId,
+                          getPlayerName(myPlayerId),
+                          () => onLeave(practice.id, leg, car.id),
+                          () => onLeave(practice.id, leg, car.id, undefined, otherCar?.id)
                         )
                       }
                       title="Leave car"
@@ -300,8 +322,11 @@ export default function CarRow({
                   {!isReadOnly && (
                     <button
                       onClick={() =>
-                        requestRemoveRider(getPlayerName(gid), () =>
-                          onLeave(practice.id, leg, car.id, gid)
+                        requestRemoveRider(
+                          gid,
+                          getPlayerName(gid),
+                          () => onLeave(practice.id, leg, car.id, gid),
+                          () => onLeave(practice.id, leg, car.id, gid, otherCar?.id)
                         )
                       }
                       title="Remove guest from car"
@@ -329,7 +354,26 @@ export default function CarRow({
               </button>
             )}
             <button
-              onClick={() => onToggleNeedSub(practice.id, leg, car.id)}
+              onClick={() => {
+                const otherMatchesSubState = Boolean(
+                  otherCar && (otherCar.status === 'needs_sub') === isNeedsSub
+                );
+                if (otherMatchesSubState) {
+                  setPendingConfirm({
+                    title: isNeedsSub ? 'Cancel sub request?' : 'Request a sub?',
+                    message: `${
+                      isMyDrive ? "You're" : `${car.driverName} is`
+                    } driving both ways for this practice.`,
+                    secondaryLabel: singleLegBtnLabel,
+                    confirmLabel: 'Both Ways',
+                    tone: isNeedsSub ? 'primary' : 'warning',
+                    onSecondary: () => onToggleNeedSub(practice.id, leg, car.id),
+                    onConfirm: () => onToggleNeedSub(practice.id, leg, car.id, otherCar.id),
+                  });
+                  return;
+                }
+                onToggleNeedSub(practice.id, leg, car.id);
+              }}
               className={`px-3.5 py-1.5 rounded-full text-sm font-semibold border transition ${
                 isNeedsSub
                   ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border-amber-500/45'
@@ -341,16 +385,29 @@ export default function CarRow({
             {(isMyDrive || isAdmin) && (
               <button
                 onClick={() => {
-                  if (!isMyDrive) {
+                  if (otherCar) {
                     setPendingConfirm({
-                      title: `Drop ${car.driverName}'s car?`,
-                      message: `Remove ${car.driverName}'s car from ${legLabel}.`,
-                      confirmLabel: 'Drop Car',
-                      onConfirm: () => onDropDrive(practice.id, leg, car.id),
+                      title: isMyDrive ? 'Drop your drive?' : `Drop ${car.driverName}'s drive?`,
+                      message: `${
+                        isMyDrive ? "You're" : `${car.driverName} is`
+                      } driving both ways for this practice.`,
+                      secondaryLabel: singleLegBtnLabel,
+                      confirmLabel: 'Both Ways',
+                      tone: 'danger',
+                      onSecondary: () => onDropDrive(practice.id, leg, car.id),
+                      onConfirm: () => onDropDrive(practice.id, leg, car.id, otherCar.id),
                     });
                     return;
                   }
-                  onDropDrive(practice.id, leg, car.id);
+                  setPendingConfirm({
+                    title: isMyDrive ? 'Drop your drive?' : `Drop ${car.driverName}'s car?`,
+                    message: `Remove ${
+                      isMyDrive ? 'your' : `${car.driverName}'s`
+                    } car from ${legLabel}.`,
+                    confirmLabel: isMyDrive ? 'Drop Drive' : 'Drop Car',
+                    tone: 'danger',
+                    onConfirm: () => onDropDrive(practice.id, leg, car.id),
+                  });
                 }}
                 className="px-3.5 py-1.5 rounded-full text-sm font-semibold text-rose-400 border border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/15 transition"
               >
@@ -365,8 +422,19 @@ export default function CarRow({
         open={Boolean(pendingConfirm)}
         title={pendingConfirm?.title || ''}
         message={pendingConfirm?.message || ''}
+        secondaryLabel={pendingConfirm?.secondaryLabel || ''}
         confirmLabel={pendingConfirm?.confirmLabel || 'Remove'}
+        tone={pendingConfirm?.tone}
         onCancel={() => setPendingConfirm(null)}
+        onSecondary={
+          pendingConfirm?.onSecondary
+            ? () => {
+                const action = pendingConfirm.onSecondary;
+                setPendingConfirm(null);
+                action();
+              }
+            : undefined
+        }
         onConfirm={() => {
           const action = pendingConfirm?.onConfirm;
           setPendingConfirm(null);

@@ -1155,16 +1155,33 @@ export default function App() {
                       )
                     )
                   }
-                  onLeave={(practiceId, leg, carId, playerId) =>
-                    runAction(() =>
-                      leaveCar(practiceId, leg, carId, playerId || currentParent?.playerId)
-                    )
+                  onLeave={(practiceId, leg, carId, playerId, otherCarId) =>
+                    runAction(async () => {
+                      const pid = playerId || currentParent?.playerId;
+                      await leaveCar(practiceId, leg, carId, pid);
+                      if (otherCarId) {
+                        const otherLeg = leg === 'to' ? 'from' : 'to';
+                        await leaveCar(practiceId, otherLeg, otherCarId, pid);
+                      }
+                    })
                   }
-                  onToggleNeedSub={(practiceId, leg, carId) =>
-                    runAction(() => toggleNeedSub(practiceId, leg, carId))
+                  onToggleNeedSub={(practiceId, leg, carId, otherCarId) =>
+                    runAction(async () => {
+                      await toggleNeedSub(practiceId, leg, carId);
+                      if (otherCarId) {
+                        const otherLeg = leg === 'to' ? 'from' : 'to';
+                        await toggleNeedSub(practiceId, otherLeg, otherCarId);
+                      }
+                    })
                   }
-                  onDropDrive={(practiceId, leg, carId) =>
-                    runAction(() => dropDrive(practiceId, leg, carId), 'Drive removed')
+                  onDropDrive={(practiceId, leg, carId, otherCarId) =>
+                    runAction(async () => {
+                      await dropDrive(practiceId, leg, carId);
+                      if (otherCarId) {
+                        const otherLeg = leg === 'to' ? 'from' : 'to';
+                        await dropDrive(practiceId, otherLeg, otherCarId);
+                      }
+                    }, otherCarId ? 'Drives removed' : 'Drive removed')
                   }
                   onTakeOver={(practiceId, leg, carId) =>
                     runAction(
@@ -1175,8 +1192,14 @@ export default function App() {
                   onUpdateCarSeats={(practiceId, leg, carId, seatsTotal) =>
                     runAction(() => updateCarSeats(practiceId, leg, carId, seatsTotal))
                   }
-                  onAdminRemoveRider={(practiceId, leg, carId, playerId) =>
-                    runAction(() => leaveCar(practiceId, leg, carId, playerId))
+                  onAdminRemoveRider={(practiceId, leg, carId, playerId, otherCarId) =>
+                    runAction(async () => {
+                      await leaveCar(practiceId, leg, carId, playerId);
+                      if (otherCarId) {
+                        const otherLeg = leg === 'to' ? 'from' : 'to';
+                        await leaveCar(practiceId, otherLeg, otherCarId, playerId);
+                      }
+                    })
                   }
                   onAddNote={(practiceId, text) =>
                     runAction(

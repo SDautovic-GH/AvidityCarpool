@@ -366,35 +366,39 @@ export default function PracticeCard({
           </div>
         )}
 
-        <div className="divide-y divide-slate-800/80">
+        <div>
           {cars.length === 0 ? (
             <div className="py-3 text-center text-[13px] text-slate-400">
               No drivers signed up yet
             </div>
           ) : (
-            cars.map((car) => (
-              <CarRow
-                key={car.id}
-                practice={practice}
-                leg={leg}
-                car={car}
-                consolidated={consolidated}
-                onSplitLegs={() => setSplitLegs(true)}
-                players={effectivePlayers}
-                shortPlayerNames={shortNames}
-                currentParent={currentParent}
-                isAdmin={isAdmin}
-                isReadOnly={isReadOnly}
-                onJoin={onJoin}
-                onJoinBoth={onJoinBoth}
-                onLeave={onLeave}
-                onToggleNeedSub={onToggleNeedSub}
-                onDropDrive={onDropDrive}
-                onTakeOver={onTakeOver}
-                onUpdateCarSeats={onUpdateCarSeats}
-                onAdminRemoveRider={onAdminRemoveRider}
-                onOpenStopsModal={onOpenStopsModal}
-              />
+            cars.map((car, idx) => (
+              <React.Fragment key={car.id}>
+                {idx > 0 && (
+                  <div className="h-px my-1 bg-gradient-to-r from-transparent via-slate-600/60 to-transparent" />
+                )}
+                <CarRow
+                  practice={practice}
+                  leg={leg}
+                  car={car}
+                  consolidated={consolidated}
+                  onSplitLegs={() => setSplitLegs(true)}
+                  players={effectivePlayers}
+                  shortPlayerNames={shortNames}
+                  currentParent={currentParent}
+                  isAdmin={isAdmin}
+                  isReadOnly={isReadOnly}
+                  onJoin={onJoin}
+                  onJoinBoth={onJoinBoth}
+                  onLeave={onLeave}
+                  onToggleNeedSub={onToggleNeedSub}
+                  onDropDrive={onDropDrive}
+                  onTakeOver={onTakeOver}
+                  onUpdateCarSeats={onUpdateCarSeats}
+                  onAdminRemoveRider={onAdminRemoveRider}
+                  onOpenStopsModal={onOpenStopsModal}
+                />
+              </React.Fragment>
             ))
           )}
         </div>

@@ -6,9 +6,12 @@ export default function ConfirmModal({
   title,
   message,
   confirmLabel = 'Confirm',
+  secondaryLabel = '',
   cancelLabel = 'Cancel',
   destructive = true,
+  tone,
   onConfirm,
+  onSecondary,
   onCancel,
 }) {
   useEffect(() => {
@@ -21,6 +24,14 @@ export default function ConfirmModal({
   }, [open, onCancel]);
 
   if (!open) return null;
+
+  const resolvedTone = tone || (destructive ? 'danger' : 'primary');
+  const confirmBtnCls =
+    resolvedTone === 'danger'
+      ? 'bg-rose-600 hover:bg-rose-500 text-white'
+      : resolvedTone === 'warning'
+        ? 'bg-amber-400 hover:bg-amber-300 text-slate-950'
+        : 'bg-blue-600 hover:bg-blue-500 text-white';
 
   return (
     <div
@@ -47,22 +58,27 @@ export default function ConfirmModal({
         {message && (
           <p className="px-5 py-4 text-base text-slate-300 leading-relaxed">{message}</p>
         )}
-        <div className="px-5 py-3.5 bg-slate-950/50 border-t border-slate-800/80 flex items-center justify-end gap-2">
+        <div className="px-5 py-3.5 bg-slate-950/50 border-t border-slate-800/80 flex flex-wrap items-center justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-2 rounded-full text-[15px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+            className="px-3.5 py-2 rounded-full text-[15px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition whitespace-nowrap"
           >
             {cancelLabel}
           </button>
+          {secondaryLabel && onSecondary && (
+            <button
+              type="button"
+              onClick={onSecondary}
+              className="px-3.5 py-2 rounded-full text-[15px] font-semibold bg-slate-700/85 hover:bg-slate-700 text-slate-100 transition whitespace-nowrap"
+            >
+              {secondaryLabel}
+            </button>
+          )}
           <button
             type="button"
             onClick={onConfirm}
-            className={`px-4 py-2 rounded-full text-[15px] font-semibold transition ${
-              destructive
-                ? 'bg-rose-600 hover:bg-rose-500 text-white'
-                : 'bg-blue-600 hover:bg-blue-500 text-white'
-            }`}
+            className={`px-4 py-2 rounded-full text-[15px] font-semibold transition whitespace-nowrap ${confirmBtnCls}`}
           >
             {confirmLabel}
           </button>
