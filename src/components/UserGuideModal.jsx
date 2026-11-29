@@ -96,11 +96,10 @@ export default function UserGuideModal({ isAdmin = false, onClose }) {
                     <strong className="text-slate-100">↑</strong> button anytime to jump back to the top.
                   </li>
                   <li>
-                    <strong className="text-slate-100">To / From &amp; Round-Trip View:</strong> Practices show{' '}
+                    <strong className="text-slate-100">To / From &amp; Round-Trip View:</strong> Practices consolidate into a single{' '}
+                    <strong className="text-slate-100">⇄ TO &amp; FROM</strong> section whenever both legs match (including empty practices and identical round-trip cars), and show{' '}
                     <strong className="text-slate-100">→ TO PRACTICE</strong> and{' '}
-                    <strong className="text-slate-100">← FROM PRACTICE</strong> separately whenever rides are open or differ, and automatically consolidate into{' '}
-                    <strong className="text-slate-100">⇄ TO &amp; FROM</strong> once both ways are{' '}
-                    <strong className="text-emerald-400">All Set</strong> with identical cars (tap{' '}
+                    <strong className="text-slate-100">← FROM PRACTICE</strong> separately whenever the legs differ (tap{' '}
                     <strong className="text-slate-100">To / From ▾</strong> anytime to expand individual legs). Drivers covering both ways show a{' '}
                     <strong className="text-blue-300">⇄ Both Ways</strong> badge. Tap the gym name for Apple/Google Maps directions.
                   </li>
@@ -117,7 +116,8 @@ export default function UserGuideModal({ isAdmin = false, onClose }) {
                   </li>
                   <li>
                     <strong className="text-slate-100">Claiming a ride:</strong> Tap{' '}
-                    <strong className="text-slate-100">Ride Both Ways</strong> when open seats are available both ways, or{' '}
+                    <strong className="text-slate-100">Ride Both Ways</strong> when open seats are available both ways, or tap{' '}
+                    <strong className="text-slate-100">One Way ▾</strong> /{' '}
                     <strong className="text-slate-100">To Only</strong> /{' '}
                     <strong className="text-slate-100">From Only</strong> (or{' '}
                     <strong className="text-slate-100">Ride To</strong> /{' '}

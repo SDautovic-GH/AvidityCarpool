@@ -24,12 +24,12 @@ Welcome to **Avidity Carpool**! This app makes it quick and easy to see who is d
 ## 2. Reading a Practice Card
 
 Each card has a distinct header showing one practice date, time, headcount, and status:
-- **Gym Link:** Tap **St. John's Prep ↗** or **DIS ↗** to open directions directly in Apple Maps (iPhone) or Google Maps.
-- **Green `All Set` Checkmark:** Both **To Practice** and **From Practice** have enough seats and every going player has a ride (also shown on **No Carpool** events).
+- **Gym Link:** Tap **St. John's Prep ↗** or **Danvers Indoor Sports ↗** to open directions directly in Apple Maps (iPhone) or Google Maps.
+- **Green `All Set` Checkmark:** Both **To Practice** and **From Practice** have enough seats and every going player has a ride (a green check is also shown on **No Carpool** events).
 - **Amber `Needs Sub` Badge:** Immediately flags when a driver has requested a sub on **To** or **From**.
 - **To / From & Round-Trip Consolidation:**
-  - Practices show **`→ TO PRACTICE`** and **`← FROM PRACTICE`** as separate sections whenever rides are still open, a leg needs a driver/sub, or the cars/riders differ between directions.
-  - Once both ways are **All Set** with identical drivers and riders, the card automatically consolidates into a single **`⇄ TO & FROM`** section (tap **`To / From ▾`** in the header anytime to expand individual legs).
+  - Whenever both legs match (including empty practices and identical round-trip cars), the card automatically consolidates into a single **`⇄ TO & FROM`** section (tap **`To / From ▾`** in the header anytime to expand individual legs).
+  - Whenever **To Practice** and **From Practice** differ, both sections are shown separately (`→ TO PRACTICE` and `← FROM PRACTICE`).
   - Any driver confirmed for both directions shows a **`⇄ Both Ways`** pill next to their name.
 - **One-Way Carpool:** Special events where parents handle one direction themselves show **Carpool To Only** or **Carpool From Only**.
 
@@ -46,7 +46,7 @@ If your player is missing practice, tap the **`[Player Name]: Going`** button on
 ## 4. Claiming a Ride for Your Player
 
 1. Find a car with open seats (for example, `2 open`).
-2. Tap **Ride Both Ways** (when shown) to put your player in the same driver's car both to and from practice in one tap—or tap **To Only** / **From Only** (or **Ride To** / **Ride From** on single-leg cars) to claim a seat for just that direction.
+2. Tap **Ride Both Ways** (when shown) to put your player in the same driver's car both to and from practice in one tap—or tap **One Way ▾** / **To Only** / **From Only** (or **Ride To** / **Ride From** on single-leg cars) to claim a seat for just that direction.
 3. Need to change plans? Tap the **`×`** next to your player's name to leave that car.
 4. **Guest Riders (`G`):** Riders marked with a **`G`** badge are approved guest or sibling riders for that practice and count toward seat capacity and **Stops**. To request a guest rider, please reach out to **Lee-Anne**.
 
