@@ -671,9 +671,9 @@ export default function PracticeCard({
         >
           <MapPin className="w-3.5 h-3.5 shrink-0" />
           <span className="break-words">
-            {(practice.location || '').replace(/^DIS\s*\((.+)\)$/i, '$1')}
+            {(practice.location || '').replace(/^DIS\s*\((.+)\)$/i, '$1')}{' '}
+            <span className="text-slate-400 font-normal">↗</span>
           </span>
-          <span className="text-slate-400 font-normal shrink-0">↗</span>
         </a>
         <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
           {!isCancelled && driveFlagText && (

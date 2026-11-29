@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CalendarPlus, MapPin, Pencil, Plus, Sparkles, Trash2, Trophy, X } from 'lucide-react';
+import ConfirmModal from './ConfirmModal';
 import { exportTournamentIcs } from '../utils/calendar';
 import { getMapUrl } from '../utils/maps';
 import { DEFAULT_2627_TOURNAMENTS } from '../utils/schedule';
@@ -25,6 +26,7 @@ export default function TournamentsView({
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState(null);
 
   const openAdd = () => {
     setForm(EMPTY_FORM);
@@ -107,7 +109,7 @@ export default function TournamentsView({
           No tournaments added yet.
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="space-y-5">
           {(() => {
             const now = new Date();
             const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -124,10 +126,10 @@ export default function TournamentsView({
                 <div
                   key={t.id}
                   className={`rounded-2xl bg-slate-900 border ${
-                    isNext ? 'border-blue-500/45' : 'border-slate-800'
-                  } ${isPast ? 'opacity-65' : ''} p-4 space-y-3 min-w-0 overflow-hidden`}
+                    isNext ? 'border-blue-500/55' : 'border-slate-700/80'
+                  } ${isPast ? 'opacity-65' : ''} p-3.5 sm:p-4 space-y-3 min-w-0 overflow-hidden`}
                 >
-                  <div className="flex items-start gap-3 min-w-0">
+                  <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-start gap-2.5 min-w-0">
                     <div
                       className={`w-14 h-11 rounded-xl ${
                         isNext
@@ -148,73 +150,75 @@ export default function TournamentsView({
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2 min-w-0">
-                        <h3 className="font-bold text-base leading-tight text-slate-100">
-                          {t.name}
-                        </h3>
-                        {isNext && (
-                          <span className="px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-600 text-white shrink-0">
-                            Next
-                          </span>
+                      <div className="flex items-start justify-between gap-1.5 min-w-0">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+                          <h3 className="font-bold text-lg leading-tight text-slate-100">
+                            {t.name}
+                          </h3>
+                          {isNext && (
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider leading-tight bg-blue-600 text-white shrink-0">
+                              Next
+                            </span>
+                          )}
+                        </div>
+
+                        {isAdmin && (
+                          <div className="flex items-center gap-0.5 shrink-0 -mr-1.5 -my-0.5">
+                            <button
+                              onClick={() => openEdit(t)}
+                              className="w-7 h-7 flex items-center justify-center rounded-full text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition"
+                              title="Edit tournament"
+                              aria-label="Edit tournament"
+                            >
+                              <Pencil className="w-3.5 h-3.5" />
+                            </button>
+                            <button
+                              onClick={() => setPendingDelete(t)}
+                              className="w-7 h-7 flex items-center justify-center rounded-full text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
+                              title="Delete tournament"
+                              aria-label="Delete tournament"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
                         )}
                       </div>
 
-                      <div className="text-[13px] text-slate-400 mt-0.5">
+                      <div className="text-[13px] text-slate-400 mt-1">
                         {t.dateLabel}
                         {t.sortDate ? `, ${t.sortDate.slice(0, 4)}` : ''}
                       </div>
                     </div>
-
-                    {isAdmin && (
-                      <div className="flex items-center gap-1 shrink-0">
-                        <button
-                          onClick={() => openEdit(t)}
-                          className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition"
-                          title="Edit tournament"
-                          aria-label="Edit tournament"
-                        >
-                          <Pencil className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          onClick={() => {
-                            if (window.confirm(`Remove "${t.name}"?`)) {
-                              onDeleteTournament(t.id);
-                            }
-                          }}
-                          className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
-                          title="Delete tournament"
-                          aria-label="Delete tournament"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    )}
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
+                    <div className="min-w-0">
                       {t.location ? (
                         hasLocation ? (
                           <a
                             href={getMapUrl(t.location, t.address)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:underline"
+                            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:underline leading-snug"
                           >
                             <MapPin className="w-3.5 h-3.5 shrink-0" />
-                            <span>{t.location}</span>
-                            <span className="text-slate-400 font-normal">↗</span>
+                            <span>
+                              {t.location}{' '}
+                              <span className="text-slate-400 font-normal">↗</span>
+                            </span>
                           </a>
                         ) : t.address ? (
                           <a
                             href={getMapUrl(t.address)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:underline"
+                            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:underline leading-snug"
                           >
                             <MapPin className="w-3.5 h-3.5 shrink-0" />
-                            <span>{t.address}</span>
-                            <span className="text-slate-400 font-normal">↗</span>
+                            <span>
+                              {t.address}{' '}
+                              <span className="text-slate-400 font-normal">↗</span>
+                            </span>
                           </a>
                         ) : (
                           <span className="text-[13px] text-slate-400">{t.location}</span>
@@ -224,7 +228,7 @@ export default function TournamentsView({
 
                     <button
                       onClick={() => exportTournamentIcs(t)}
-                      className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800/70 hover:bg-slate-800 text-slate-300 hover:text-slate-100 transition shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-transparent hover:bg-slate-800/70 border border-slate-700/80 text-slate-300 hover:text-slate-100 transition shrink-0"
                       title="Add to calendar (.ics)"
                     >
                       <CalendarPlus className="w-3.5 h-3.5 text-blue-400" />
@@ -365,6 +369,18 @@ export default function TournamentsView({
           </div>
         </div>
       )}
+      <ConfirmModal
+        open={Boolean(pendingDelete)}
+        title="Remove tournament?"
+        message={pendingDelete ? `Remove "${pendingDelete.name}" from the schedule?` : ''}
+        confirmLabel="Remove"
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          const target = pendingDelete;
+          setPendingDelete(null);
+          if (target) onDeleteTournament(target.id);
+        }}
+      />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Bell, Car, KeyRound, MapPin, MessageCircle, Pencil, Phone, Plus, Shield
 import { getAvatarColor, getCarpoolPlayerIdSet, getInitials } from '../utils/schedule';
 import { buildSmsUrl, getMapUrl } from '../utils/maps';
 import { getNotificationPermission, isPushConfigured, sendTestPushToSelf } from '../utils/push';
+import ConfirmModal from './ConfirmModal';
 import DriverEngagementView from './DriverEngagementView';
 import GuestPoolView from './GuestPoolView';
 
@@ -43,6 +44,7 @@ export default function AdminRoster({
 }) {
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
+  const [pendingRemoveParent, setPendingRemoveParent] = useState(null);
   const [subView, setSubView] = useState(() => {
     try {
       const saved = sessionStorage.getItem('avidity_team_subview');
@@ -808,15 +810,7 @@ export default function AdminRoster({
                                 </button>
                                 {!isSelf && (
                                   <button
-                                    onClick={() => {
-                                      if (
-                                        window.confirm(
-                                          `Remove ${parent.name} (${parent.email || parent.id}) from this season?`
-                                        )
-                                      ) {
-                                        onRemoveParent(parent.id);
-                                      }
-                                    }}
+                                    onClick={() => setPendingRemoveParent(parent)}
                                     className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-full text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
                                     title="Remove parent"
                                   >
@@ -1224,6 +1218,22 @@ export default function AdminRoster({
       )}
         </>
       )}
+      <ConfirmModal
+        open={Boolean(pendingRemoveParent)}
+        title="Remove parent?"
+        message={
+          pendingRemoveParent
+            ? `Remove ${pendingRemoveParent.name} (${pendingRemoveParent.email || pendingRemoveParent.id}) from this season?`
+            : ''
+        }
+        confirmLabel="Remove"
+        onCancel={() => setPendingRemoveParent(null)}
+        onConfirm={() => {
+          const target = pendingRemoveParent;
+          setPendingRemoveParent(null);
+          if (target) onRemoveParent(target.id);
+        }}
+      />
     </div>
   );
 }

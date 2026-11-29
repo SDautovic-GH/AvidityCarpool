@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Car, MapPin, MessageCircle, Pencil, Phone, Trash2, UserPlus, Users, X } from 'lucide-react';
+import ConfirmModal from './ConfirmModal';
 import { buildSmsUrl, getMapUrl } from '../utils/maps';
 
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -28,6 +29,7 @@ export default function GuestPoolView({
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_GUEST_FORM);
   const [saving, setSaving] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState(null);
 
   const guestPlayers = useMemo(
     () => players.filter((pl) => pl.isGuest).sort((a, b) => (a.name || '').localeCompare(b.name || '')),
@@ -235,11 +237,13 @@ export default function GuestPoolView({
                     </button>
                     <button
                       type="button"
-                      onClick={() => {
-                        if (window.confirm(`Remove guest "${guest.name}" from the Guest Pool?`)) {
-                          onDeleteGuest(guest.id, guest.linkedParentId ? null : parent?.id);
-                        }
-                      }}
+                      onClick={() =>
+                        setPendingDelete({
+                          id: guest.id,
+                          name: guest.name,
+                          ownParentId: guest.linkedParentId ? null : parent?.id,
+                        })
+                      }
                       className="p-2 min-w-[34px] min-h-[34px] flex items-center justify-center rounded-full text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
                       title="Remove guest"
                     >
@@ -443,6 +447,18 @@ export default function GuestPoolView({
           </div>
         </div>
       )}
+      <ConfirmModal
+        open={Boolean(pendingDelete)}
+        title="Remove guest?"
+        message={pendingDelete ? `Remove "${pendingDelete.name}" from the Guest Pool?` : ''}
+        confirmLabel="Remove"
+        onCancel={() => setPendingDelete(null)}
+        onConfirm={() => {
+          const target = pendingDelete;
+          setPendingDelete(null);
+          if (target) onDeleteGuest(target.id, target.ownParentId);
+        }}
+      />
     </div>
   );
 }
