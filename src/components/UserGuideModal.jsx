@@ -122,7 +122,7 @@ export default function UserGuideModal({ isAdmin = false, onClose }) {
                     <strong className="text-slate-100">From Only</strong> (or{' '}
                     <strong className="text-slate-100">Ride To</strong> /{' '}
                     <strong className="text-slate-100">Ride From</strong>) for one direction. Tap{' '}
-                    <strong className="text-slate-100">×</strong> next to your player&apos;s name to leave a car.
+                    <strong className="text-slate-100">×</strong> next to your player&apos;s name to leave a car (choosing <strong className="text-slate-100">To Only</strong> / <strong className="text-slate-100">From Only</strong> or <strong className="text-slate-100">Both Ways</strong> if riding round-trip).
                   </li>
                   <li>
                     <strong className="text-slate-100">Guest Riders (G):</strong> Riders marked with a{' '}
@@ -151,7 +151,7 @@ export default function UserGuideModal({ isAdmin = false, onClose }) {
                     <strong className="text-slate-100">Stops &amp; Plan Changes:</strong> Tap{' '}
                     <strong className="text-slate-100">Stops</strong> on your car for rider addresses (1-tap Maps) and parent Call/Text links. Tap{' '}
                     <strong className="text-slate-100">Need Sub</strong> if you need another parent to{' '}
-                    <strong className="text-slate-100">Take Over</strong>, or <strong className="text-slate-100">Drop</strong> to cancel your drive.
+                    <strong className="text-slate-100">Take Over</strong>, or <strong className="text-slate-100">Drop</strong> to cancel your drive (both let you choose <strong className="text-slate-100">To Only</strong> / <strong className="text-slate-100">From Only</strong> or <strong className="text-slate-100">Both Ways</strong> when driving round-trip).
                   </li>
                 </ul>
               </section>

@@ -47,7 +47,7 @@ If your player is missing practice, tap the **`[Player Name]: Going`** button on
 
 1. Find a car with open seats (for example, `2 open`).
 2. Tap **Ride Both Ways** (when shown) to put your player in the same driver's car both to and from practice in one tap—or tap **One Way ▾** / **To Only** / **From Only** (or **Ride To** / **Ride From** on single-leg cars) to claim a seat for just that direction.
-3. Need to change plans? Tap the **`×`** next to your player's name to leave that car.
+3. Need to change plans? Tap the **`×`** next to your player's name to leave that car (when riding both ways, you can confirm **To Only** / **From Only** or **Both Ways** in one step).
 4. **Guest Riders (`G`):** Riders marked with a **`G`** badge are approved guest or sibling riders for that practice and count toward seat capacity and **Stops**. To request a guest rider, please reach out to **Lee-Anne**.
 
 ---
@@ -63,8 +63,8 @@ If your player is missing practice, tap the **`[Player Name]: Going`** button on
 ### Driving Tips & Plan Changes
 - **Rider Stops (for drivers):** Once at least one teammate joins your car, tap **Stops** on your car row to see each rider's home address (1-tap Maps), parent **Call** / **Text** buttons, and a gym Maps link.
 - **Adjust Seats for One Practice:** Use the inline **`N seats ▾`** dropdown next to the open-seat count on your car row to change seats for just that practice leg.
-- **Need a Sub:** Tap **Need Sub** on your car to alert other carpool drivers so someone can tap **Take Over** (tapping **Cancel Sub** withdraws the request and clears the alert).
-- **Cancel Driving:** Tap **Drop** to remove your car from that leg.
+- **Need a Sub:** Tap **Need Sub** on your car to alert other carpool drivers so someone can tap **Take Over** (tapping **Cancel Sub** withdraws the request and clears the alert). When driving both ways, you can choose **To Only** / **From Only** or **Both Ways**.
+- **Cancel Driving:** Tap **Drop** to remove your car (with **To Only** / **From Only** or **Both Ways** confirmation when driving round-trip).
 
 ---
 
