@@ -333,7 +333,7 @@ export default function DriverEngagementView({ players, parents, practices, toda
 
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
           <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-start gap-3 min-w-0">
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold shrink-0 ${getAvatarColor(
                   driverRow.parent.id
@@ -552,7 +552,7 @@ export default function DriverEngagementView({ players, parents, practices, toda
               className="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 space-y-2"
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
+                <div className="flex items-start gap-2.5 min-w-0">
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${getAvatarColor(
                       r.parent.id
