@@ -32,7 +32,7 @@ export default function ConfirmModal({
     >
       <div className="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden">
         <div className="flex items-start justify-between gap-3 px-5 pt-4 pb-3 border-b border-slate-800/80">
-          <h2 id="confirm-modal-title" className="text-base font-bold text-slate-100 leading-snug">
+          <h2 id="confirm-modal-title" className="text-lg font-bold text-slate-100 leading-snug">
             {title}
           </h2>
           <button
@@ -45,20 +45,20 @@ export default function ConfirmModal({
           </button>
         </div>
         {message && (
-          <p className="px-5 py-4 text-sm text-slate-300 leading-relaxed">{message}</p>
+          <p className="px-5 py-4 text-base text-slate-300 leading-relaxed">{message}</p>
         )}
-        <div className="px-5 py-3 bg-slate-950/50 border-t border-slate-800/80 flex items-center justify-end gap-2">
+        <div className="px-5 py-3.5 bg-slate-950/50 border-t border-slate-800/80 flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onCancel}
-            className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+            className="px-4 py-2 rounded-full text-[15px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
           >
             {cancelLabel}
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className={`px-4 py-1.5 rounded-full text-sm font-semibold transition ${
+            className={`px-4 py-2 rounded-full text-[15px] font-semibold transition ${
               destructive
                 ? 'bg-rose-600 hover:bg-rose-500 text-white'
                 : 'bg-blue-600 hover:bg-blue-500 text-white'

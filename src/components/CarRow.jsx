@@ -321,7 +321,7 @@ export default function CarRow({
             {isMyDrive && otherRiders.length > 0 && onOpenStopsModal && (
               <button
                 onClick={() => onOpenStopsModal(practice.id, leg, car.id)}
-                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold text-blue-300 border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 transition"
+                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-semibold text-blue-300 border border-blue-500/30 bg-blue-500/10 hover:bg-blue-500/20 transition"
                 title="View rider addresses and parent contacts"
               >
                 <MapPin className="w-3.5 h-3.5" />
@@ -330,7 +330,7 @@ export default function CarRow({
             )}
             <button
               onClick={() => onToggleNeedSub(practice.id, leg, car.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+              className={`px-3.5 py-1.5 rounded-full text-sm font-semibold border transition ${
                 isNeedsSub
                   ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border-amber-500/45'
                   : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border-amber-500/30'
@@ -352,7 +352,7 @@ export default function CarRow({
                   }
                   onDropDrive(practice.id, leg, car.id);
                 }}
-                className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-rose-400 border border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/15 transition"
+                className="px-3.5 py-1.5 rounded-full text-sm font-semibold text-rose-400 border border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/15 transition"
               >
                 Drop
               </button>
