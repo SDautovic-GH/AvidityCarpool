@@ -723,50 +723,54 @@ export default function PracticeCard({
               (isAdmin || (note.authorId && note.authorId === myParentId));
             return (
               <div key={note.id} className="flex items-start justify-between gap-2">
-                <div className="flex items-start gap-2 min-w-0">
+                <div className="flex items-start gap-2 min-w-0 flex-1">
                   <MessageSquare className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <div className="min-w-0 break-words leading-snug">
-                    <span className="font-medium">{note.text}</span>
-                    {note.authorName && (
-                      <span className="text-xs text-slate-400 font-normal"> — {note.authorName}</span>
-                    )}
-                    {isCarpoolMember && !isAdmin && note.teamWide && (
-                      <span className="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 align-middle">
-                        All Team
-                      </span>
+                  <div className="min-w-0 flex-1 break-words leading-snug">
+                    <div className="font-medium">{note.text}</div>
+                    {(note.authorName ||
+                      (isAdmin && !isReadOnly && onToggleNoteTeamWide) ||
+                      (isCarpoolMember && !isAdmin && note.teamWide)) && (
+                      <div className="mt-1 flex flex-wrap items-center gap-2">
+                        {note.authorName && (
+                          <span className="text-xs text-slate-400 font-normal">
+                            — {note.authorName}
+                          </span>
+                        )}
+                        {isAdmin && !isReadOnly && onToggleNoteTeamWide && (
+                          <button
+                            type="button"
+                            onClick={() => onToggleNoteTeamWide(practice.id, note.id)}
+                            title={
+                              note.teamWide
+                                ? 'Shown to all parents — tap to make Carpool only'
+                                : 'Carpool only — tap to share with all team parents'
+                            }
+                            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border transition whitespace-nowrap ${
+                              note.teamWide
+                                ? 'bg-blue-500/20 text-blue-300 border-blue-500/40 hover:bg-blue-500/30'
+                                : 'bg-transparent text-slate-400 border-slate-700/80 hover:text-slate-200 hover:border-slate-500'
+                            }`}
+                          >
+                            {note.teamWide ? '✓ All Team' : '+ All Team'}
+                          </button>
+                        )}
+                        {isCarpoolMember && !isAdmin && note.teamWide && (
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            All Team
+                          </span>
+                        )}
+                      </div>
                     )}
                   </div>
                 </div>
-                {(canDelete || (isAdmin && !isReadOnly && onToggleNoteTeamWide)) && (
-                  <div className="flex items-center gap-1 shrink-0">
-                    {isAdmin && !isReadOnly && onToggleNoteTeamWide && (
-                      <button
-                        type="button"
-                        onClick={() => onToggleNoteTeamWide(practice.id, note.id)}
-                        title={
-                          note.teamWide
-                            ? 'Shown to all parents — tap to make Carpool only'
-                            : 'Carpool only — tap to share with all team parents'
-                        }
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border transition whitespace-nowrap ${
-                          note.teamWide
-                            ? 'bg-blue-500/20 text-blue-300 border-blue-500/40 hover:bg-blue-500/30'
-                            : 'bg-transparent text-slate-400 border-slate-700/80 hover:text-slate-200 hover:border-slate-500'
-                        }`}
-                      >
-                        {note.teamWide ? '✓ All Team' : '+ All Team'}
-                      </button>
-                    )}
-                    {canDelete && onDeleteNote && (
-                      <button
-                        onClick={() => onDeleteNote(practice.id, note.id)}
-                        className="px-2 py-1 min-w-[28px] min-h-[28px] flex items-center justify-center rounded-full text-sm font-bold text-slate-400 hover:text-rose-400 hover:bg-slate-800/60 transition shrink-0"
-                        title="Delete note"
-                      >
-                        ×
-                      </button>
-                    )}
-                  </div>
+                {canDelete && onDeleteNote && (
+                  <button
+                    onClick={() => onDeleteNote(practice.id, note.id)}
+                    className="px-2 py-1 -mr-1 -mt-0.5 min-w-[28px] min-h-[28px] flex items-center justify-center rounded-full text-sm font-bold text-slate-400 hover:text-rose-400 hover:bg-slate-800/60 transition shrink-0"
+                    title="Delete note"
+                  >
+                    ×
+                  </button>
                 )}
               </div>
             );
