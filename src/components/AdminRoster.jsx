@@ -29,6 +29,7 @@ export default function AdminRoster({
   currentParent,
   currentParentEmail,
   isAdmin,
+  isCarpoolMember = true,
   onSavePlayerAndParent,
   onUpdateMyProfile,
   onUpdateSeasonNotifications,
@@ -315,7 +316,7 @@ export default function AdminRoster({
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {carpoolSmsUrl && (
+          {isCarpoolMember && carpoolSmsUrl && (
             <a
               href={carpoolSmsUrl}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
@@ -599,7 +600,7 @@ export default function AdminRoster({
                                 #{player.jerseyNumber}
                               </span>
                             )}
-                            {!isAdmin && carpoolPlayerIds.has(player.id) && (
+                            {!isAdmin && isCarpoolMember && carpoolPlayerIds.has(player.id) && (
                               <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-300 border border-blue-500/30 shrink-0">
                                 Carpool
                               </span>
@@ -703,16 +704,17 @@ export default function AdminRoster({
                                   Admin
                                 </span>
                               )}
-                              {canDrive ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                  <Car className="w-3 h-3" />
-                                  {parent.defaultSeats ?? 4} seats
-                                </span>
-                              ) : (
-                                <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400">
-                                  Non-driver
-                                </span>
-                              )}
+                              {isCarpoolMember &&
+                                (canDrive ? (
+                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                    <Car className="w-3 h-3" />
+                                    {parent.defaultSeats ?? 4} seats
+                                  </span>
+                                ) : (
+                                  <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400">
+                                    Non-driver
+                                  </span>
+                                ))}
                             </div>
                             <div className="text-[13px] text-slate-400 truncate mt-1">
                               {parent.email || parent.id}
@@ -1126,7 +1128,7 @@ export default function AdminRoster({
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
                 />
               </div>
-              {currentParent.canDrive !== false && (
+              {isCarpoolMember && currentParent.canDrive !== false && (
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1">
                     Default Carpool Seats
@@ -1144,6 +1146,7 @@ export default function AdminRoster({
                   </select>
                 </div>
               )}
+              {isCarpoolMember && (
               <div className="rounded-xl bg-slate-950/70 border border-slate-800 p-3.5 space-y-2.5">
                 <label className="flex items-start justify-between gap-3 cursor-pointer">
                   <div>
@@ -1196,6 +1199,7 @@ export default function AdminRoster({
                     );
                   })()}
               </div>
+              )}
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"

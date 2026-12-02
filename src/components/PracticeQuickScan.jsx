@@ -62,6 +62,7 @@ export default function PracticeQuickScan({
   allPlayers = [],
   currentParent,
   isAdmin,
+  isCarpoolMember = true,
   todayIso,
   firstUpcomingId,
   onOpenDriveModal,
@@ -197,6 +198,7 @@ export default function PracticeQuickScan({
                           : 'both';
 
                 const showDriveBtn =
+                  isCarpoolMember &&
                   !isCancelled &&
                   !isReadOnly &&
                   hasCarpool &&
@@ -274,7 +276,7 @@ export default function PracticeQuickScan({
                           >
                             {isCancelled ? (
                               <span className="text-xs font-semibold text-rose-400">Cancelled</span>
-                            ) : !hasCarpool ? (
+                            ) : !isCarpoolMember ? null : !hasCarpool ? (
                               <span className="text-xs text-slate-400">No Carpool</span>
                             ) : (
                               <>
@@ -285,7 +287,7 @@ export default function PracticeQuickScan({
                           </button>
 
                           <div className="flex items-center gap-3 shrink-0">
-                            {isAllSet && !isExpanded && (
+                            {isCarpoolMember && isAllSet && !isExpanded && (
                               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 whitespace-nowrap">
                                 ✓ All Set
                               </span>

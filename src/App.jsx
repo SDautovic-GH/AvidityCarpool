@@ -71,21 +71,24 @@ export default function App() {
   }, [viewMode]);
   const [showAllUpcoming, setShowAllUpcoming] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const [parentPreview, setParentPreview] = useState(() => {
+  const [previewMode, setPreviewMode] = useState(() => {
     try {
-      return sessionStorage.getItem('avidity_parent_preview') === '1';
+      const saved = sessionStorage.getItem('avidity_parent_preview');
+      if (saved === 'non-carpool') return 'non-carpool';
+      if (saved === 'carpool' || saved === '1') return 'carpool';
+      return 'none';
     } catch {
-      return false;
+      return 'none';
     }
-  });
+  }); // 'none' | 'carpool' | 'non-carpool'
 
   useEffect(() => {
     try {
-      sessionStorage.setItem('avidity_parent_preview', parentPreview ? '1' : '0');
+      sessionStorage.setItem('avidity_parent_preview', previewMode);
     } catch {
       // ignore storage errors
     }
-  }, [parentPreview]);
+  }, [previewMode]);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 400);
@@ -285,7 +288,7 @@ export default function App() {
     deleteTournament,
     batchCreateTournaments,
   } = useCarpoolData(user);
-  const effectiveIsAdmin = isAdmin && !parentPreview;
+  const effectiveIsAdmin = isAdmin && previewMode === 'none';
 
   const handleEnablePushOnDevice = async () => {
     try {
@@ -345,10 +348,29 @@ export default function App() {
   const now = new Date();
   const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
-  const carpoolPlayers = useMemo(() => {
-    const carpoolPlayerIds = getCarpoolPlayerIdSet(players, parents);
-    return players.filter((pl) => carpoolPlayerIds.has(pl.id));
-  }, [players, parents]);
+  const carpoolPlayerIdSet = useMemo(
+    () => getCarpoolPlayerIdSet(players, parents),
+    [players, parents]
+  );
+
+  const carpoolPlayers = useMemo(
+    () => players.filter((pl) => carpoolPlayerIdSet.has(pl.id)),
+    [players, carpoolPlayerIdSet]
+  );
+
+  const isCarpoolMember =
+    previewMode === 'non-carpool'
+      ? false
+      : previewMode === 'carpool'
+        ? true
+        : effectiveIsAdmin || Boolean(currentParent?.playerId && carpoolPlayerIdSet.has(currentParent.playerId));
+
+  useEffect(() => {
+    if (!isCarpoolMember) {
+      if (tab === 'my-drives') setTab('all');
+      if (onlyNeedsDriver) setOnlyNeedsDriver(false);
+    }
+  }, [isCarpoolMember, tab, onlyNeedsDriver]);
 
   const carpoolParents = useMemo(() => {
     const ids = new Set(carpoolPlayers.map((pl) => pl.id));
@@ -580,34 +602,42 @@ export default function App() {
                   ))}
                 </select>
               )}
-              <button
-                type="button"
-                onClick={openNotificationsInbox}
-                className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition"
-                title="Recent Alerts"
-                aria-label="Recent Alerts"
-              >
-                <Bell className="w-3.5 h-3.5 text-blue-400" />
-                <span>Alerts</span>
-                {unreadNotifCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-blue-600 text-white tabular-nums">
-                    {unreadNotifCount}
-                  </span>
-                )}
-              </button>
+              {isCarpoolMember && (
+                <button
+                  type="button"
+                  onClick={openNotificationsInbox}
+                  className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition"
+                  title="Recent Alerts"
+                  aria-label="Recent Alerts"
+                >
+                  <Bell className="w-3.5 h-3.5 text-blue-400" />
+                  <span>Alerts</span>
+                  {unreadNotifCount > 0 && (
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-blue-600 text-white tabular-nums">
+                      {unreadNotifCount}
+                    </span>
+                  )}
+                </button>
+              )}
               {isAdmin && (
                 <button
                   type="button"
-                  onClick={() => setParentPreview((v) => !v)}
+                  onClick={() =>
+                    setPreviewMode((m) => (m === 'none' ? 'carpool' : 'none'))
+                  }
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold border transition ${
-                    parentPreview
+                    previewMode !== 'none'
                       ? 'bg-amber-500/15 border-amber-500/40 text-amber-300 hover:bg-amber-500/25'
                       : 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300'
                   }`}
-                  title={parentPreview ? 'Exit Parent View back to Admin Mode' : 'Preview app as a regular parent'}
+                  title={
+                    previewMode !== 'none'
+                      ? 'Exit Preview back to Admin Mode'
+                      : 'Preview app as a Carpool or Non-Carpool parent'
+                  }
                 >
                   <Eye className="w-3.5 h-3.5" />
-                  <span>{parentPreview ? 'Admin Mode' : 'Parent View'}</span>
+                  <span>{previewMode !== 'none' ? 'Admin Mode' : 'Parent View'}</span>
                 </button>
               )}
               <button
@@ -629,18 +659,20 @@ export default function App() {
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={openNotificationsInbox}
-              className="relative sm:hidden w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 transition"
-              aria-label="Recent Alerts"
-              title="Recent Alerts"
-            >
-              <Bell className="w-4 h-4 text-blue-400" />
-              {unreadNotifCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-blue-500 ring-2 ring-slate-950" />
-              )}
-            </button>
+            {isCarpoolMember && (
+              <button
+                type="button"
+                onClick={openNotificationsInbox}
+                className="relative sm:hidden w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 transition"
+                aria-label="Recent Alerts"
+                title="Recent Alerts"
+              >
+                <Bell className="w-4 h-4 text-blue-400" />
+                {unreadNotifCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-blue-500 ring-2 ring-slate-950" />
+                )}
+              </button>
+            )}
 
             <button
               type="button"
@@ -729,21 +761,44 @@ export default function App() {
                     )
                   )}
                   {isAdmin && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setParentPreview((v) => !v);
-                        setMenuOpen(false);
-                      }}
-                      className={`w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold transition ${
-                        parentPreview
-                          ? 'bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40'
-                          : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
-                      }`}
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      {parentPreview ? 'Back to Admin Mode' : 'Parent View'}
-                    </button>
+                    previewMode !== 'none' ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPreviewMode('none');
+                          setMenuOpen(false);
+                        }}
+                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        Back to Admin Mode
+                      </button>
+                    ) : (
+                      <div className="space-y-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPreviewMode('carpool');
+                            setMenuOpen(false);
+                          }}
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          Parent View (Carpool)
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPreviewMode('non-carpool');
+                            setMenuOpen(false);
+                          }}
+                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          Non-Carpool View
+                        </button>
+                      </div>
+                    )
                   )}
                   <button
                     type="button"
@@ -777,7 +832,9 @@ export default function App() {
             ).length;
             const tabs = [
               { id: 'all', label: 'Practices', count: upcomingCount },
-              { id: 'my-drives', label: 'My Drives', count: myDrivesCount },
+              ...(isCarpoolMember
+                ? [{ id: 'my-drives', label: 'My Drives', count: myDrivesCount }]
+                : []),
               { id: 'tournaments', label: 'Events', count: tournaments.length },
               { id: 'roster', label: 'Team', count: 0 },
             ];
@@ -826,22 +883,37 @@ export default function App() {
       </header>
 
       <main className="w-full max-w-4xl mx-auto px-2 sm:px-4 pt-3 pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:pb-10 space-y-3">
-        {isAdmin && parentPreview && (
-          <div className="rounded-2xl bg-amber-500/10 border border-amber-500/35 px-3.5 py-2.5 flex items-center justify-between gap-2">
+        {isAdmin && previewMode !== 'none' && (
+          <div className="rounded-2xl bg-amber-500/10 border border-amber-500/35 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-[13px] font-semibold text-amber-300 min-w-0">
               <Eye className="w-4 h-4 text-amber-300 shrink-0" />
-              <span className="truncate">Viewing as regular parent</span>
+              <span className="truncate">
+                {previewMode === 'non-carpool'
+                  ? 'Viewing as Non-Carpool parent'
+                  : 'Viewing as Carpool parent'}
+              </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setParentPreview(false)}
-              className="px-3 py-1 min-h-[30px] rounded-full text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition shrink-0"
-            >
-              Back to Admin
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  setPreviewMode((m) => (m === 'carpool' ? 'non-carpool' : 'carpool'))
+                }
+                className="px-3 py-1 min-h-[30px] rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-500/30 transition shrink-0"
+              >
+                {previewMode === 'non-carpool' ? 'Switch to Carpool' : 'Switch to Non-Carpool'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreviewMode('none')}
+                className="px-3 py-1 min-h-[30px] rounded-full text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition shrink-0"
+              >
+                Back to Admin
+              </button>
+            </div>
           </div>
         )}
-        {!loading && activeSeason && currentParent && (
+        {!loading && activeSeason && currentParent && isCarpoolMember && (
           <PushOptInBanner
             currentParent={currentParent}
             seasonNotifications={activeSeason.notifications}
@@ -896,6 +968,7 @@ export default function App() {
             currentParent={currentParent}
             currentParentEmail={user.email}
             isAdmin={effectiveIsAdmin}
+            isCarpoolMember={isCarpoolMember}
             onSavePlayerAndParent={(payload) =>
               runAction(() => savePlayerAndParent(payload), 'Roster updated')
             }
@@ -985,7 +1058,7 @@ export default function App() {
                       <ChevronDown className="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute right-2" />
                     </div>
                   )}
-                  {monthFilter !== 'past' && (needsDriverCount > 0 || onlyNeedsDriver) && (
+                  {isCarpoolMember && monthFilter !== 'past' && (needsDriverCount > 0 || onlyNeedsDriver) && (
                     <button
                       type="button"
                       onClick={() => setOnlyNeedsDriver((v) => !v)}
@@ -1129,6 +1202,7 @@ export default function App() {
                   shortPlayerNames={shortPlayerNames}
                   currentParent={currentParent}
                   isAdmin={effectiveIsAdmin}
+                  isCarpoolMember={isCarpoolMember}
                   onToggleAttendance={(practiceId, playerId) =>
                     runAction(() => toggleAttendance(practiceId, playerId))
                   }
@@ -1264,6 +1338,7 @@ export default function App() {
                     allPlayers={players}
                     currentParent={currentParent}
                     isAdmin={effectiveIsAdmin}
+                    isCarpoolMember={isCarpoolMember}
                     todayIso={todayIso}
                     firstUpcomingId={firstUpcomingId}
                     onOpenDriveModal={(practiceId, leg) =>
@@ -1318,7 +1393,9 @@ export default function App() {
         ).length;
         const mobileTabs = [
           { id: 'all', label: 'Practices', Icon: Calendar, badge: upcomingCount, badgeBg: 'bg-slate-700 text-slate-100' },
-          { id: 'my-drives', label: 'My Drives', Icon: Car, badge: myDrivesCount, badgeBg: 'bg-blue-600 text-white' },
+          ...(isCarpoolMember
+            ? [{ id: 'my-drives', label: 'My Drives', Icon: Car, badge: myDrivesCount, badgeBg: 'bg-blue-600 text-white' }]
+            : []),
           { id: 'tournaments', label: 'Events', Icon: Trophy, badge: tournaments.length, badgeBg: 'bg-slate-700 text-slate-100' },
           { id: 'roster', label: 'Team', Icon: Users, badge: 0, badgeBg: '' },
         ];

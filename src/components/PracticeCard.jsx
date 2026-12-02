@@ -31,6 +31,7 @@ export default function PracticeCard({
   shortPlayerNames,
   currentParent,
   isAdmin,
+  isCarpoolMember = true,
   onToggleAttendance,
   onOpenDriveModal,
   onOpenAssignModal,
@@ -408,6 +409,20 @@ export default function PracticeCard({
   };
 
   const notesList = getPracticeNotes(practice);
+  const visibleNotes = (() => {
+    if (isCarpoolMember) return notesList;
+    const adminParents = carpoolParents.filter((p) => p.role === 'admin');
+    const adminIds = new Set(adminParents.map((p) => p.id).filter(Boolean));
+    const adminNames = new Set(
+      adminParents.map((p) => (p.name || '').trim().toLowerCase()).filter(Boolean)
+    );
+    return notesList.filter((n) => {
+      if (n.authorId && adminIds.has(n.authorId)) return true;
+      if (n.authorName && adminNames.has(n.authorName.trim().toLowerCase())) return true;
+      if (!n.authorId && !n.authorName) return true;
+      return false;
+    });
+  })();
 
   const adminPracticeActions = isAdmin ? (
     <div className="flex items-center gap-0.5 shrink-0 -mr-1.5 -my-0.5">
@@ -442,12 +457,14 @@ export default function PracticeCard({
     <div
       className={`rounded-2xl bg-slate-900 border ${
         isFirstUpcoming && !isCancelled ? 'border-blue-500/55' : 'border-slate-700/80'
-      } pt-3.5 px-3.5 sm:pt-4 sm:px-4 pb-0 space-y-3 min-w-0 overflow-hidden`}
+      } pt-3.5 px-3.5 sm:pt-4 sm:px-4 ${
+        isCarpoolMember ? 'pb-0' : 'pb-3.5 sm:pb-4'
+      } space-y-3 min-w-0 overflow-hidden`}
     >
       <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-start gap-2.5 min-w-0">
           <div
             className={`relative w-11 h-11 rounded-xl ${
-              isSatisfied
+              isCarpoolMember && isSatisfied
                 ? 'bg-emerald-500/15 border border-emerald-500/30'
                 : isFirstUpcoming && !isCancelled
                   ? 'bg-blue-500/15 border border-blue-500/30'
@@ -456,7 +473,7 @@ export default function PracticeCard({
           >
             <span
               className={`text-[10px] font-bold uppercase tracking-wider leading-none ${
-                isSatisfied
+                isCarpoolMember && isSatisfied
                   ? 'text-emerald-400'
                   : isFirstUpcoming && !isCancelled
                     ? 'text-blue-400'
@@ -466,7 +483,7 @@ export default function PracticeCard({
               {month}
             </span>
             <span className="text-lg font-extrabold leading-tight mt-0.5">{dateNum}</span>
-            {isSatisfied && (
+            {isCarpoolMember && isSatisfied && (
               <span
                 className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center"
                 title={hasAnyCarpool ? 'Carpool covered' : 'No carpool needed'}
@@ -487,12 +504,12 @@ export default function PracticeCard({
                     {timingLabel}
                   </span>
                 )}
-                {isSatisfied && hasAnyCarpool && (
+                {isCarpoolMember && isSatisfied && hasAnyCarpool && (
                   <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold leading-tight bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 whitespace-nowrap">
                     All Set
                   </span>
                 )}
-                {hasAnySub && (
+                {isCarpoolMember && hasAnySub && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold leading-tight bg-amber-500/20 text-amber-300 border border-amber-500/40">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                     {subTo && subFrom
@@ -502,7 +519,7 @@ export default function PracticeCard({
                         : 'Needs Sub (From)'}
                   </span>
                 )}
-                {!isCancelled && carpoolMode !== 'both' && (
+                {isCarpoolMember && !isCancelled && carpoolMode !== 'both' && (
                   <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-tight bg-slate-800 text-slate-300 border border-slate-700">
                     {carpoolMode === 'from_only'
                       ? 'Carpool From Only'
@@ -516,12 +533,12 @@ export default function PracticeCard({
             </div>
             <div className="text-[13px] text-slate-400 mt-1">
               {practice.timeLabel}
-              {!isCancelled && ` • ${goingCount}/${players.length} going`}
+              {isCarpoolMember && !isCancelled && ` • ${goingCount}/${players.length} going`}
             </div>
           </div>
       </div>
 
-      {!isCancelled && myPlayer && (
+      {isCarpoolMember && !isCancelled && myPlayer && (
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           {isReadOnly ? (
             <span
@@ -679,36 +696,40 @@ export default function PracticeCard({
             <span className="text-slate-400 font-normal">↗</span>
           </span>
         </a>
-        <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
-          {!isCancelled && driveFlagText && (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-100">
-              {driveFlagText}
-            </span>
-          )}
-          {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && needsAnyDrivers && (
-            <button
-              onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
-              className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
-            >
-              + I can drive
-            </button>
-          )}
-          {!isCancelled && !isReadOnly && hasAnyCarpool && isAdmin && (!canDrive || drivesAllActive) && needsAnyDrivers && (
-            <button
-              onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
-              className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition"
-            >
-              + Assign driver
-            </button>
-          )}
-        </div>
+        {isCarpoolMember && (
+          <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+            {!isCancelled && driveFlagText && (
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-100">
+                {driveFlagText}
+              </span>
+            )}
+            {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && needsAnyDrivers && (
+              <button
+                onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
+                className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+              >
+                + I can drive
+              </button>
+            )}
+            {!isCancelled && !isReadOnly && hasAnyCarpool && isAdmin && (!canDrive || drivesAllActive) && needsAnyDrivers && (
+              <button
+                onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
+                className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition"
+              >
+                + Assign driver
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
-      {notesList.length > 0 && (
+      {visibleNotes.length > 0 && (
         <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 border-l-4 border-l-amber-400 px-3.5 py-2.5 space-y-2 text-sm text-slate-100">
-          {notesList.map((note) => {
+          {visibleNotes.map((note) => {
             const canDelete =
-              !isReadOnly && (isAdmin || (note.authorId && note.authorId === myParentId));
+              isCarpoolMember &&
+              !isReadOnly &&
+              (isAdmin || (note.authorId && note.authorId === myParentId));
             return (
               <div key={note.id} className="flex items-start justify-between gap-2">
                 <div className="flex items-start gap-2 min-w-0">
@@ -735,7 +756,7 @@ export default function PracticeCard({
         </div>
       )}
 
-      {!isCancelled && hasAnyCarpool && (
+      {isCarpoolMember && !isCancelled && hasAnyCarpool && (
         toEnabled && fromEnabled ? (
           showConsolidated || isBothEmpty ? (
             <div className={`-mx-3.5 sm:mx-0 ${!addingGuest ? 'mb-0! sm:mb-3!' : ''}`}>
@@ -896,6 +917,7 @@ export default function PracticeCard({
         </div>
       ) : null}
 
+      {isCarpoolMember && (
       <div
         className={`-mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:bg-transparent sm:pb-1 ${
           !isCancelled && hasAnyCarpool
@@ -981,6 +1003,7 @@ export default function PracticeCard({
           </div>
         )}
       </div>
+      )}
 
       <ConfirmModal
         open={confirmDeleteOpen}
