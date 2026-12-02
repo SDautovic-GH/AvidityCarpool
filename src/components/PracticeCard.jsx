@@ -409,20 +409,7 @@ export default function PracticeCard({
   };
 
   const notesList = getPracticeNotes(practice);
-  const visibleNotes = (() => {
-    if (isCarpoolMember) return notesList;
-    const adminParents = carpoolParents.filter((p) => p.role === 'admin');
-    const adminIds = new Set(adminParents.map((p) => p.id).filter(Boolean));
-    const adminNames = new Set(
-      adminParents.map((p) => (p.name || '').trim().toLowerCase()).filter(Boolean)
-    );
-    return notesList.filter((n) => {
-      if (n.authorId && adminIds.has(n.authorId)) return true;
-      if (n.authorName && adminNames.has(n.authorName.trim().toLowerCase())) return true;
-      if (!n.authorId && !n.authorName) return true;
-      return false;
-    });
-  })();
+  const visibleNotes = isCarpoolMember ? notesList : [];
 
   const adminPracticeActions = isAdmin ? (
     <div className="flex items-center gap-0.5 shrink-0 -mr-1.5 -my-0.5">
