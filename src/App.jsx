@@ -1566,7 +1566,11 @@ export default function App() {
       })()}
 
       {guideModalOpen && (
-        <UserGuideModal isAdmin={effectiveIsAdmin} onClose={() => setGuideModalOpen(false)} />
+        <UserGuideModal
+          isAdmin={effectiveIsAdmin}
+          isCarpoolMember={isCarpoolMember}
+          onClose={() => setGuideModalOpen(false)}
+        />
       )}
 
       {notifModalOpen && (

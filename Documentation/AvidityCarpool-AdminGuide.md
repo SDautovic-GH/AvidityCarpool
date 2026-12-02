@@ -58,9 +58,10 @@ This guide covers all team administrator capabilities in **Avidity Carpool** (`h
 ## 5. Ride Assignments, Guests & Overrides (`Practices` Tab)
 
 - **Assign a Driver:** Tap **+ I can drive** or **+ Assign driver** on any practice card and pick any drivable parent from the **Driver (Admin)** dropdown (for that practice or all upcoming practices on that weekday).
-- **Override Need Sub / Adjust Seats / Remove a Driver:** On any car row, use **`N seats ▾`** to adjust seats for that leg, tap **Need Sub** / **Cancel Sub** to override sub status, **Take Over** on a sub-needed car, or **Drop** (with confirmation) to remove that driver from that leg only.
-- **Assign or Remove Riders:** Under *Needs ride / Need ride*, tap any player's **`[Name] +`** button to assign them to a confirmed car—with a **`Both Ways`** option whenever that driver has open seats on both legs and the player doesn't already have a ride the other way—or tap **`×`** next to any rider to remove them.
+- **Override Need Sub / Adjust Seats / Remove a Driver:** On any car row, use **`N seats ▾`** to adjust seats for that leg, tap **Need Sub** / **Cancel Sub** to override sub status, **Take Over** on a sub-needed car, or **Drop** to remove that driver (choosing **To Only** / **From Only** or **Both Ways** when driving round-trip).
+- **Assign or Remove Riders:** Under *Needs ride / Need ride*, tap any player's **`[Name] +`** button to assign them to a confirmed car—with a **`Both Ways`** option whenever that driver has open seats on both legs and the player doesn't already have a ride the other way—or tap **`×`** next to any rider to remove them (with **To Only** / **From Only** or **Both Ways** confirmation).
 - **Practice Guests:** Tap **`+ Guest`** on any practice card to add a guest from the Guest Pool (or type a one-off guest name, max 10 per practice) and assign them to a car.
+- **Team-Wide Notes & Non-Carpool View:** Practice notes default to Carpool-only. Check **All Team** when adding a note—or tap **`+ All Team`** / **`✓ All Team`** on any existing note—to share it with non-carpool parents (who see a streamlined Practices, Events, and Team Roster view without carpool details). Use **Parent View** (or **Non-Carpool View** in the mobile `•••` menu / preview banner) anytime to preview either experience.
 - **Delete Any Note:** Admins can delete any parent's practice note on a card.
 
 ---

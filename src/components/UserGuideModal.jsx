@@ -1,9 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen, Shield, X } from 'lucide-react';
 
-export default function UserGuideModal({ isAdmin = false, onClose }) {
+export default function UserGuideModal({ isAdmin = false, isCarpoolMember = true, onClose }) {
   const [tab, setTab] = useState('parent'); // 'parent' | 'admin'
   const dialogRef = useRef(null);
+  const isNonCarpoolParent = !isAdmin && !isCarpoolMember;
+  const modalTitle =
+    tab === 'admin' && isAdmin
+      ? 'Admin Guide'
+      : isNonCarpoolParent
+        ? 'Team Schedule Guide'
+        : 'Parent User Guide';
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -25,14 +32,14 @@ export default function UserGuideModal({ isAdmin = false, onClose }) {
       onClick={(e) => {
         if (e.target === dialogRef.current) onClose();
       }}
-      aria-label={tab === 'admin' ? 'Admin Guide' : 'Parent User Guide'}
+      aria-label={modalTitle}
       className="fixed inset-0 m-auto p-0 w-[calc(100%-2rem)] max-w-lg max-h-[85dvh] bg-transparent border-0 overflow-hidden rounded-2xl shadow-2xl"
     >
       <div className="w-full max-h-[85dvh] flex flex-col rounded-2xl bg-slate-900 border border-slate-800 text-slate-100 overflow-hidden ">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 shrink-0 touch-none">
           <h2 className="text-lg font-bold text-slate-100 flex items-center gap-2">
             <BookOpen className="w-4 h-4 text-blue-400" />
-            {tab === 'admin' ? 'Admin Guide' : 'Parent User Guide'}
+            {modalTitle}
           </h2>
           <button
             type="button"
@@ -75,7 +82,71 @@ export default function UserGuideModal({ isAdmin = false, onClose }) {
         )}
 
         <div className="p-5 overflow-y-auto overscroll-y-contain space-y-5 text-[15px] text-slate-300 leading-relaxed">
-          {tab === 'parent' ? (
+          {isNonCarpoolParent ? (
+            <>
+              <section className="space-y-1.5">
+                <h3 className="text-base font-bold text-slate-100">1. Practice Schedule (Cards &amp; Scan)</h3>
+                <ul className="list-disc pl-4 space-y-1.5">
+                  <li>
+                    <strong className="text-slate-100">Cards vs. Scan:</strong> Switch between{' '}
+                    <strong className="text-slate-100">Cards</strong> (full practice date, time, gym, and team announcements) and{' '}
+                    <strong className="text-slate-100">Scan</strong> (condensed monthly list with weekday filters — tap{' '}
+                    <strong className="text-slate-100">View ▾</strong> on any row to expand).
+                  </li>
+                  <li>
+                    <strong className="text-slate-100">Filters &amp; Back to Top:</strong> Use{' '}
+                    <strong className="text-slate-100">All Upcoming</strong> to filter by month or past practices. Tap{' '}
+                    <strong className="text-slate-100">All Upcoming</strong>, the active tab, or the floating{' '}
+                    <strong className="text-slate-100">↑</strong> button anytime to jump back to the top.
+                  </li>
+                  <li>
+                    <strong className="text-slate-100">Gym Directions:</strong> Tap{' '}
+                    <strong className="text-blue-400">St. John&apos;s Prep ↗</strong> or{' '}
+                    <strong className="text-blue-400">Danvers Indoor Sports ↗</strong> on any card to open Apple Maps or Google Maps.
+                  </li>
+                  <li>
+                    <strong className="text-slate-100">Team Announcements:</strong> Team-wide notes posted by admins (such as schedule changes or Media Day) appear in an amber banner on that practice card.
+                  </li>
+                </ul>
+              </section>
+
+              <section className="space-y-1.5">
+                <h3 className="text-base font-bold text-slate-100">2. Events (Tournaments) &amp; Calendar</h3>
+                <ul className="list-disc pl-4 space-y-1.5">
+                  <li>
+                    Open the <strong className="text-slate-100">Events</strong> tab to view upcoming tournaments, venue directions, and notes.
+                  </li>
+                  <li>
+                    Tap <strong className="text-slate-100">+ Calendar</strong> on any tournament to export an{' '}
+                    <code className="text-xs bg-slate-800 px-1 py-0.5 rounded">.ics</code> file directly to Apple Calendar or Google Calendar.
+                  </li>
+                </ul>
+              </section>
+
+              <section className="space-y-1.5">
+                <h3 className="text-base font-bold text-slate-100">3. Team Roster &amp; Your Info</h3>
+                <ul className="list-disc pl-4 space-y-1.5">
+                  <li>
+                    Open the <strong className="text-slate-100">Team</strong> tab for the full player &amp; parent roster with 1-tap{' '}
+                    <strong className="text-slate-100">Call</strong>, <strong className="text-slate-100">Text</strong>,{' '}
+                    <strong className="text-slate-100">Maps</strong>, and <strong className="text-slate-100">Text Team</strong> links.
+                  </li>
+                  <li>
+                    Tap <strong className="text-slate-100">Edit My Info</strong> to update your name, phone number, or home address anytime.
+                  </li>
+                </ul>
+              </section>
+
+              <section className="space-y-1.5">
+                <h3 className="text-base font-bold text-slate-100">4. Save to Your Home Screen</h3>
+                <p className="text-xs text-slate-400">
+                  For the best app-like experience, add Avidity Carpool to your Home Screen: on iPhone (Safari) tap{' '}
+                  <strong className="text-slate-200">Share → Add to Home Screen</strong>; on Android (Chrome) tap{' '}
+                  <strong className="text-slate-200">⋮ → Add to Home screen</strong>.
+                </p>
+              </section>
+            </>
+          ) : tab === 'parent' ? (
             <>
               <section className="space-y-1.5">
                 <h3 className="text-base font-bold text-slate-100">1. Reading Practices &amp; Quick Scan</h3>
@@ -245,8 +316,16 @@ export default function UserGuideModal({ isAdmin = false, onClose }) {
                     Tap <strong className="text-slate-100">+ Guest</strong> on any practice card to add a guest from the Guest Pool (or a one-off guest, max 10 per practice) and assign them to a car.
                   </li>
                   <li>
-                    Use <strong className="text-slate-100">Parent View</strong> (top bar on desktop, or inside the{' '}
-                    <strong className="text-slate-100">•••</strong> menu on mobile) anytime to preview the exact non-admin parent experience, then tap{' '}
+                    <strong className="text-slate-100">Team-Wide Notes:</strong> Notes default to Carpool-only. Check{' '}
+                    <strong className="text-slate-100">All Team</strong> when adding a note — or tap{' '}
+                    <strong className="text-slate-100">+ All Team</strong> /{' '}
+                    <strong className="text-blue-300">✓ All Team</strong> on any existing note — to share it with non-carpool parents as well.
+                  </li>
+                  <li>
+                    Use <strong className="text-slate-100">Parent View</strong> (top bar on desktop, or{' '}
+                    <strong className="text-slate-100">Parent View (Carpool)</strong> /{' '}
+                    <strong className="text-slate-100">Non-Carpool View</strong> inside the{' '}
+                    <strong className="text-slate-100">•••</strong> menu on mobile) anytime to preview either parent experience, then tap{' '}
                     <strong className="text-slate-100">Back to Admin</strong> to return.
                   </li>
                 </ul>
