@@ -2,13 +2,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen, Shield, X } from 'lucide-react';
 
 export default function UserGuideModal({ isAdmin = false, isCarpoolMember = true, onClose }) {
-  const [tab, setTab] = useState('parent'); // 'parent' | 'admin'
+  const [tab, setTab] = useState('parent'); // 'parent' | 'non-carpool' | 'admin'
   const dialogRef = useRef(null);
   const isNonCarpoolParent = !isAdmin && !isCarpoolMember;
+  const activeTab = isNonCarpoolParent ? 'non-carpool' : tab;
   const modalTitle =
-    tab === 'admin' && isAdmin
+    activeTab === 'admin' && isAdmin
       ? 'Admin Guide'
-      : isNonCarpoolParent
+      : activeTab === 'non-carpool'
         ? 'Team Schedule Guide'
         : 'Parent User Guide';
 
@@ -53,36 +54,47 @@ export default function UserGuideModal({ isAdmin = false, isCarpoolMember = true
 
         {isAdmin && (
           <div className="px-5 pt-3 shrink-0 touch-none">
-            <div className="inline-flex p-1 rounded-full bg-slate-950 border border-slate-800 text-sm font-semibold">
+            <div className="inline-flex p-1 rounded-full bg-slate-950 border border-slate-800 text-xs sm:text-sm font-semibold">
               <button
                 type="button"
                 onClick={() => setTab('parent')}
-                className={`px-3.5 py-1.5 rounded-full transition ${
+                className={`px-3 py-1.5 rounded-full transition whitespace-nowrap ${
                   tab === 'parent'
                     ? 'bg-blue-600 text-white'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
-                Parent Guide
+                Carpool
+              </button>
+              <button
+                type="button"
+                onClick={() => setTab('non-carpool')}
+                className={`px-3 py-1.5 rounded-full transition whitespace-nowrap ${
+                  tab === 'non-carpool'
+                    ? 'bg-blue-600 text-white'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                Non-Carpool
               </button>
               <button
                 type="button"
                 onClick={() => setTab('admin')}
-                className={`inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full transition ${
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full transition whitespace-nowrap ${
                   tab === 'admin'
                     ? 'bg-blue-600 text-white'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
                 <Shield className="w-3 h-3" />
-                Admin Guide
+                Admin
               </button>
             </div>
           </div>
         )}
 
         <div className="p-5 overflow-y-auto overscroll-y-contain space-y-5 text-[15px] text-slate-300 leading-relaxed">
-          {isNonCarpoolParent ? (
+          {activeTab === 'non-carpool' ? (
             <>
               <section className="space-y-1.5">
                 <h3 className="text-base font-bold text-slate-100">1. Practice Schedule (Cards &amp; Scan)</h3>
