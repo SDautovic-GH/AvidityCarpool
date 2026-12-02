@@ -748,7 +748,7 @@ export default function AdminRoster({
                                 )}
                               </div>
                             )}
-                            {(parent.phone || parent.address) && (
+                            {(parent.phone || (isCarpoolMember && parent.address)) && (
                               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-slate-400 mt-1">
                                 {parent.phone && (
                                   <span className="inline-flex items-center gap-2">
@@ -770,7 +770,7 @@ export default function AdminRoster({
                                     </a>
                                   </span>
                                 )}
-                                {parent.address && (
+                                {isCarpoolMember && parent.address && (
                                   <a
                                     href={getMapUrl(parent.address)}
                                     target="_blank"

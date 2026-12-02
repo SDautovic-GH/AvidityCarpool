@@ -140,8 +140,8 @@ export default function UserGuideModal({ isAdmin = false, isCarpoolMember = true
                 <ul className="list-disc pl-4 space-y-1.5">
                   <li>
                     Open the <strong className="text-slate-100">Team</strong> tab for the full player &amp; parent roster with 1-tap{' '}
-                    <strong className="text-slate-100">Call</strong>, <strong className="text-slate-100">Text</strong>,{' '}
-                    <strong className="text-slate-100">Maps</strong>, and <strong className="text-slate-100">Text Team</strong> links.
+                    <strong className="text-slate-100">Call</strong>, <strong className="text-slate-100">Text</strong>, and{' '}
+                    <strong className="text-slate-100">Text Team</strong> links.
                   </li>
                   <li>
                     Tap <strong className="text-slate-100">Edit My Info</strong> to update your name, phone number, or home address anytime.
