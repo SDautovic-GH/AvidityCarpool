@@ -161,6 +161,14 @@ export const DEFAULT_2627_TOURNAMENTS = [
     notes: 'Wave: AM',
   },
   {
+    name: 'NE Winterfest',
+    dateLabel: 'Jan 16–18',
+    sortDate: '2027-01-16',
+    location: 'Connecticut Convention Center',
+    address: '100 Columbus Blvd, Hartford, CT 06103',
+    notes: 'Wave: TBD',
+  },
+  {
     name: 'The Nike Springfield Invitational - USAV National Qualifier',
     dateLabel: 'Feb 6–7',
     sortDate: '2027-02-06',
