@@ -45,6 +45,7 @@ export default function PracticeCard({
   onUpdateCarSeats,
   onAdminRemoveRider,
   onAddNote,
+  onToggleNoteTeamWide,
   onDeleteNote,
   onAddGuest,
   onRemoveGuest,
@@ -56,6 +57,7 @@ export default function PracticeCard({
   const [splitLegs, setSplitLegs] = useState(false);
   const [editingNote, setEditingNote] = useState(false);
   const [noteDraft, setNoteDraft] = useState('');
+  const [noteTeamWide, setNoteTeamWide] = useState(false);
   const [addingGuest, setAddingGuest] = useState(false);
   const [guestDraft, setGuestDraft] = useState('');
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
@@ -409,7 +411,9 @@ export default function PracticeCard({
   };
 
   const notesList = getPracticeNotes(practice);
-  const visibleNotes = isCarpoolMember ? notesList : [];
+  const visibleNotes = isCarpoolMember
+    ? notesList
+    : notesList.filter((n) => Boolean(n.teamWide));
 
   const adminPracticeActions = isAdmin ? (
     <div className="flex items-center gap-0.5 shrink-0 -mr-1.5 -my-0.5">
@@ -726,16 +730,43 @@ export default function PracticeCard({
                     {note.authorName && (
                       <span className="text-xs text-slate-400 font-normal"> — {note.authorName}</span>
                     )}
+                    {isCarpoolMember && !isAdmin && note.teamWide && (
+                      <span className="ml-1.5 inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30 align-middle">
+                        All Team
+                      </span>
+                    )}
                   </div>
                 </div>
-                {canDelete && onDeleteNote && (
-                  <button
-                    onClick={() => onDeleteNote(practice.id, note.id)}
-                    className="px-2.5 py-1 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-full text-sm font-bold text-slate-400 hover:text-rose-400 hover:bg-slate-800/60 transition shrink-0"
-                    title="Delete note"
-                  >
-                    ×
-                  </button>
+                {(canDelete || (isAdmin && !isReadOnly && onToggleNoteTeamWide)) && (
+                  <div className="flex items-center gap-1 shrink-0">
+                    {isAdmin && !isReadOnly && onToggleNoteTeamWide && (
+                      <button
+                        type="button"
+                        onClick={() => onToggleNoteTeamWide(practice.id, note.id)}
+                        title={
+                          note.teamWide
+                            ? 'Shown to all parents — tap to make Carpool only'
+                            : 'Carpool only — tap to share with all team parents'
+                        }
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border transition whitespace-nowrap ${
+                          note.teamWide
+                            ? 'bg-blue-500/20 text-blue-300 border-blue-500/40 hover:bg-blue-500/30'
+                            : 'bg-transparent text-slate-400 border-slate-700/80 hover:text-slate-200 hover:border-slate-500'
+                        }`}
+                      >
+                        {note.teamWide ? '✓ All Team' : '+ All Team'}
+                      </button>
+                    )}
+                    {canDelete && onDeleteNote && (
+                      <button
+                        onClick={() => onDeleteNote(practice.id, note.id)}
+                        className="px-2 py-1 min-w-[28px] min-h-[28px] flex items-center justify-center rounded-full text-sm font-bold text-slate-400 hover:text-rose-400 hover:bg-slate-800/60 transition shrink-0"
+                        title="Delete note"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
                 )}
               </div>
             );
@@ -918,8 +949,9 @@ export default function PracticeCard({
             onSubmit={(e) => {
               e.preventDefault();
               if (!noteDraft.trim()) return;
-              onAddNote?.(practice.id, noteDraft);
+              onAddNote?.(practice.id, noteDraft, isAdmin && noteTeamWide);
               setNoteDraft('');
+              setNoteTeamWide(false);
               setEditingNote(false);
             }}
             className="flex flex-wrap items-center gap-2 py-2.5"
@@ -933,6 +965,17 @@ export default function PracticeCard({
               className="w-full sm:w-auto sm:flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100 focus:outline-none focus:border-blue-500"
               autoFocus
             />
+            {isAdmin && (
+              <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-xs font-semibold text-slate-200 cursor-pointer select-none whitespace-nowrap">
+                <input
+                  type="checkbox"
+                  checked={noteTeamWide}
+                  onChange={(e) => setNoteTeamWide(e.target.checked)}
+                  className="w-3.5 h-3.5 rounded border-slate-600 bg-slate-950 text-blue-600 focus:ring-blue-500"
+                />
+                All Team
+              </label>
+            )}
             <button
               type="submit"
               className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
@@ -941,7 +984,10 @@ export default function PracticeCard({
             </button>
             <button
               type="button"
-              onClick={() => setEditingNote(false)}
+              onClick={() => {
+                setNoteTeamWide(false);
+                setEditingNote(false);
+              }}
               className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
             >
               Cancel

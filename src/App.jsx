@@ -270,6 +270,7 @@ export default function App() {
     addGuestRider,
     removeGuestRider,
     addPracticeNote,
+    togglePracticeNoteTeamWide,
     deletePracticeNote,
     updatePracticeDetails,
     deletePractice,
@@ -1275,16 +1276,23 @@ export default function App() {
                       }
                     })
                   }
-                  onAddNote={(practiceId, text) =>
+                  onAddNote={(practiceId, text, teamWide) =>
                     runAction(
                       () =>
                         addPracticeNote(
                           practiceId,
                           text,
                           currentParent,
-                          user?.email || ''
+                          user?.email || '',
+                          Boolean(effectiveIsAdmin && teamWide)
                         ),
                       'Note added'
+                    )
+                  }
+                  onToggleNoteTeamWide={(practiceId, noteId) =>
+                    runAction(
+                      () => togglePracticeNoteTeamWide(practiceId, noteId),
+                      'Note visibility updated'
                     )
                   }
                   onDeleteNote={(practiceId, noteId) =>

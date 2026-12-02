@@ -540,7 +540,13 @@ export function useCarpoolData(user) {
     });
   }
 
-  async function addPracticeNote(practiceId, text, authorParent, fallbackEmail = '') {
+  async function addPracticeNote(
+    practiceId,
+    text,
+    authorParent,
+    fallbackEmail = '',
+    teamWide = false
+  ) {
     const trimmed = (text || '').trim();
     if (!trimmed) return;
     await updatePracticeTx(practiceId, (p) => {
@@ -553,13 +559,39 @@ export function useCarpoolData(user) {
           authorId: '',
         });
       }
-      existing.push({
+      const nextNote = {
         id: `note_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
         text: trimmed,
         authorName: (authorParent?.name || fallbackEmail || '').trim(),
         authorId: authorParent?.id || '',
-      });
+      };
+      if (teamWide) nextNote.teamWide = true;
+      existing.push(nextNote);
       return { notesList: existing, notes: '', notesAuthor: '' };
+    });
+  }
+
+  async function togglePracticeNoteTeamWide(practiceId, noteId) {
+    await updatePracticeTx(practiceId, (p) => {
+      if (noteId === 'legacy' && p.notes && p.notes.trim()) {
+        return {
+          notesList: [
+            {
+              id: `note_legacy_${Date.now()}`,
+              text: p.notes.trim(),
+              authorName: p.notesAuthor || '',
+              authorId: '',
+              teamWide: true,
+            },
+          ],
+          notes: '',
+          notesAuthor: '',
+        };
+      }
+      const next = (Array.isArray(p.notesList) ? p.notesList : []).map((n) =>
+        n.id === noteId ? { ...n, teamWide: !n.teamWide } : n
+      );
+      return { notesList: next };
     });
   }
 
@@ -912,6 +944,7 @@ export function useCarpoolData(user) {
     addGuestRider,
     removeGuestRider,
     addPracticeNote,
+    togglePracticeNoteTeamWide,
     deletePracticeNote,
     updatePracticeDetails,
     deletePractice,
