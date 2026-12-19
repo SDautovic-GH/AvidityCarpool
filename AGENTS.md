@@ -7,7 +7,7 @@ Concise operating guide and durable project knowledge for AI assistants working 
 | **Live URL** | `https://aviditycarpool.dautovic.com` (GitHub Pages + Cloudflare DNS) |
 | **Firebase Project** | `avidity-carpool` (Blaze plan, `us-central1`) |
 | **Stack** | React 19, Vite 7, Tailwind CSS v4, Firebase Auth/Firestore, Cloud Functions v2 (Node 22), FCM Web Push |
-| **Primary Docs** | [Documentation/AvidityCarpool-PRD-v2.0.md](Documentation/AvidityCarpool-PRD-v2.0.md) · [Documentation/AvidityCarpool-ManagerSummary.md](Documentation/AvidityCarpool-ManagerSummary.md) · [Documentation/AvidityCarpool-UserGuide.md](Documentation/AvidityCarpool-UserGuide.md) · [Documentation/AvidityCarpool-AdminGuide.md](Documentation/AvidityCarpool-AdminGuide.md) |
+| **Primary Docs** | [Documentation/Tasks.md](Documentation/Tasks.md) · [Documentation/AvidityCarpool-PRD-v2.0.md](Documentation/AvidityCarpool-PRD-v2.0.md) · [Documentation/AvidityCarpool-ManagerSummary.md](Documentation/AvidityCarpool-ManagerSummary.md) · [Documentation/AvidityCarpool-UserGuide.md](Documentation/AvidityCarpool-UserGuide.md) · [Documentation/AvidityCarpool-AdminGuide.md](Documentation/AvidityCarpool-AdminGuide.md) |
 
 ---
 
@@ -74,6 +74,6 @@ Concise operating guide and durable project knowledge for AI assistants working 
 
 ---
 
-## 5. Current Open Items / Minor Follow-Ups
+## 5. Task Registry Maintenance
 
-- *(None currently open.)*
+- Keep [Documentation/Tasks.md](Documentation/Tasks.md) updated automatically whenever open tasks/blockers are added or resolved, or when a major milestone ships (new features, architecture/backend changes, multi-step redesigns). Keep open tasks in `Tasks.md` rather than scattering them across other docs, and skip logging minor one-off UI/CSS tweaks.
