@@ -675,6 +675,27 @@ export default function App() {
               )}
               <button
                 type="button"
+                onClick={() => setGuideModalOpen(true)}
+                className="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-slate-100 transition cursor-pointer"
+                title="User Guide"
+                aria-label="User Guide"
+              >
+                <svg
+                  className="w-4 h-4 text-blue-400"
+                  viewBox="5 5 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <path d="M12 17h.01" />
+                </svg>
+              </button>
+              <button
+                type="button"
                 onClick={() => setDisplayModalOpen(true)}
                 className="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-slate-100 transition cursor-pointer"
                 title="Settings (Appearance, Maps, Alerts, Guide & Sign Out)"
