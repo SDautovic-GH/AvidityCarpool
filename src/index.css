@@ -193,10 +193,13 @@ select {
   touch-action: manipulation;
 }
 
-/* Borderless pill buttons, links, and status badges (keeps semantic fills & colors) */
+/* Borderless pills, badges, selects & segmented bars across all tabs (keeps semantic fills) */
 button.rounded-full,
 a.rounded-full,
-span.rounded-full {
+span.rounded-full,
+label.rounded-full,
+select.rounded-full,
+div.inline-flex.rounded-full {
   border-width: 0;
 }
 
