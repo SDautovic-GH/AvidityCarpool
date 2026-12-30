@@ -1006,7 +1006,7 @@ export default function PracticeCard({
                   setEditingNote(true);
                   setAddingGuest(false);
                 }}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-transparent hover:bg-slate-800/70 border border-slate-700/80 text-slate-300 hover:text-slate-100 transition"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-slate-800/75 hover:bg-slate-700/80 text-slate-300 hover:text-slate-100 transition"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
                 + Note
@@ -1020,7 +1020,7 @@ export default function PracticeCard({
                   setAddingGuest(true);
                   setEditingNote(false);
                 }}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-transparent hover:bg-slate-800/70 border border-slate-700/80 text-slate-300 hover:text-slate-100 transition"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-slate-800/75 hover:bg-slate-700/80 text-slate-300 hover:text-slate-100 transition"
                 title="Add a guest or sibling rider for this practice"
               >
                 <UserPlus className="w-3.5 h-3.5" />
@@ -1030,7 +1030,7 @@ export default function PracticeCard({
             {myCarSmsUrl && (
               <a
                 href={myCarSmsUrl}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-transparent hover:bg-slate-800/70 border border-slate-700/80 text-slate-300 hover:text-slate-100 transition"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-slate-800/75 hover:bg-slate-700/80 text-slate-300 hover:text-slate-100 transition"
                 title="Text parents in your car for this practice"
               >
                 <MessageCircle className="w-3.5 h-3.5" />

@@ -193,6 +193,11 @@ select {
   touch-action: manipulation;
 }
 
+/* Borderless pill buttons per personal-design-system (keeps semantic fills & colors) */
+button.rounded-full {
+  border-width: 0;
+}
+
 /* Native <select> sizing & desktop enhancement (skip selects that use appearance-none with custom icon) */
 select {
   field-sizing: content;

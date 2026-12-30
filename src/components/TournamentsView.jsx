@@ -228,7 +228,7 @@ export default function TournamentsView({
 
                     <button
                       onClick={() => exportTournamentIcs(t)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-transparent hover:bg-slate-800/70 border border-slate-700/80 text-slate-300 hover:text-slate-100 transition shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] font-semibold bg-slate-800/75 hover:bg-slate-700/80 text-slate-300 hover:text-slate-100 transition shrink-0"
                       title="Add to calendar (.ics)"
                     >
                       <CalendarPlus className="w-3.5 h-3.5 text-blue-400" />

@@ -409,7 +409,7 @@ export default function CarRow({
                     onConfirm: () => onDropDrive(practice.id, leg, car.id),
                   });
                 }}
-                className="px-3.5 py-1.5 rounded-full text-sm font-semibold text-rose-400 border border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/15 transition"
+                className="px-3.5 py-1.5 rounded-full text-sm font-semibold text-rose-400 bg-rose-500/15 hover:bg-rose-500/25 transition"
               >
                 Drop
               </button>
