@@ -113,7 +113,7 @@ export default function CarRow({
     <div
       className={
         isNeedsSub
-          ? 'my-1.5 rounded-xl bg-amber-500/10 border border-amber-500/35 border-l-4 border-l-amber-400 px-3 py-2.5'
+          ? 'py-2.5 first:pt-1.5 last:pb-1 rounded-xl bg-amber-500/[0.04] px-2 -mx-2'
           : 'py-2.5 first:pt-1.5 last:pb-1'
       }
     >

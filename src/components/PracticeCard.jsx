@@ -269,7 +269,7 @@ export default function PracticeCard({
 
     const headerBg =
       summary.text === 'Needs Sub'
-        ? 'bg-amber-500/15 border-amber-500/30'
+        ? 'bg-amber-500/10 border-amber-500/20'
         : summary.tone === 'error'
           ? 'bg-rose-500/12 border-rose-500/25'
           : summary.tone === 'success'
@@ -787,7 +787,7 @@ export default function PracticeCard({
                   showConsolidated && isSatisfied
                     ? 'border-emerald-500/25'
                     : showConsolidated && subTo
-                      ? 'border-amber-500/45'
+                      ? 'border-amber-500/25'
                       : toSum.tone === 'error'
                         ? 'border-rose-500/30'
                         : 'border-slate-800/80'
@@ -801,7 +801,7 @@ export default function PracticeCard({
               <div
                 className={`rounded-none sm:rounded-xl bg-slate-950/55 border-y sm:border overflow-hidden ${
                   subTo
-                    ? 'border-amber-500/45'
+                    ? 'border-amber-500/25'
                     : toSum.tone === 'error'
                       ? 'border-rose-500/30'
                       : 'border-slate-800/80'
@@ -812,7 +812,7 @@ export default function PracticeCard({
               <div
                 className={`rounded-none sm:rounded-xl bg-slate-950/55 border-t sm:border overflow-hidden ${
                   subFrom
-                    ? 'border-amber-500/45'
+                    ? 'border-amber-500/25'
                     : fromSum.tone === 'error'
                       ? 'border-rose-500/30'
                       : 'border-slate-800/80'
