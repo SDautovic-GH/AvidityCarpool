@@ -215,6 +215,9 @@ select {
 .settings-dialog {
   container-type: inline-size;
   container-name: settings-shell;
+  position: fixed;
+  inset: 0;
+  margin: auto;
   padding: 0;
   border: 0;
   background: transparent;
