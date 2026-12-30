@@ -310,7 +310,7 @@ export default function DriverEngagementView({ players, parents, practices, toda
                 <span className="text-slate-400 italic">No riders</span>
               )}
             </span>
-            <span className="text-[11px] text-slate-400 tabular-nums">
+            <span className="text-[13px] text-slate-400 tabular-nums">
               {ride.seatsTotal === 1
                 ? 'Driving solo'
                 : `${ride.riderNames.length}/${ride.seatsTotal} seats`}
@@ -377,7 +377,7 @@ export default function DriverEngagementView({ players, parents, practices, toda
           </div>
 
           <div className="pt-2 border-t border-slate-800/80 space-y-1.5">
-            <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+            <div className="text-[13px] font-semibold text-slate-400">
               Players Driven ({ridersSummary.length})
             </div>
             {ridersSummary.length > 0 ? (
@@ -401,7 +401,7 @@ export default function DriverEngagementView({ players, parents, practices, toda
         </div>
 
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
-          <h4 className="text-xs font-bold uppercase tracking-wide text-slate-300">
+          <h4 className="text-[15px] font-bold text-slate-200">
             Upcoming Rides ({upcomingRides.length})
           </h4>
           {upcomingRides.length > 0 ? (
@@ -412,7 +412,7 @@ export default function DriverEngagementView({ players, parents, practices, toda
         </div>
 
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2.5">
-          <h4 className="text-xs font-bold uppercase tracking-wide text-slate-300">
+          <h4 className="text-[15px] font-bold text-slate-200">
             Past Rides ({pastRides.length})
           </h4>
           {pastRides.length > 0 ? (

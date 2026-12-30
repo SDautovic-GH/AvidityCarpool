@@ -679,7 +679,7 @@ export default function PracticeCard({
           href={getMapUrl(practice.location, practice.address)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:underline min-w-0 leading-snug"
+          className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:opacity-80 transition-opacity min-w-0 leading-snug"
         >
           <MapPin className="w-3.5 h-3.5 shrink-0" />
           <span className="break-words">
@@ -835,7 +835,7 @@ export default function PracticeCard({
         <div className={`space-y-2 ${!isCancelled ? 'pt-2.5 border-t border-slate-800/60' : ''}`}>
           {(guestRiders.length > 0 || manualGuestIds.length > 0) && (
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="text-[11px] font-semibold text-slate-400">On this practice:</span>
+              <span className="text-[13px] font-semibold text-slate-400">On this practice:</span>
               {manualGuestIds.map((gid) => {
                 const gPlayer = poolGuests.find((pl) => pl.id === gid);
                 if (!gPlayer) return null;
@@ -882,7 +882,7 @@ export default function PracticeCard({
           )}
           {availablePoolGuests.length > 0 && onTogglePracticeGuest && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-semibold text-slate-400">From Guest Pool:</span>
+              <span className="text-[13px] font-semibold text-slate-400">From Guest Pool:</span>
               {availablePoolGuests.map((gp) => (
                 <button
                   key={gp.id}

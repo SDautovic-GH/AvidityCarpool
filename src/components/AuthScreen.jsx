@@ -128,7 +128,7 @@ export default function AuthScreen() {
             <button
               type="button"
               onClick={() => { setMode('signin'); setError(''); setMessage(''); }}
-              className="text-blue-400 hover:underline"
+              className="text-blue-400 hover:opacity-80 transition-opacity"
             >
               Back to Sign In
             </button>
@@ -138,7 +138,7 @@ export default function AuthScreen() {
               <button
                 type="button"
                 onClick={() => { setMode('signup'); setError(''); setMessage(''); }}
-                className="text-blue-400 hover:underline"
+                className="text-blue-400 hover:opacity-80 transition-opacity"
               >
                 First-time sign up
               </button>

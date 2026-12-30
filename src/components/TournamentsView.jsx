@@ -199,7 +199,7 @@ export default function TournamentsView({
                             href={getMapUrl(t.location, t.address)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:underline leading-snug"
+                            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:opacity-80 transition-opacity leading-snug"
                           >
                             <MapPin className="w-3.5 h-3.5 shrink-0" />
                             <span>
@@ -212,7 +212,7 @@ export default function TournamentsView({
                             href={getMapUrl(t.address)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:underline leading-snug"
+                            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-blue-400 hover:opacity-80 transition-opacity leading-snug"
                           >
                             <MapPin className="w-3.5 h-3.5 shrink-0" />
                             <span>
