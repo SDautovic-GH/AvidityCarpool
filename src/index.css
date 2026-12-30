@@ -3,7 +3,7 @@
 @theme {
   /* Personal Design System — Pure Neutral Dark Palette & Softened Blue Accent */
   --color-slate-950: #0a0a0a;
-  --color-slate-900: #0d0d0d;
+  --color-slate-900: #121212;
   --color-slate-800: #191919;
   --color-slate-700: #2a2a2a;
   --color-slate-600: #404040;
@@ -19,7 +19,7 @@
   --text-scale: 1;
   --title-scale: 1;
   --bg-canvas: #0a0a0a;
-  --bg-elevated: #0d0d0d;
+  --bg-elevated: #121212;
   --header-divider: #191919;
   --hairline: #1f1f1f;
   --hairline-item: #161616;
@@ -163,7 +163,7 @@ body {
 
 /* Subtle hairline depth on elevated cards */
 .rounded-2xl.bg-slate-900 {
-  border-color: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.07);
   box-shadow: none;
 }
 
