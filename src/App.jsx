@@ -733,92 +733,105 @@ export default function App() {
               </button>
 
               {menuOpen && (
-                <div className="absolute right-0 top-10 z-50 w-52 rounded-2xl bg-slate-900 border border-slate-800 p-3 shadow-2xl space-y-2.5">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      setDisplayModalOpen(true);
-                    }}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition whitespace-nowrap"
-                  >
-                    <Settings className="w-3.5 h-3.5 text-blue-400" />
-                    <span>Settings</span>
-                  </button>
+                <div className="absolute right-0 top-10 z-50 w-60 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-slate-800 shadow-2xl overflow-hidden divide-y divide-slate-800/80">
                   {seasons.length > 1 ? (
-                    <select
-                      value={activeSeasonId || ''}
-                      onChange={(e) => {
-                        setActiveSeasonId(e.target.value);
-                        setMenuOpen(false);
-                      }}
-                      className="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200"
-                    >
-                      {seasons.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {s.teamName} ({s.label})
-                        </option>
-                      ))}
-                    </select>
-                  ) : (
-                    activeSeason?.label && (
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-slate-400">Season</span>
-                        <span className="font-semibold text-slate-200">{activeSeason.label}</span>
-                      </div>
-                    )
-                  )}
-                  {isAdmin && (
-                    previewMode !== 'none' ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setPreviewMode('none');
+                    <div className="px-3.5 py-2.5">
+                      <select
+                        value={activeSeasonId || ''}
+                        onChange={(e) => {
+                          setActiveSeasonId(e.target.value);
                           setMenuOpen(false);
                         }}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition"
+                        className="w-full px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-semibold text-slate-200"
                       >
-                        <Eye className="w-3.5 h-3.5" />
-                        Back to Admin Mode
-                      </button>
-                    ) : (
-                      <div className="space-y-1.5">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setPreviewMode('carpool');
-                            setMenuOpen(false);
-                          }}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          Parent View (Carpool)
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setPreviewMode('non-carpool');
-                            setMenuOpen(false);
-                          }}
-                          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
-                        >
-                          <Eye className="w-3.5 h-3.5" />
-                          Non-Carpool View
-                        </button>
+                        {seasons.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.teamName} ({s.label})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  ) : (
+                    activeSeason?.label && (
+                      <div className="px-3.5 py-2 text-[12px] font-semibold text-slate-400">
+                        {activeSeason.label}
                       </div>
                     )
                   )}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      signOut(auth);
-                    }}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
-                  >
-                    <LogOut className="w-3.5 h-3.5" />
-                    Sign Out
-                  </button>
+
+                  <div className="py-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setDisplayModalOpen(true);
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[15px] font-medium text-slate-100 hover:bg-slate-800/70 transition whitespace-nowrap text-left"
+                    >
+                      <Settings className="w-4 h-4 text-blue-400 shrink-0" />
+                      <span>Settings</span>
+                    </button>
+                  </div>
+
+                  {isAdmin && (
+                    <div className="py-1">
+                      {previewMode !== 'none' ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPreviewMode('none');
+                            setMenuOpen(false);
+                          }}
+                          className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[15px] font-semibold text-amber-300 hover:bg-amber-500/15 transition whitespace-nowrap text-left"
+                        >
+                          <Eye className="w-4 h-4 shrink-0" />
+                          <span>Back to Admin Mode</span>
+                        </button>
+                      ) : (
+                        <>
+                          <div className="px-3.5 pt-1.5 pb-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                            Preview As
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPreviewMode('carpool');
+                              setMenuOpen(false);
+                            }}
+                            className="w-full flex items-center gap-2.5 px-3.5 py-2 text-[15px] font-medium text-slate-200 hover:bg-slate-800/70 transition whitespace-nowrap text-left"
+                          >
+                            <Eye className="w-4 h-4 text-slate-400 shrink-0" />
+                            <span>Carpool Parent</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setPreviewMode('non-carpool');
+                              setMenuOpen(false);
+                            }}
+                            className="w-full flex items-center gap-2.5 px-3.5 py-2 text-[15px] font-medium text-slate-200 hover:bg-slate-800/70 transition whitespace-nowrap text-left"
+                          >
+                            <Eye className="w-4 h-4 text-slate-400 shrink-0" />
+                            <span>Non-Carpool Parent</span>
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="py-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        signOut(auth);
+                      }}
+                      className="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[15px] font-medium text-rose-400 hover:bg-rose-500/10 transition whitespace-nowrap text-left"
+                    >
+                      <LogOut className="w-4 h-4 shrink-0" />
+                      <span>Sign Out</span>
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
