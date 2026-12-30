@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUp, Bell, Eye, BookOpen, Calendar, CalendarPlus, Car, ChevronDown, LayoutGrid, List, LogOut, MoreHorizontal, Plus, SlidersHorizontal, Trophy, Users } from 'lucide-react';
+import { ArrowUp, Bell, Eye, BookOpen, Calendar, CalendarPlus, Car, ChevronDown, LayoutGrid, List, LogOut, MoreHorizontal, Plus, Settings, Trophy, Users } from 'lucide-react';
 import {
   auth,
   isFirebaseConfigured,
@@ -598,14 +598,14 @@ export default function App() {
               className="w-9 h-9 sm:w-10 sm:h-10 shrink-0"
             />
             <div className="min-w-0">
-              <div className="flex items-center gap-2 flex-wrap">
+              <div className="flex items-center gap-2 min-w-0">
                 <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight truncate text-slate-100">
                   {activeSeason
                     ? `${activeSeason.clubName} ${activeSeason.teamName}`
                     : 'Avidity Carpool'}
                 </h1>
                 {activeSeason?.label && (
-                  <span className="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300">
+                  <span className="hidden sm:inline-flex shrink-0 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 whitespace-nowrap">
                     {activeSeason.label}
                   </span>
                 )}
@@ -619,16 +619,6 @@ export default function App() {
 
           <div className="relative flex items-center gap-1 sm:gap-2 shrink-0">
             <div className="hidden sm:flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setDisplayModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition whitespace-nowrap cursor-pointer"
-                title="Preferences (Theme, Text Size, Zoom, Maps & Alerts)"
-                aria-label="Preferences"
-              >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-blue-400" />
-                <span>Preferences</span>
-              </button>
               {seasons.length > 1 && (
                 <select
                   value={activeSeasonId || ''}
@@ -646,7 +636,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={openNotificationsInbox}
-                  className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition"
+                  className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition whitespace-nowrap cursor-pointer"
                   title="Recent Alerts"
                   aria-label="Recent Alerts"
                 >
@@ -665,7 +655,9 @@ export default function App() {
                   onClick={() =>
                     setPreviewMode((m) => (m === 'none' ? 'carpool' : 'none'))
                   }
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold border transition ${
+                  className={`inline-flex items-center justify-center gap-1.5 ${
+                    previewMode !== 'none' ? 'px-3 py-1.5' : 'w-9 h-9'
+                  } rounded-full text-sm font-semibold border transition whitespace-nowrap cursor-pointer ${
                     previewMode !== 'none'
                       ? 'bg-amber-500/15 border-amber-500/40 text-amber-300 hover:bg-amber-500/25'
                       : 'bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300'
@@ -675,27 +667,20 @@ export default function App() {
                       ? 'Exit Preview back to Admin Mode'
                       : 'Preview app as a Carpool or Non-Carpool parent'
                   }
+                  aria-label={previewMode !== 'none' ? 'Exit Parent View' : 'Parent View'}
                 >
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>{previewMode !== 'none' ? 'Admin Mode' : 'Parent View'}</span>
+                  <Eye className="w-4 h-4" />
+                  {previewMode !== 'none' && <span>Admin Mode</span>}
                 </button>
               )}
               <button
                 type="button"
-                onClick={() => setGuideModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition"
-                title="User Guide"
+                onClick={() => setDisplayModalOpen(true)}
+                className="w-9 h-9 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 hover:text-slate-100 transition cursor-pointer"
+                title="Settings (Appearance, Maps, Alerts, Guide & Sign Out)"
+                aria-label="Settings"
               >
-                <BookOpen className="w-3.5 h-3.5 text-blue-400" />
-                <span>Guide</span>
-              </button>
-              <button
-                onClick={() => signOut(auth)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition"
-                title="Sign Out"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                <span>Sign Out</span>
+                <Settings className="w-4 h-4 text-blue-400" />
               </button>
             </div>
 
@@ -757,8 +742,8 @@ export default function App() {
                     }}
                     className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition whitespace-nowrap"
                   >
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-blue-400" />
-                    <span>Preferences</span>
+                    <Settings className="w-3.5 h-3.5 text-blue-400" />
+                    <span>Settings</span>
                   </button>
                   {seasons.length > 1 ? (
                     <select
@@ -1634,6 +1619,9 @@ export default function App() {
           onUpdateSeasonNotifications={(payload) =>
             runAction(() => updateSeasonNotifications(payload), 'Notification settings saved')
           }
+          userEmail={user?.email || ''}
+          onOpenGuide={() => setGuideModalOpen(true)}
+          onSignOut={() => signOut(auth)}
           onClose={() => setDisplayModalOpen(false)}
         />
       )}
