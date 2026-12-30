@@ -835,7 +835,7 @@ export default function PracticeCard({
         <div className={`space-y-2 ${!isCancelled ? 'pt-2.5 border-t border-slate-800/60' : ''}`}>
           {(guestRiders.length > 0 || manualGuestIds.length > 0) && (
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="text-[13px] font-semibold text-slate-400">On this practice:</span>
+              <span className="ds-footnote font-semibold text-slate-400">On this practice:</span>
               {manualGuestIds.map((gid) => {
                 const gPlayer = poolGuests.find((pl) => pl.id === gid);
                 if (!gPlayer) return null;
@@ -882,7 +882,7 @@ export default function PracticeCard({
           )}
           {availablePoolGuests.length > 0 && onTogglePracticeGuest && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[13px] font-semibold text-slate-400">From Guest Pool:</span>
+              <span className="ds-footnote font-semibold text-slate-400">From Guest Pool:</span>
               {availablePoolGuests.map((gp) => (
                 <button
                   key={gp.id}

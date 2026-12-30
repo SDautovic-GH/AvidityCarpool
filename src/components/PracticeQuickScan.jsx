@@ -145,7 +145,7 @@ export default function PracticeQuickScan({
         grouped.map((group) => (
           <div key={group.key} className="space-y-1.5">
             <div className="flex items-center justify-between px-1.5 pt-1">
-              <span className="text-[13px] font-bold text-slate-300">
+              <span className="ds-footnote font-bold text-slate-300">
                 {group.label}
               </span>
               <span className="text-xs text-slate-500 tabular-nums">

@@ -59,7 +59,7 @@
 | Component | Technology | Notes |
 | :--- | :--- | :--- |
 | **Frontend** | React 19 + Vite 7 | `base: '/'`, `manualChunks` (`firebase`, `vendor`), `emitVersionPlugin` (`version.json`), PWA manifest + home-screen icons (`public/manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`) |
-| **Styling** | Tailwind CSS v4 (`@tailwindcss/vite`) | Midnight Obsidian dark theme (`#070913` / `#101528`) + Light mode toggle, pill buttons (`rounded-full`), bottom jump bar (`Practices`, `My Drives`, `Events`, `Team`), persistent zoom (`80%–130%`), floating `↑` back-to-top button |
+| **Styling** | Tailwind CSS v4 (`@tailwindcss/vite`) | Pure neutral dark theme (`#0a0a0a` desktop / `#000000` mobile OLED) + Light mode (`#f5f5f7` / `#ffffff`), `#4d7cc7`/`#3d6bb0` accent, pill buttons (`rounded-full`), bottom jump bar (`Practices`, `My Drives`, `Events`, `Team`), **Display Settings** (`Text Size` HIG presets + `80%–150%` App Zoom), floating `↑` back-to-top button |
 | **Icons** | `lucide-react` | Tree-shaken SVG icons |
 | **Auth** | Firebase Authentication | Email/Password + self/admin password reset (`sendPasswordResetEmail`) |
 | **Database** | Cloud Firestore | Real-time listeners (`onSnapshot`), transactions (`runTransaction`), multi-tab local cache, strict schema/role rules deployed via `firebase.json` |
@@ -67,7 +67,7 @@
 | **Hosting & DNS** | GitHub Pages + Cloudflare | Repo `SDautovic-GH/AvidityCarpool`, CNAME `aviditycarpool.dautovic.com` → `sdautovic-gh.github.io` |
 
 ### Key Source Modules
-- `src/App.jsx` & `src/hooks/useCarpoolData.js` — App shell, season state, theme/zoom, `Parent View` admin preview toggle, real-time Firestore subscriptions.
+- `src/App.jsx` & `src/hooks/useCarpoolData.js` — App shell, season state, theme/Display Settings (`DisplaySettingsModal.jsx`), `Parent View` admin preview toggle, real-time Firestore subscriptions.
 - `src/components/PracticeCard.jsx`, `CarRow.jsx`, `PracticeQuickScan.jsx` — Practice cards, auto-consolidated `⇄ TO & FROM` round-trip layout, `Needs Sub` / `All Set` / `No Carpool` badges, `Needs ride` / `Need ride` summary, quick scan bar.
 - `src/components/DriveModal.jsx`, `AssignModal.jsx`, `StopsModal.jsx`, `AddPracticeModal.jsx` — Volunteering to drive (single or recurring weekday), admin `[Name] +` assignment (including `Both Ways`), multi-stop pickup/drop-off route sheet, practice CRUD.
 - `src/components/AdminRoster.jsx`, `GuestPoolView.jsx`, `DriverEngagementView.jsx`, `AdminSeasonModal.jsx` — Family/parent management, Guest Pool (`G`), Driver Engagement stats (`Drivers`), Global Push Alert controls & `Test Alert (Me)`, multi-season creation & schedule generation.

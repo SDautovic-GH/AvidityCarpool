@@ -314,7 +314,7 @@ export default function GuestPoolView({
                     );
                   })}
                 </div>
-                <p className="text-[13px] text-slate-400 mt-1">
+                <p className="ds-footnote text-slate-400 mt-1">
                   Selected days auto-show this guest on those practice cards. Leave blank for manual <strong>+ Guest</strong> only.
                 </p>
               </div>

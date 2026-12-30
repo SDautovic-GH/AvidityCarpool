@@ -310,7 +310,7 @@ export default function DriverEngagementView({ players, parents, practices, toda
                 <span className="text-slate-400 italic">No riders</span>
               )}
             </span>
-            <span className="text-[13px] text-slate-400 tabular-nums">
+            <span className="ds-footnote text-slate-400 tabular-nums">
               {ride.seatsTotal === 1
                 ? 'Driving solo'
                 : `${ride.riderNames.length}/${ride.seatsTotal} seats`}
@@ -377,7 +377,7 @@ export default function DriverEngagementView({ players, parents, practices, toda
           </div>
 
           <div className="pt-2 border-t border-slate-800/80 space-y-1.5">
-            <div className="text-[13px] font-semibold text-slate-400">
+            <div className="ds-footnote font-semibold text-slate-400">
               Players Driven ({ridersSummary.length})
             </div>
             {ridersSummary.length > 0 ? (

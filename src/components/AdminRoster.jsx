@@ -834,8 +834,8 @@ export default function AdminRoster({
 
         {unassignedParents.length > 0 && (
           <div className="rounded-2xl bg-slate-900 border border-amber-800/40 p-4 space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-amber-400">
-              Parents without a linked player
+            <div className="text-[15px] font-bold text-amber-400">
+              Parents Without a Linked Player
             </div>
             {unassignedParents.map((parent) => (
               <div
