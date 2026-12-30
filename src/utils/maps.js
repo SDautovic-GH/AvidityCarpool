@@ -1,9 +1,37 @@
+const MAPS_APP_KEY = 'avidity_maps_app';
+
+export function getPreferredMapsApp() {
+  try {
+    const saved = localStorage.getItem(MAPS_APP_KEY);
+    return ['auto', 'apple', 'google', 'waze'].includes(saved) ? saved : 'auto';
+  } catch {
+    return 'auto';
+  }
+}
+
+export function setPreferredMapsApp(app) {
+  try {
+    if (['auto', 'apple', 'google', 'waze'].includes(app)) {
+      localStorage.setItem(MAPS_APP_KEY, app);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 /**
- * Returns an Apple Maps link on iOS/iPadOS and a Google Maps link on Desktop/Android.
+ * Returns a maps link respecting the user's preferred app (Auto / Apple / Google / Waze).
+ * Auto defaults to Apple Maps on iOS/iPadOS and Google Maps on Desktop/Android.
  */
 export function getMapUrl(location, address = '') {
   const query = address ? `${location}, ${address}` : location;
   const encoded = encodeURIComponent(query);
+  const pref = getPreferredMapsApp();
+
+  if (pref === 'apple') return `https://maps.apple.com/?q=${encoded}`;
+  if (pref === 'google') return `https://www.google.com/maps/search/?api=1&query=${encoded}`;
+  if (pref === 'waze') return `https://waze.com/ul?q=${encoded}&navigate=yes`;
+
   const isIOS =
     typeof navigator !== 'undefined' &&
     /iPad|iPhone|iPod/.test(navigator.userAgent);

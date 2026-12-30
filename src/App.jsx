@@ -23,9 +23,11 @@ import PushOptInBanner from './components/PushOptInBanner';
 import NotificationsModal from './components/NotificationsModal';
 import DisplaySettingsModal, {
   TEXT_SCALE_OPTIONS,
+  THEME_OPTIONS,
   ZOOM_MAX,
   ZOOM_MIN,
 } from './components/DisplaySettingsModal';
+import { getPreferredMapsApp, setPreferredMapsApp } from './utils/maps';
 import { requestPushToken } from './utils/push';
 import { exportMyDrivesIcs } from './utils/calendar';
 import {
@@ -161,6 +163,34 @@ export default function App() {
       // ignore storage errors
     }
   }, [textScaleKey]);
+
+  const [themeMode, setThemeMode] = useState(() => {
+    try {
+      const saved = localStorage.getItem('avidity_theme_mode');
+      return THEME_OPTIONS.some((o) => o.key === saved) ? saved : 'system';
+    } catch {
+      return 'system';
+    }
+  });
+
+  useEffect(() => {
+    if (themeMode === 'light' || themeMode === 'dark') {
+      document.documentElement.setAttribute('data-theme', themeMode);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    try {
+      localStorage.setItem('avidity_theme_mode', themeMode);
+    } catch {
+      // ignore storage errors
+    }
+  }, [themeMode]);
+
+  const [mapsApp, setMapsApp] = useState(() => getPreferredMapsApp());
+
+  useEffect(() => {
+    setPreferredMapsApp(mapsApp);
+  }, [mapsApp]);
   const [driveModal, setDriveModal] = useState(null); // { practiceId, defaultDirection }
   const [assignModal, setAssignModal] = useState(null); // { practiceId, leg, playerId }
   const [stopsModal, setStopsModal] = useState(null); // { practiceId, leg, carId }
@@ -593,16 +623,11 @@ export default function App() {
                 type="button"
                 onClick={() => setDisplayModalOpen(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition whitespace-nowrap cursor-pointer"
-                title="Display Settings (Text Size & App Zoom)"
-                aria-label="Display Settings"
+                title="Preferences (Theme, Text Size, Zoom, Maps & Alerts)"
+                aria-label="Preferences"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5 text-blue-400" />
-                <span>Display</span>
-                {(zoomPct !== 100 || textScaleKey !== 'default') && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-slate-800 text-blue-300 tabular-nums">
-                    {zoomPct}%
-                  </span>
-                )}
+                <span>Preferences</span>
               </button>
               {seasons.length > 1 && (
                 <select
@@ -733,12 +758,7 @@ export default function App() {
                     className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition whitespace-nowrap"
                   >
                     <SlidersHorizontal className="w-3.5 h-3.5 text-blue-400" />
-                    <span>Display</span>
-                    {(zoomPct !== 100 || textScaleKey !== 'default') && (
-                      <span className="text-[11px] text-blue-300 tabular-nums">
-                        {zoomPct}%
-                      </span>
-                    )}
+                    <span>Preferences</span>
                   </button>
                   {seasons.length > 1 ? (
                     <select
@@ -1585,10 +1605,35 @@ export default function App() {
 
       {displayModalOpen && (
         <DisplaySettingsModal
+          themeMode={themeMode}
+          onChangeThemeMode={setThemeMode}
           textScaleKey={textScaleKey}
           onChangeTextScale={setTextScaleKey}
           zoomPct={zoomPct}
           onChangeZoomPct={setZoomPct}
+          viewMode={viewMode}
+          onChangeViewMode={setViewMode}
+          mapsApp={mapsApp}
+          onChangeMapsApp={setMapsApp}
+          isCarpoolMember={isCarpoolMember}
+          isAdmin={effectiveIsAdmin}
+          pushEnabled={currentParent?.pushEnabled !== false}
+          onTogglePushEnabled={(next) =>
+            runAction(
+              () =>
+                updateMyProfile({
+                  phone: currentParent?.phone || '',
+                  address: currentParent?.address || '',
+                  pushEnabled: next,
+                }),
+              next ? 'Carpool alerts turned on' : 'Carpool alerts muted'
+            )
+          }
+          onEnablePushOnDevice={handleEnablePushOnDevice}
+          seasonNotifications={activeSeason?.notifications}
+          onUpdateSeasonNotifications={(payload) =>
+            runAction(() => updateSeasonNotifications(payload), 'Notification settings saved')
+          }
           onClose={() => setDisplayModalOpen(false)}
         />
       )}
