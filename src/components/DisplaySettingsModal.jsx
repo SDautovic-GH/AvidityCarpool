@@ -15,10 +15,8 @@ import {
 import { getNotificationPermission, isPushConfigured } from '../utils/push';
 
 export const TEXT_SCALE_OPTIONS = [
-  { key: 'compact', label: 'Compact', value: 0.8824 },
   { key: 'default', label: 'Default', value: 1 },
   { key: 'comfortable', label: 'Large', value: 1.1176 },
-  { key: 'large', label: 'XL', value: 1.2353 },
 ];
 
 export const THEME_OPTIONS = [

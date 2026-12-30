@@ -154,7 +154,7 @@ export default function App() {
   useEffect(() => {
     const opt =
       TEXT_SCALE_OPTIONS.find((o) => o.key === textScaleKey) ||
-      TEXT_SCALE_OPTIONS[1];
+      TEXT_SCALE_OPTIONS[0];
     document.documentElement.style.setProperty('--text-scale', String(opt.value));
     document.documentElement.style.setProperty('--title-scale', String(opt.value));
     try {
