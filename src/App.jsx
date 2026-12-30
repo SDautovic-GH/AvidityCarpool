@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUp, Bell, Eye, BookOpen, Calendar, CalendarPlus, Car, ChevronDown, LayoutGrid, List, LogOut, MoreHorizontal, Plus, Trophy, Users } from 'lucide-react';
+import { ArrowUp, Bell, Eye, BookOpen, Calendar, CalendarPlus, Car, ChevronDown, LayoutGrid, List, LogOut, MoreHorizontal, Plus, SlidersHorizontal, Trophy, Users } from 'lucide-react';
 import {
   auth,
   isFirebaseConfigured,
@@ -21,6 +21,11 @@ import UserGuideModal from './components/UserGuideModal';
 import TournamentsView from './components/TournamentsView';
 import PushOptInBanner from './components/PushOptInBanner';
 import NotificationsModal from './components/NotificationsModal';
+import DisplaySettingsModal, {
+  TEXT_SCALE_OPTIONS,
+  ZOOM_MAX,
+  ZOOM_MIN,
+} from './components/DisplaySettingsModal';
 import { requestPushToken } from './utils/push';
 import { exportMyDrivesIcs } from './utils/calendar';
 import {
@@ -119,20 +124,43 @@ export default function App() {
   const [zoomPct, setZoomPct] = useState(() => {
     try {
       const saved = Number(localStorage.getItem('avidity_zoom_pct'));
-      return saved >= 80 && saved <= 130 ? saved : 100;
+      return saved >= ZOOM_MIN && saved <= ZOOM_MAX ? saved : 100;
     } catch {
       return 100;
     }
   });
 
+  const [textScaleKey, setTextScaleKey] = useState(() => {
+    try {
+      const saved = localStorage.getItem('avidity_text_scale');
+      return TEXT_SCALE_OPTIONS.some((o) => o.key === saved) ? saved : 'default';
+    } catch {
+      return 'default';
+    }
+  });
+
   useEffect(() => {
     document.documentElement.style.fontSize = `${zoomPct}%`;
+    document.documentElement.style.setProperty('--app-zoom', String(zoomPct / 100));
     try {
       localStorage.setItem('avidity_zoom_pct', String(zoomPct));
     } catch {
       // ignore storage errors
     }
   }, [zoomPct]);
+
+  useEffect(() => {
+    const opt =
+      TEXT_SCALE_OPTIONS.find((o) => o.key === textScaleKey) ||
+      TEXT_SCALE_OPTIONS[1];
+    document.documentElement.style.setProperty('--text-scale', String(opt.value));
+    document.documentElement.style.setProperty('--title-scale', String(opt.value));
+    try {
+      localStorage.setItem('avidity_text_scale', textScaleKey);
+    } catch {
+      // ignore storage errors
+    }
+  }, [textScaleKey]);
   const [driveModal, setDriveModal] = useState(null); // { practiceId, defaultDirection }
   const [assignModal, setAssignModal] = useState(null); // { practiceId, leg, playerId }
   const [stopsModal, setStopsModal] = useState(null); // { practiceId, leg, carId }
@@ -140,6 +168,7 @@ export default function App() {
   const [addPracticeModalOpen, setAddPracticeModalOpen] = useState(false);
   const [guideModalOpen, setGuideModalOpen] = useState(false);
   const [notifModalOpen, setNotifModalOpen] = useState(false);
+  const [displayModalOpen, setDisplayModalOpen] = useState(false);
   const [notifLastReadMs, setNotifLastReadMs] = useState(0);
   const [toast, setToast] = useState('');
 
@@ -150,7 +179,8 @@ export default function App() {
       seasonModalOpen ||
       addPracticeModalOpen ||
       guideModalOpen ||
-      notifModalOpen
+      notifModalOpen ||
+      displayModalOpen
   );
   const hasModalOpenRef = React.useRef(hasModalOpen);
   hasModalOpenRef.current = hasModalOpen;
@@ -559,37 +589,21 @@ export default function App() {
 
           <div className="relative flex items-center gap-1 sm:gap-2 shrink-0">
             <div className="hidden sm:flex items-center gap-2">
-              <div
-                className="inline-flex items-center rounded-full bg-slate-900 border border-slate-800 text-[11px] font-semibold text-slate-300"
-                title="App zoom"
+              <button
+                type="button"
+                onClick={() => setDisplayModalOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition whitespace-nowrap cursor-pointer"
+                title="Display Settings (Text Size & App Zoom)"
+                aria-label="Display Settings"
               >
-                <button
-                  type="button"
-                  onClick={() => setZoomPct((z) => Math.max(80, z - 10))}
-                  disabled={zoomPct <= 80}
-                  className="px-2 py-1.5 rounded-l-full hover:bg-slate-800 disabled:opacity-40 transition"
-                  aria-label="Zoom out"
-                >
-                  −
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setZoomPct(100)}
-                  className="px-1 py-1.5 tabular-nums hover:text-slate-100 transition"
-                  title="Reset zoom to 100%"
-                >
-                  {zoomPct}%
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setZoomPct((z) => Math.min(130, z + 10))}
-                  disabled={zoomPct >= 130}
-                  className="px-2 py-1.5 rounded-r-full hover:bg-slate-800 disabled:opacity-40 transition"
-                  aria-label="Zoom in"
-                >
-                  +
-                </button>
-              </div>
+                <SlidersHorizontal className="w-3.5 h-3.5 text-blue-400" />
+                <span>Display</span>
+                {(zoomPct !== 100 || textScaleKey !== 'default') && (
+                  <span className="px-1.5 py-0.2 rounded-full text-[11px] font-bold bg-slate-800 text-blue-300 tabular-nums">
+                    {zoomPct}%
+                  </span>
+                )}
+              </button>
               {seasons.length > 1 && (
                 <select
                   value={activeSeasonId || ''}
@@ -710,34 +724,22 @@ export default function App() {
 
               {menuOpen && (
                 <div className="absolute right-0 top-10 z-50 w-52 rounded-2xl bg-slate-900 border border-slate-800 p-3 shadow-2xl space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-slate-400">Zoom</span>
-                    <div className="inline-flex items-center rounded-full bg-slate-950 border border-slate-800 text-[11px] font-semibold text-slate-200">
-                      <button
-                        type="button"
-                        onClick={() => setZoomPct((z) => Math.max(80, z - 10))}
-                        disabled={zoomPct <= 80}
-                        className="px-2 py-1 rounded-l-full hover:bg-slate-800 disabled:opacity-40"
-                      >
-                        −
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setZoomPct(100)}
-                        className="px-1.5 py-1 tabular-nums"
-                      >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setDisplayModalOpen(true);
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition whitespace-nowrap"
+                  >
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-blue-400" />
+                    <span>Display</span>
+                    {(zoomPct !== 100 || textScaleKey !== 'default') && (
+                      <span className="text-[11px] text-blue-300 tabular-nums">
                         {zoomPct}%
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setZoomPct((z) => Math.min(130, z + 10))}
-                        disabled={zoomPct >= 130}
-                        className="px-2 py-1 rounded-r-full hover:bg-slate-800 disabled:opacity-40"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
+                      </span>
+                    )}
+                  </button>
                   {seasons.length > 1 ? (
                     <select
                       value={activeSeasonId || ''}
@@ -1578,6 +1580,16 @@ export default function App() {
           notifications={notifications}
           lastReadMs={notifLastReadMs}
           onClose={closeNotificationsInbox}
+        />
+      )}
+
+      {displayModalOpen && (
+        <DisplaySettingsModal
+          textScaleKey={textScaleKey}
+          onChangeTextScale={setTextScaleKey}
+          zoomPct={zoomPct}
+          onChangeZoomPct={setZoomPct}
+          onClose={() => setDisplayModalOpen(false)}
         />
       )}
 
