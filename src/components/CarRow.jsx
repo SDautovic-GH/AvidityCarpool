@@ -200,7 +200,7 @@ export default function CarRow({
                 <>
                   <button
                     onClick={() => onJoinBoth(practice.id, car.driverParentId)}
-                    className="btn-primary"
+                    className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
                   >
                     Ride Both Ways
                   </button>
@@ -210,7 +210,7 @@ export default function CarRow({
                         ? onSplitLegs()
                         : onJoin(practice.id, leg, car.id)
                     }
-                    className="btn-secondary"
+                    className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
                   >
                     {consolidated && onSplitLegs
                       ? 'One Way ▾'
@@ -222,7 +222,7 @@ export default function CarRow({
               ) : (
                 <button
                   onClick={() => onJoin(practice.id, leg, car.id)}
-                  className="btn-primary"
+                  className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
                 >
                   {leg === 'to' ? 'Ride To' : 'Ride From'}
                 </button>

@@ -87,7 +87,7 @@ export default function TournamentsView({
               <button
                 onClick={handleSeed}
                 disabled={seeding}
-                className="btn-secondary"
+                className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
               >
                 <Sparkles className="w-3.5 h-3.5 text-blue-400" />
                 {seeding ? 'Loading...' : 'Load 26/27 Tournaments'}
@@ -95,7 +95,7 @@ export default function TournamentsView({
             )}
             <button
               onClick={openAdd}
-              className="btn-primary"
+              className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
             >
               <Plus className="w-3.5 h-3.5" />
               Tournament

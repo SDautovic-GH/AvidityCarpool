@@ -339,7 +339,7 @@ export default function AdminRoster({
           {currentParent && !isAdmin && (
             <button
               onClick={openEditSelf}
-              className="btn-primary"
+              className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
             >
               <Pencil className="w-3.5 h-3.5" />
               Edit My Info
@@ -378,7 +378,7 @@ export default function AdminRoster({
               </button>
               <button
                 onClick={openAddNewFamily}
-                className="btn-primary"
+                className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 + Family / Parent

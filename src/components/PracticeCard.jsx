@@ -697,7 +697,7 @@ export default function PracticeCard({
             {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && needsAnyDrivers && (
               <button
                 onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
-                className="btn-primary"
+                className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
               >
                 + I can drive
               </button>
@@ -705,7 +705,7 @@ export default function PracticeCard({
             {!isCancelled && !isReadOnly && hasAnyCarpool && isAdmin && (!canDrive || drivesAllActive) && needsAnyDrivers && (
               <button
                 onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
-                className="btn-secondary"
+                className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
               >
                 + Assign driver
               </button>
@@ -923,14 +923,14 @@ export default function PracticeCard({
               />
               <button
                 type="submit"
-                className="btn-primary"
+                className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
               >
                 Add
               </button>
               <button
                 type="button"
                 onClick={() => setAddingGuest(false)}
-                className="btn-secondary"
+                className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
               >
                 Cancel
               </button>
@@ -982,7 +982,7 @@ export default function PracticeCard({
             )}
             <button
               type="submit"
-              className="btn-primary"
+              className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
             >
               Add
             </button>
@@ -992,7 +992,7 @@ export default function PracticeCard({
                 setNoteTeamWide(false);
                 setEditingNote(false);
               }}
-              className="btn-secondary"
+              className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
             >
               Cancel
             </button>

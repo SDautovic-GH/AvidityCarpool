@@ -131,7 +131,7 @@ export default function GuestPoolView({
         <button
           type="button"
           onClick={openAdd}
-          className="btn-primary"
+          className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
         >
           <UserPlus className="w-3.5 h-3.5" />
           + Guest

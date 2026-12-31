@@ -301,7 +301,7 @@ export default function PracticeQuickScan({
                               <button
                                 type="button"
                                 onClick={() => onOpenDriveModal(p.id, drivePref)}
-                                className="btn-primary px-3"
+                                className="btn-primary text-sm px-3 py-1 min-h-[32px]"
                               >
                                 {drivesAll && isAdmin ? '+ Assign' : '+ Drive'}
                               </button>
