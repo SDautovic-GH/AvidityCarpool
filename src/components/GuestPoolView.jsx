@@ -203,7 +203,7 @@ export default function GuestPoolView({
                               </a>
                               <a
                                 href={buildSmsUrl([parent.phone])}
-                                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200"
+                                className="btn-secondary text-xs px-2.5 py-0.5 min-h-[26px]"
                               >
                                 <MessageCircle className="w-2.5 h-2.5 text-blue-400" />
                                 Text
@@ -230,7 +230,7 @@ export default function GuestPoolView({
                     <button
                       type="button"
                       onClick={() => openEdit(guest)}
-                      className="px-3 py-1.5 min-h-[34px] rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition inline-flex items-center gap-1"
+                      className="btn-secondary text-sm px-3 py-1 min-h-[32px]"
                     >
                       <Pencil className="w-3 h-3" />
                       Edit
@@ -305,7 +305,7 @@ export default function GuestPoolView({
                         onClick={() => toggleDay(day)}
                         className={`px-2.5 py-1.5 rounded-full text-sm font-semibold transition ${
                           active
-                            ? 'bg-blue-600 text-white'
+                            ? 'bg-[var(--btn-primary-bg)] text-white'
                             : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                         }`}
                       >
@@ -330,7 +330,7 @@ export default function GuestPoolView({
                       onClick={() => setForm((f) => ({ ...f, parentMode: 'existing' }))}
                       className={`px-3 py-1 rounded-full transition ${
                         form.parentMode === 'existing'
-                          ? 'bg-blue-600 text-white'
+                          ? 'bg-[var(--btn-primary-bg)] text-white'
                           : 'text-slate-400 hover:text-slate-200'
                       }`}
                     >
@@ -342,7 +342,7 @@ export default function GuestPoolView({
                     onClick={() => setForm((f) => ({ ...f, parentMode: 'new' }))}
                     className={`px-3 py-1 rounded-full transition ${
                       form.parentMode === 'new'
-                        ? 'bg-blue-600 text-white'
+                        ? 'bg-[var(--btn-primary-bg)] text-white'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >

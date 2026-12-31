@@ -84,7 +84,7 @@ export default function DriveModal({
         disabled
           ? 'opacity-40 cursor-not-allowed border-slate-800'
           : direction === val
-            ? 'bg-blue-600 text-white border-blue-600'
+            ? 'bg-[var(--btn-primary-bg)] text-white border-[var(--btn-primary-bg)]'
             : 'bg-slate-950 border-slate-800 hover:bg-slate-800'
       }`}
     >

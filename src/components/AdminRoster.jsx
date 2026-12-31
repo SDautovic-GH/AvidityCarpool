@@ -253,7 +253,7 @@ export default function AdminRoster({
               onClick={() => setSubView('roster')}
               className={`px-3 sm:px-3.5 py-1.5 rounded-full whitespace-nowrap transition ${
                 subView === 'roster'
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-[var(--btn-primary-bg)] text-white'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -264,7 +264,7 @@ export default function AdminRoster({
               onClick={() => setSubView('guests')}
               className={`inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-full whitespace-nowrap transition ${
                 subView === 'guests'
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-[var(--btn-primary-bg)] text-white'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -275,7 +275,7 @@ export default function AdminRoster({
               onClick={() => setSubView('drivers')}
               className={`px-3 sm:px-3.5 py-1.5 rounded-full whitespace-nowrap transition ${
                 subView === 'drivers'
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-[var(--btn-primary-bg)] text-white'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -319,7 +319,7 @@ export default function AdminRoster({
           {isCarpoolMember && carpoolSmsUrl && (
             <a
               href={carpoolSmsUrl}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+              className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
               title="Text all Melrose carpool parents"
             >
               <MessageCircle className="w-3.5 h-3.5 text-blue-400" />
@@ -329,7 +329,7 @@ export default function AdminRoster({
           {teamSmsUrl && (
             <a
               href={teamSmsUrl}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+              className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
               title="Text all parents on the team roster"
             >
               <MessageCircle className="w-3.5 h-3.5 text-blue-400" />
@@ -352,7 +352,7 @@ export default function AdminRoster({
               className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold transition ${
                 notifOpen
                   ? 'bg-blue-600/20 text-blue-300 border border-blue-500/40'
-                  : 'bg-slate-800 hover:bg-slate-700 text-slate-200'
+                  : 'bg-[var(--btn-secondary-bg)] hover:bg-[var(--btn-secondary-hover)] text-[var(--btn-secondary-fg)] font-medium'
               }`}
             >
               <Bell className="w-3.5 h-3.5 text-blue-400" />
@@ -362,7 +362,7 @@ export default function AdminRoster({
           {isAdmin && onOpenSeasonModal && (
             <button
               onClick={onOpenSeasonModal}
-              className="px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+              className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
             >
               Season &amp; Schedule
             </button>
@@ -371,7 +371,7 @@ export default function AdminRoster({
             <>
               <button
                 onClick={() => setImportOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
               >
                 <Upload className="w-3.5 h-3.5" />
                 Bulk Import
@@ -433,7 +433,7 @@ export default function AdminRoster({
                       className={`px-4 py-1.5 rounded-full text-sm font-semibold transition whitespace-nowrap disabled:opacity-50 ${
                         isDeviceEnabled
                           ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25'
-                          : 'bg-blue-600 hover:bg-blue-500 text-white'
+                          : 'bg-[var(--btn-primary-bg)] hover:bg-[var(--btn-primary-hover)] text-white'
                       }`}
                     >
                       {enablingPush
@@ -461,7 +461,7 @@ export default function AdminRoster({
                             setEnablingPush(false);
                           }
                         }}
-                        className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-50 text-slate-200 transition whitespace-nowrap"
+                        className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
                       >
                         Test Alert (Me)
                       </button>
@@ -568,7 +568,7 @@ export default function AdminRoster({
                         />
                         <button
                           onClick={() => handleSavePlayerName(player.id)}
-                          className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 text-white"
+                          className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
                         >
                           Save
                         </button>
@@ -664,7 +664,7 @@ export default function AdminRoster({
                             </button>
                             <button
                               onClick={() => openAddParentToPlayer(player.id)}
-                              className="inline-flex items-center gap-1 px-3 py-1 min-h-[32px] rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition shrink-0"
+                              className="btn-secondary text-sm px-3 py-1 min-h-[32px] shrink-0"
                             >
                               <Plus className="w-3 h-3" />
                               <span>Parent</span>
@@ -762,7 +762,7 @@ export default function AdminRoster({
                                     </a>
                                     <a
                                       href={buildSmsUrl(parent.phone)}
-                                      className="inline-flex items-center gap-1.5 px-3 py-1 min-h-[32px] rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                                      className="btn-secondary text-sm px-3 py-1 min-h-[32px]"
                                       title="Send text message"
                                     >
                                       <MessageCircle className="w-2.5 h-2.5 text-blue-400" />
@@ -789,7 +789,7 @@ export default function AdminRoster({
                             {!isAdmin && isSelf && (
                               <button
                                 onClick={openEditSelf}
-                                className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                                className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
                               >
                                 Update
                               </button>
@@ -798,13 +798,13 @@ export default function AdminRoster({
                               <>
                                 <button
                                   onClick={() => openEditParent(parent)}
-                                  className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                                  className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
                                 >
                                   Edit
                                 </button>
                                 <button
                                   onClick={() => onSendResetEmail(parent.email || parent.id)}
-                                  className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                                  className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
                                   title="Send password reset email"
                                 >
                                   <KeyRound className="w-3.5 h-3.5" />
@@ -847,7 +847,7 @@ export default function AdminRoster({
                 </span>
                 <button
                   onClick={() => openEditParent(parent)}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700"
+                  className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
                 >
                   Link Player
                 </button>

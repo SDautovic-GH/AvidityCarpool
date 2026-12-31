@@ -101,7 +101,7 @@ export default function AdminSeasonModal({
                 onClick={() => setTab('practices')}
                 className={`px-4 py-1.5 rounded-full text-sm font-semibold transition ${
                   tab === 'practices'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-[var(--btn-primary-bg)] text-white'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -113,7 +113,7 @@ export default function AdminSeasonModal({
               onClick={() => setTab('season')}
               className={`px-4 py-1.5 rounded-full text-sm font-semibold transition ${
                 tab === 'season'
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-[var(--btn-primary-bg)] text-white'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >

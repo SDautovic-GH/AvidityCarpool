@@ -334,7 +334,7 @@ export default function PracticeCard({
                   <button
                     key={pl.id}
                     onClick={() => onOpenAssignModal(practice.id, leg, pl.id)}
-                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-blue-600 text-slate-100 transition"
+                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-[var(--btn-primary-bg)] hover:text-white text-slate-100 transition"
                   >
                     <span>{shortNameOf(pl)}</span>
                     {pl.isGuest && (
@@ -666,7 +666,7 @@ export default function PracticeCard({
             </button>
             <button
               type="submit"
-              className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 text-white"
+              className="btn-primary text-sm px-3.5 py-1 min-h-[32px]"
             >
               Save Changes
             </button>
@@ -891,7 +891,7 @@ export default function PracticeCard({
                     onTogglePracticeGuest(practice.id, gp.id, true);
                     setAddingGuest(false);
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-blue-600 text-slate-100 transition"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-[var(--btn-primary-bg)] hover:text-white text-slate-100 transition"
                 >
                   <span>+ {gp.name}</span>
                   <span className="px-1 rounded text-[10px] font-bold bg-violet-500/25 text-violet-300">

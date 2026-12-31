@@ -102,7 +102,7 @@ export default function AddPracticeModal({ defaultDate, onClose, onCreate }) {
                   onClick={() => selectFacility(f.key)}
                   className={`px-3 py-1.5 rounded-full text-sm font-semibold transition ${
                     facilityKey === f.key
-                      ? 'bg-blue-600 text-white'
+                      ? 'bg-[var(--btn-primary-bg)] text-white'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                   }`}
                 >
@@ -114,7 +114,7 @@ export default function AddPracticeModal({ defaultDate, onClose, onCreate }) {
                 onClick={() => selectFacility('custom')}
                 className={`px-3 py-1.5 rounded-full text-sm font-semibold transition ${
                   facilityKey === 'custom'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-[var(--btn-primary-bg)] text-white'
                     : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                 }`}
               >

@@ -114,7 +114,7 @@ export default function PracticeQuickScan({
             onClick={() => setDayFilter('all')}
             className={`px-2.5 py-1 min-h-[30px] rounded-full font-semibold shrink-0 transition ${
               dayFilter === 'all'
-                ? 'bg-blue-600 text-white'
+                ? 'bg-[var(--btn-primary-bg)] text-white'
                 : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -127,7 +127,7 @@ export default function PracticeQuickScan({
               onClick={() => setDayFilter(d)}
               className={`px-2.5 py-1 min-h-[30px] rounded-full font-semibold shrink-0 transition ${
                 dayFilter === d
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-[var(--btn-primary-bg)] text-white'
                   : 'bg-slate-900 border border-slate-800 text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -250,7 +250,7 @@ export default function PracticeQuickScan({
                             className={`sm:hidden inline-flex items-center gap-1 px-2.5 py-1 min-h-[30px] rounded-full text-sm font-semibold shrink-0 transition ${
                               isExpanded
                                 ? 'bg-blue-600/20 hover:bg-blue-600/30 text-blue-300'
-                                : 'bg-slate-700/75 hover:bg-slate-700 text-slate-100'
+                                : 'bg-[var(--btn-secondary-bg)] hover:bg-[var(--btn-secondary-hover)] text-[var(--btn-secondary-fg)] font-medium'
                             }`}
                           >
                             {isExpanded ? (
@@ -313,7 +313,7 @@ export default function PracticeQuickScan({
                               className={`hidden sm:inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-full text-sm font-semibold transition ${
                                 isExpanded
                                   ? 'bg-blue-600/20 hover:bg-blue-600/30 text-blue-300'
-                                  : 'bg-slate-700/75 hover:bg-slate-700 text-slate-100'
+                                  : 'bg-[var(--btn-secondary-bg)] hover:bg-[var(--btn-secondary-hover)] text-[var(--btn-secondary-fg)] font-medium'
                               }`}
                             >
                               {isExpanded ? (

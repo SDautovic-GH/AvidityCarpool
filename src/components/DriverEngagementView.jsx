@@ -450,7 +450,7 @@ export default function DriverEngagementView({ players, parents, practices, toda
                 onClick={() => setTimeframe(opt.id)}
                 className={`px-3 py-1 rounded-full font-semibold transition ${
                   timeframe === opt.id
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-[var(--btn-primary-bg)] text-white'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >

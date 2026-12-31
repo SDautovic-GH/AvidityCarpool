@@ -557,7 +557,7 @@ export default function App() {
           </p>
           <button
             onClick={() => signOut(auth)}
-            className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+            className="btn-secondary text-sm px-3.5 py-1 min-h-[32px]"
           >
             Sign Out
           </button>
@@ -643,7 +643,7 @@ export default function App() {
                   <Bell className="w-3.5 h-3.5 text-blue-400" />
                   <span>Alerts</span>
                   {unreadNotifCount > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-blue-600 text-white tabular-nums">
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[var(--btn-primary-bg)] text-white tabular-nums">
                       {unreadNotifCount}
                     </span>
                   )}
@@ -1443,7 +1443,7 @@ export default function App() {
         const mobileTabs = [
           { id: 'all', label: 'Practices', Icon: Calendar, badge: upcomingCount, badgeBg: 'bg-slate-700 text-slate-100' },
           ...(isCarpoolMember
-            ? [{ id: 'my-drives', label: 'My Drives', Icon: Car, badge: myDrivesCount, badgeBg: 'bg-blue-600 text-white' }]
+            ? [{ id: 'my-drives', label: 'My Drives', Icon: Car, badge: myDrivesCount, badgeBg: 'bg-[var(--btn-primary-bg)] text-white' }]
             : []),
           { id: 'tournaments', label: 'Events', Icon: Trophy, badge: tournaments.length, badgeBg: 'bg-slate-700 text-slate-100' },
           { id: 'roster', label: 'Team', Icon: Users, badge: 0, badgeBg: '' },

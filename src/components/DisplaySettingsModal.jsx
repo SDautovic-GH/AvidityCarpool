@@ -470,7 +470,7 @@ export default function DisplaySettingsModal({
                           onClose();
                           onOpenGuide();
                         }}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[14px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 transition whitespace-nowrap cursor-pointer shrink-0"
+                        className="btn-secondary text-sm px-3.5 py-1 min-h-[32px] shrink-0"
                       >
                         <BookOpen className="w-3.5 h-3.5 text-blue-400" />
                         Open Guide
@@ -495,7 +495,7 @@ export default function DisplaySettingsModal({
                         onChangeViewMode('cards');
                         onChangeMapsApp('auto');
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[14px] font-semibold bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-100 transition whitespace-nowrap cursor-pointer shrink-0"
+                      className="btn-secondary text-sm px-3.5 py-1 min-h-[32px] shrink-0"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       Reset

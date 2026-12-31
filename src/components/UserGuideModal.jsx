@@ -60,7 +60,7 @@ export default function UserGuideModal({ isAdmin = false, isCarpoolMember = true
                 onClick={() => setTab('parent')}
                 className={`px-3 py-1.5 rounded-full transition whitespace-nowrap ${
                   tab === 'parent'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-[var(--btn-primary-bg)] text-white'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -71,7 +71,7 @@ export default function UserGuideModal({ isAdmin = false, isCarpoolMember = true
                 onClick={() => setTab('non-carpool')}
                 className={`px-3 py-1.5 rounded-full transition whitespace-nowrap ${
                   tab === 'non-carpool'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-[var(--btn-primary-bg)] text-white'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -82,7 +82,7 @@ export default function UserGuideModal({ isAdmin = false, isCarpoolMember = true
                 onClick={() => setTab('admin')}
                 className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full transition whitespace-nowrap ${
                   tab === 'admin'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-[var(--btn-primary-bg)] text-white'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
