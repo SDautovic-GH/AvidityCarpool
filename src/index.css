@@ -178,31 +178,34 @@ body {
   }
 }
 
-/* Subtle hairline depth on elevated cards (preserve explicit accent border on Next/upcoming cards) */
+/* Surface-tone separation on elevated cards; keep subtle blue ring ONLY on Next/upcoming cards */
 .rounded-2xl.bg-slate-900 {
   box-shadow: none;
 }
 
 .rounded-2xl.bg-slate-900:not(.border-blue-500\/55) {
-  border-color: rgba(255, 255, 255, 0.12);
+  background-color: #141416;
+  border-color: rgba(255, 255, 255, 0.05);
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) .rounded-2xl.bg-slate-900 {
-    box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.09);
+    background-color: #ffffff;
+    box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.08);
   }
 
   :root:not([data-theme="dark"]) .rounded-2xl.bg-slate-900:not(.border-blue-500\/55) {
-    border-color: rgba(0, 0, 0, 0.1);
+    border-color: transparent;
   }
 }
 
 :root[data-theme="light"] .rounded-2xl.bg-slate-900 {
-  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.09);
+  background-color: #ffffff;
+  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.08);
 }
 
 :root[data-theme="light"] .rounded-2xl.bg-slate-900:not(.border-blue-500\/55) {
-  border-color: rgba(0, 0, 0, 0.1);
+  border-color: transparent;
 }
 
 .no-scrollbar::-webkit-scrollbar {

@@ -270,16 +270,16 @@ export default function PracticeCard({
 
     const headerBg =
       summary.text === 'Needs Sub'
-        ? 'bg-amber-500/10 border-amber-500/20'
+        ? 'bg-amber-500/10'
         : summary.tone === 'error'
-          ? 'bg-rose-500/12 border-rose-500/25'
+          ? 'bg-rose-500/12'
           : summary.tone === 'success'
-            ? 'bg-emerald-500/10 border-emerald-500/20'
-            : 'bg-slate-800/75 border-slate-700/70';
+            ? 'bg-emerald-500/10'
+            : 'bg-slate-800/75';
 
     return (
       <div>
-        <div className={`flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b ${headerBg}`}>
+        <div className={`flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 ${headerBg}`}>
           <div className="flex items-center gap-2 min-w-0">
             <span className="text-[13px] font-extrabold uppercase tracking-wide text-slate-50 whitespace-nowrap">
               {consolidated
@@ -321,7 +321,7 @@ export default function PracticeCard({
 
         <div className="px-3.5 py-2.5 space-y-2">
         {unassigned.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-slate-800/80 text-sm">
+          <div className="flex flex-wrap items-center gap-1.5 pb-2 border-b border-[var(--hairline)] text-sm">
             <span className="inline-flex items-center gap-1.5 text-amber-400 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0" />
               {unassigned.length === 1 ? 'Needs ride:' : 'Need ride:'}
@@ -453,14 +453,14 @@ export default function PracticeCard({
         isCarpoolMember ? 'pb-0' : 'pb-3.5 sm:pb-4'
       } space-y-3 min-w-0 overflow-hidden`}
     >
-      <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-start gap-2.5 min-w-0">
+      <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 flex items-start gap-2.5 min-w-0">
           <div
             className={`relative w-11 h-11 rounded-xl ${
               isCarpoolMember && isSatisfied
-                ? 'bg-emerald-500/15 border border-emerald-500/30'
+                ? 'bg-emerald-500/15'
                 : isFirstUpcoming && !isCancelled
-                  ? 'bg-blue-500/15 border border-blue-500/30'
-                  : 'bg-slate-950 border border-slate-800/80'
+                  ? 'bg-blue-500/15'
+                  : 'bg-slate-950/75'
             } flex flex-col items-center justify-center shrink-0`}
           >
             <span
@@ -940,7 +940,7 @@ export default function PracticeCard({
       <div
         className={`-mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:bg-transparent sm:pb-1 ${
           !isCancelled && hasAnyCarpool
-            ? `bg-slate-900 border-t border-[var(--hairline)] sm:border-t-0 pt-1 sm:pt-0 ${!addingGuest ? 'mt-0! sm:mt-3!' : ''}`
+            ? `bg-transparent pt-1.5 sm:pt-0 ${!addingGuest ? 'mt-0! sm:mt-3!' : ''}`
             : 'bg-transparent pb-1'
         }`}
       >
