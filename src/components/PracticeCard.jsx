@@ -697,7 +697,7 @@ export default function PracticeCard({
             {!isCancelled && !isReadOnly && hasAnyCarpool && canDrive && !drivesAllActive && needsAnyDrivers && (
               <button
                 onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
-                className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+                className="btn-primary"
               >
                 + I can drive
               </button>
@@ -705,7 +705,7 @@ export default function PracticeCard({
             {!isCancelled && !isReadOnly && hasAnyCarpool && isAdmin && (!canDrive || drivesAllActive) && needsAnyDrivers && (
               <button
                 onClick={() => onOpenDriveModal(practice.id, smartDriveDir)}
-                className="inline-flex items-center whitespace-nowrap px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition"
+                className="btn-secondary"
               >
                 + Assign driver
               </button>
@@ -923,14 +923,14 @@ export default function PracticeCard({
               />
               <button
                 type="submit"
-                className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+                className="btn-primary"
               >
                 Add
               </button>
               <button
                 type="button"
                 onClick={() => setAddingGuest(false)}
-                className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+                className="btn-secondary"
               >
                 Cancel
               </button>
@@ -982,7 +982,7 @@ export default function PracticeCard({
             )}
             <button
               type="submit"
-              className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+              className="btn-primary"
             >
               Add
             </button>
@@ -992,7 +992,7 @@ export default function PracticeCard({
                 setNoteTeamWide(false);
                 setEditingNote(false);
               }}
-              className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+              className="btn-secondary"
             >
               Cancel
             </button>

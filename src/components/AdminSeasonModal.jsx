@@ -170,11 +170,11 @@ export default function AdminSeasonModal({
               )}
             </div>
 
-            <div className="flex justify-end gap-2 pt-1">
+            <div className="flex justify-end gap-3 pt-1">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                className="btn-secondary"
               >
                 Cancel
               </button>
@@ -182,7 +182,7 @@ export default function AdminSeasonModal({
                 type="button"
                 disabled={generating || previewPractices.length === 0}
                 onClick={handleGeneratePractices}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white transition"
+                className="btn-primary"
               >
                 <CalendarPlus className="w-3.5 h-3.5" />
                 {generating
@@ -277,18 +277,18 @@ export default function AdminSeasonModal({
               </div>
             )}
 
-            <div className="flex justify-end gap-2 pt-1">
+            <div className="flex justify-end gap-3 pt-1">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                className="btn-secondary"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={creatingSeason}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white transition"
+                className="btn-primary"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 {creatingSeason ? 'Creating...' : 'Create Season'}

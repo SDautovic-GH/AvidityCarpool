@@ -339,7 +339,7 @@ export default function AdminRoster({
           {currentParent && !isAdmin && (
             <button
               onClick={openEditSelf}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+              className="btn-primary"
             >
               <Pencil className="w-3.5 h-3.5" />
               Edit My Info
@@ -378,7 +378,7 @@ export default function AdminRoster({
               </button>
               <button
                 onClick={openAddNewFamily}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+                className="btn-primary"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 + Family / Parent
@@ -1015,18 +1015,18 @@ export default function AdminRoster({
                 </span>
               </label>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex justify-end gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setFormOpen(false)}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                  className="btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white transition"
+                  className="btn-primary"
                 >
                   {saving ? 'Saving...' : form.existingParentId ? 'Save Changes' : 'Add'}
                 </button>
@@ -1067,18 +1067,18 @@ export default function AdminRoster({
                 placeholder="Daniela | Justin | | (781) 389-5579 | 27 Penney Hill Road, Melrose, MA 02176 | 6"
                 className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-100 font-mono focus:outline-none focus:border-blue-500"
               />
-              <div className="flex justify-end gap-2 pt-1">
+              <div className="flex justify-end gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => setImportOpen(false)}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                  className="btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={importing}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white transition"
+                  className="btn-primary"
                 >
                   {importing ? 'Importing...' : 'Import Families'}
                 </button>
@@ -1200,18 +1200,18 @@ export default function AdminRoster({
                   })()}
               </div>
               )}
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex justify-end gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setEditingSelf(false)}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                  className="btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={savingSelf}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white transition"
+                  className="btn-primary"
                 >
                   {savingSelf ? 'Saving...' : 'Save'}
                 </button>

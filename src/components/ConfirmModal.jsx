@@ -28,10 +28,10 @@ export default function ConfirmModal({
   const resolvedTone = tone || (destructive ? 'danger' : 'primary');
   const confirmBtnCls =
     resolvedTone === 'danger'
-      ? 'bg-rose-600 hover:bg-rose-500 text-white'
+      ? 'inline-flex items-center justify-center min-h-[34px] px-4 py-2 rounded-full text-[15px] font-semibold bg-rose-600 hover:bg-rose-500 text-white transition whitespace-nowrap'
       : resolvedTone === 'warning'
-        ? 'bg-amber-400 hover:bg-amber-300 text-slate-950'
-        : 'bg-blue-600 hover:bg-blue-500 text-white';
+        ? 'inline-flex items-center justify-center min-h-[34px] px-4 py-2 rounded-full text-[15px] font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 transition whitespace-nowrap'
+        : 'btn-primary';
 
   return (
     <div
@@ -58,11 +58,11 @@ export default function ConfirmModal({
         {message && (
           <p className="px-5 py-4 text-base text-slate-300 leading-relaxed">{message}</p>
         )}
-        <div className="px-5 py-3.5 bg-slate-950/50 border-t border-slate-800/80 flex flex-wrap items-center justify-end gap-2">
+        <div className="px-5 py-3.5 bg-slate-950/50 border-t border-slate-800/80 flex flex-wrap items-center justify-end gap-3">
           <button
             type="button"
             onClick={onCancel}
-            className="px-3.5 py-2 rounded-full text-[15px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition whitespace-nowrap"
+            className="btn-secondary"
           >
             {cancelLabel}
           </button>
@@ -70,7 +70,7 @@ export default function ConfirmModal({
             <button
               type="button"
               onClick={onSecondary}
-              className="px-3.5 py-2 rounded-full text-[15px] font-semibold bg-slate-700/85 hover:bg-slate-700 text-slate-100 transition whitespace-nowrap"
+              className="btn-secondary"
             >
               {secondaryLabel}
             </button>
@@ -78,7 +78,7 @@ export default function ConfirmModal({
           <button
             type="button"
             onClick={onConfirm}
-            className={`px-4 py-2 rounded-full text-[15px] font-semibold transition whitespace-nowrap ${confirmBtnCls}`}
+            className={confirmBtnCls}
           >
             {confirmLabel}
           </button>

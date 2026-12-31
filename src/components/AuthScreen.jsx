@@ -111,7 +111,7 @@ export default function AuthScreen() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition disabled:opacity-50"
+            className="btn-primary w-full py-2.5"
           >
             {busy
               ? 'Please wait...'

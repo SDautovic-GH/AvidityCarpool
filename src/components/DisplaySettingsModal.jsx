@@ -392,7 +392,7 @@ export default function DisplaySettingsModal({
                             type="button"
                             disabled={enablingPush}
                             onClick={handleEnableDevice}
-                            className="px-3 py-1 rounded-full text-[13px] font-semibold bg-blue-600 hover:opacity-90 disabled:opacity-50 text-white transition whitespace-nowrap cursor-pointer"
+                            className="btn-primary px-3.5"
                           >
                             {enablingPush ? 'Enabling…' : 'Enable'}
                           </button>

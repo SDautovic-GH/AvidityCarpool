@@ -131,7 +131,7 @@ export default function GuestPoolView({
         <button
           type="button"
           onClick={openAdd}
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+          className="btn-primary"
         >
           <UserPlus className="w-3.5 h-3.5" />
           + Guest
@@ -427,18 +427,18 @@ export default function GuestPoolView({
                 )}
               </div>
 
-              <div className="flex justify-end gap-2 pt-2">
+              <div className="flex justify-end gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setFormOpen(false)}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+                  className="btn-secondary"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white transition"
+                  className="btn-primary"
                 >
                   {saving ? 'Saving...' : 'Save Guest'}
                 </button>

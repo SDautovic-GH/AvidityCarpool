@@ -636,7 +636,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={openNotificationsInbox}
-                  className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 transition whitespace-nowrap cursor-pointer"
+                  className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 transition whitespace-nowrap cursor-pointer"
                   title="Recent Alerts"
                   aria-label="Recent Alerts"
                 >
@@ -709,7 +709,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={openNotificationsInbox}
-                className="relative sm:hidden w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 flex items-center justify-center text-slate-300 transition"
+                className="relative sm:hidden w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 flex items-center justify-center text-slate-300 transition"
                 aria-label="Recent Alerts"
                 title="Recent Alerts"
               >
@@ -977,7 +977,7 @@ export default function App() {
             </p>
             <button
               onClick={() => setSeasonModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+              className="btn-primary"
             >
               <Plus className="w-4 h-4" />
               Create Season
@@ -1152,7 +1152,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setAddPracticeModalOpen(true)}
-                      className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition shrink-0"
+                      className="btn-primary shrink-0"
                       title="Add a single practice event"
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -1224,7 +1224,7 @@ export default function App() {
                 {effectiveIsAdmin && tab === 'all' && !onlyNeedsDriver && (
                   <button
                     onClick={() => setSeasonModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+                    className="btn-primary"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Generate Practices

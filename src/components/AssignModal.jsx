@@ -81,20 +81,20 @@ export default function AssignModal({
                       {riders} / {car.seatsTotal} seats filled · {openSeats} left
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0">
                     {otherCar ? (
                       <>
                         <button
                           type="button"
                           onClick={() => onAssign(practice.id, leg, car.id, player.id)}
-                          className="px-3 py-1.5 min-h-[34px] rounded-full text-xs font-semibold bg-slate-700/75 hover:bg-slate-700 text-slate-100 transition"
+                          className="btn-secondary px-3"
                         >
                           {leg === 'to' ? 'To Only' : 'From Only'}
                         </button>
                         <button
                           type="button"
                           onClick={() => onAssignBoth(practice.id, car.driverParentId, player.id)}
-                          className="px-3.5 py-1.5 min-h-[34px] rounded-full text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+                          className="btn-primary px-3.5"
                         >
                           Both Ways
                         </button>
@@ -103,7 +103,7 @@ export default function AssignModal({
                       <button
                         type="button"
                         onClick={() => onAssign(practice.id, leg, car.id, player.id)}
-                        className="px-3.5 py-1.5 min-h-[34px] rounded-full text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition"
+                        className="btn-primary px-3.5"
                       >
                         Assign ({openSeats} left)
                       </button>
@@ -119,7 +119,7 @@ export default function AssignModal({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-full text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
+            className="btn-secondary"
           >
             Cancel
           </button>

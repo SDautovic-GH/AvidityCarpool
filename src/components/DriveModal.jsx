@@ -212,7 +212,7 @@ export default function DriveModal({
         <button
           disabled={busy}
           onClick={handleSubmit}
-          className="w-full py-2.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition disabled:opacity-50"
+          className="btn-primary w-full py-2.5"
         >
           {busy ? 'Saving...' : 'Confirm Drive'}
         </button>
