@@ -940,11 +940,10 @@ export default function PracticeCard({
       <div
         className={`-mx-3.5 px-3.5 sm:mx-0 sm:px-0 sm:bg-transparent sm:pb-1 ${
           !isCancelled && hasAnyCarpool
-            ? `bg-slate-950/55 pt-2 sm:pt-0 ${!addingGuest ? 'mt-0! sm:mt-3!' : ''}`
+            ? `bg-slate-900 border-t border-[var(--hairline)] sm:border-t-0 pt-1 sm:pt-0 ${!addingGuest ? 'mt-0! sm:mt-3!' : ''}`
             : 'bg-transparent pb-1'
         }`}
       >
-        <div className="sm:hidden h-px bg-gradient-to-r from-transparent via-slate-600/60 to-transparent" />
         {editingNote ? (
           <form
             onSubmit={(e) => {
