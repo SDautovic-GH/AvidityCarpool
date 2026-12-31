@@ -6,6 +6,7 @@ import ConfirmModal from './ConfirmModal';
 import { exportTournamentIcs } from '../utils/calendar';
 import { getMapUrl } from '../utils/maps';
 import { DEFAULT_2627_TOURNAMENTS } from '../utils/schedule';
+import { useActiveScrollCard } from '../hooks/useActiveScrollCard';
 
 const EMPTY_FORM = {
   existingId: null,
@@ -29,6 +30,15 @@ export default function TournamentsView({
   const [saving, setSaving] = useState(false);
   const [seeding, setSeeding] = useState(false);
   const [pendingDelete, setPendingDelete] = useState(null);
+
+  const now = new Date();
+  const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const nextId = tournaments.find((t) => (t.sortDate || '') >= todayIso)?.id || null;
+  const activeTournamentId = useActiveScrollCard(
+    tournaments.map((t) => t.id),
+    nextId || tournaments[0]?.id || null,
+    tournaments.length > 0
+  );
 
   const openAdd = () => {
     setForm(EMPTY_FORM);
@@ -112,25 +122,22 @@ export default function TournamentsView({
         </div>
       ) : (
         <div className="space-y-5">
-          {(() => {
-            const now = new Date();
-            const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-            const nextId = tournaments.find((t) => (t.sortDate || '') >= todayIso)?.id || null;
+          {tournaments.map((t) => {
+            const hasLocation = t.location && t.location.toUpperCase() !== 'TBD';
+            const [monthPart, ...restParts] = (t.dateLabel || '').split(' ');
+            const dayPart = restParts.join(' ');
+            const isNext = t.id === nextId;
+            const isActiveCard = t.id === activeTournamentId;
+            const isPast = Boolean(t.sortDate && t.sortDate < todayIso);
 
-            return tournaments.map((t) => {
-              const hasLocation = t.location && t.location.toUpperCase() !== 'TBD';
-              const [monthPart, ...restParts] = (t.dateLabel || '').split(' ');
-              const dayPart = restParts.join(' ');
-              const isNext = t.id === nextId;
-              const isPast = Boolean(t.sortDate && t.sortDate < todayIso);
-
-              return (
-                <div
-                  key={t.id}
-                  className={`rounded-2xl bg-slate-900 border ${
-                    isNext ? 'border-blue-500/55' : 'border-slate-700/80'
-                  } ${isPast ? 'opacity-65' : ''} p-3.5 sm:p-4 space-y-3 min-w-0 overflow-hidden`}
-                >
+            return (
+              <div
+                key={t.id}
+                data-scroll-card-id={t.id}
+                className={`rounded-2xl bg-slate-900 border ${
+                  isActiveCard ? 'border-blue-500/55' : 'border-slate-700/80'
+                } ${isPast ? 'opacity-65' : ''} p-3.5 sm:p-4 space-y-3 min-w-0 overflow-hidden`}
+              >
                   <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-start gap-2.5 min-w-0">
                     <div
                       className={`w-14 h-11 rounded-xl ${
@@ -242,9 +249,8 @@ export default function TournamentsView({
                     </div>
                   )}
                 </div>
-              );
-            });
-          })()}
+            );
+          })}
         </div>
       )}
 

@@ -178,9 +178,15 @@ body {
   }
 }
 
-/* Surface-tone separation on elevated cards; keep subtle blue ring ONLY on Next/upcoming cards */
+/* Surface-tone separation on elevated cards; keep subtle blue ring ONLY on active/Next cards */
 .rounded-2xl.bg-slate-900 {
   box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rounded-2xl.bg-slate-900 {
+    transition: border-color 220ms ease;
+  }
 }
 
 .rounded-2xl.bg-slate-900:not(.border-blue-500\/55) {

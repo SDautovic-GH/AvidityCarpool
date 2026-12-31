@@ -25,6 +25,7 @@ const TONE_DOT = {
 export default function PracticeCard({
   practice,
   isFirstUpcoming,
+  isActiveCard,
   isPast = false,
   players,
   allPlayers = [],
@@ -445,10 +446,14 @@ export default function PracticeCard({
     </div>
   ) : null;
 
+  const showActiveRing =
+    typeof isActiveCard === 'boolean' ? isActiveCard : isFirstUpcoming && !isCancelled;
+
   return (
     <div
+      data-scroll-card-id={practice.id}
       className={`rounded-2xl bg-slate-900 border ${
-        isFirstUpcoming && !isCancelled ? 'border-blue-500/55' : 'border-slate-700/80'
+        showActiveRing ? 'border-blue-500/55' : 'border-slate-700/80'
       } pt-3.5 px-3.5 sm:pt-4 sm:px-4 ${
         isCarpoolMember ? 'pb-0' : 'pb-3.5 sm:pb-4'
       } space-y-3 min-w-0 overflow-hidden`}
