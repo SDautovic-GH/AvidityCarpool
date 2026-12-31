@@ -1152,7 +1152,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setAddPracticeModalOpen(true)}
-                      className="btn-primary shrink-0"
+                      className="btn-primary text-sm px-3.5 py-1 min-h-[32px] shrink-0"
                       title="Add a single practice event"
                     >
                       <Plus className="w-3.5 h-3.5" />
