@@ -955,7 +955,7 @@ export default function App() {
                 onClick={() =>
                   setPreviewMode((m) => (m === 'carpool' ? 'non-carpool' : 'carpool'))
                 }
-                className="px-3 py-1 min-h-[30px] rounded-full text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-200 border border-amber-500/30 transition shrink-0"
+                className="btn-secondary text-xs px-3 py-1 min-h-[30px] shrink-0"
               >
                 {previewMode === 'non-carpool' ? 'Switch to Carpool' : 'Switch to Non-Carpool'}
               </button>
