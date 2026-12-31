@@ -189,6 +189,10 @@ body {
   }
 }
 
+.rounded-2xl.bg-slate-900.border-blue-500\/55 {
+  border-color: color-mix(in srgb, var(--color-blue-500) 38%, transparent);
+}
+
 .rounded-2xl.bg-slate-900:not(.border-blue-500\/55) {
   background-color: #141416;
   border-color: rgba(255, 255, 255, 0.05);
@@ -200,6 +204,10 @@ body {
     box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.08);
   }
 
+  :root:not([data-theme="dark"]) .rounded-2xl.bg-slate-900.border-blue-500\/55 {
+    border-color: color-mix(in srgb, var(--color-blue-500) 38%, transparent);
+  }
+
   :root:not([data-theme="dark"]) .rounded-2xl.bg-slate-900:not(.border-blue-500\/55) {
     border-color: transparent;
   }
@@ -208,6 +216,10 @@ body {
 :root[data-theme="light"] .rounded-2xl.bg-slate-900 {
   background-color: #ffffff;
   box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="light"] .rounded-2xl.bg-slate-900.border-blue-500\/55 {
+  border-color: color-mix(in srgb, var(--color-blue-500) 38%, transparent);
 }
 
 :root[data-theme="light"] .rounded-2xl.bg-slate-900:not(.border-blue-500\/55) {
