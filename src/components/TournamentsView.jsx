@@ -156,7 +156,7 @@ export default function TournamentsView({
                             {t.name}
                           </h3>
                           {isNext && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider leading-tight bg-blue-600 text-white shrink-0">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider leading-tight bg-[var(--btn-primary-bg)] text-white shrink-0">
                               Next
                             </span>
                           )}
