@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ModalDialog from './ModalDialog';
 import { Badge } from './ui';
 import { CalendarPlus, MapPin, Pencil, Plus, Sparkles, Trash2, Trophy, X } from 'lucide-react';
 import ConfirmModal from './ConfirmModal';
@@ -248,10 +249,7 @@ export default function TournamentsView({
       )}
 
       {formOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4"
-          onClick={(e) => e.target === e.currentTarget && setFormOpen(false)}
-        >
+        <ModalDialog onClose={() => setFormOpen(false)} ariaLabel="Tournament" maxWidthClass="max-w-md">
           <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto  rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
               <h3 className="text-base font-bold text-slate-100">
@@ -366,7 +364,7 @@ export default function TournamentsView({
               </div>
             </form>
           </div>
-        </div>
+        </ModalDialog>
       )}
       <ConfirmModal
         open={Boolean(pendingDelete)}

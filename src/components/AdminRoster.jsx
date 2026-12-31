@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ModalDialog from './ModalDialog';
 import { Bell, Car, KeyRound, MapPin, MessageCircle, Pencil, Phone, Plus, Shield, Trash2, Upload, UserPlus, Users, X } from 'lucide-react';
 import { getAvatarColor, getCarpoolPlayerIdSet, getInitials } from '../utils/schedule';
 import { buildSmsUrl, getMapUrl } from '../utils/maps';
@@ -858,10 +859,7 @@ export default function AdminRoster({
       </div>
 
       {formOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4"
-          onClick={(e) => e.target === e.currentTarget && setFormOpen(false)}
-        >
+        <ModalDialog onClose={() => setFormOpen(false)} ariaLabel="Family or Parent" maxWidthClass="max-w-md">
           <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto  rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
               <h3 className="text-base font-bold text-slate-100">
@@ -1033,14 +1031,11 @@ export default function AdminRoster({
               </div>
             </form>
           </div>
-        </div>
+        </ModalDialog>
       )}
 
       {importOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4"
-          onClick={(e) => e.target === e.currentTarget && setImportOpen(false)}
-        >
+        <ModalDialog onClose={() => setImportOpen(false)} ariaLabel="Import Families" maxWidthClass="max-w-lg">
           <div className="w-full max-w-lg max-h-[90dvh] overflow-y-auto  rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
               <h3 className="text-base font-bold text-slate-100">Bulk Import Roster</h3>
@@ -1085,14 +1080,11 @@ export default function AdminRoster({
               </div>
             </form>
           </div>
-        </div>
+        </ModalDialog>
       )}
 
       {editingSelf && currentParent && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4"
-          onClick={(e) => e.target === e.currentTarget && setEditingSelf(false)}
-        >
+        <ModalDialog onClose={() => setEditingSelf(false)} ariaLabel="Edit My Info" maxWidthClass="max-w-md">
           <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto  rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
               <h3 className="text-base font-bold text-slate-100">Update My Info</h3>
@@ -1218,7 +1210,7 @@ export default function AdminRoster({
               </div>
             </form>
           </div>
-        </div>
+        </ModalDialog>
       )}
         </>
       )}

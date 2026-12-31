@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import ModalDialog from './ModalDialog';
 import { Car, MapPin, MessageCircle, Pencil, Phone, Trash2, UserPlus, Users, X } from 'lucide-react';
 import ConfirmModal from './ConfirmModal';
 import { buildSmsUrl, getMapUrl } from '../utils/maps';
@@ -258,10 +259,7 @@ export default function GuestPoolView({
       )}
 
       {formOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4"
-          onClick={(e) => e.target === e.currentTarget && setFormOpen(false)}
-        >
+        <ModalDialog onClose={() => setFormOpen(false)} ariaLabel="Guest Rider" maxWidthClass="max-w-md">
           <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto  rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
               <h3 className="text-base font-bold text-slate-100">
@@ -445,7 +443,7 @@ export default function GuestPoolView({
               </div>
             </form>
           </div>
-        </div>
+        </ModalDialog>
       )}
       <ConfirmModal
         open={Boolean(pendingDelete)}
