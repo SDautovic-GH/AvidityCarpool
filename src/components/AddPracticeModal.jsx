@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ModalDialog from './ModalDialog';
 import { CalendarPlus, X } from 'lucide-react';
 import { DEFAULT_FACILITIES } from '../utils/schedule';
 
@@ -48,10 +49,7 @@ export default function AddPracticeModal({ defaultDate, onClose, onCreate }) {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4"
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
+    <ModalDialog onClose={onClose} ariaLabel="Add Practice Event" maxWidthClass="max-w-md">
       <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto  rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
           <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
@@ -185,6 +183,6 @@ export default function AddPracticeModal({ defaultDate, onClose, onCreate }) {
           </div>
         </form>
       </div>
-    </div>
+    </ModalDialog>
   );
 }

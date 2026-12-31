@@ -1,4 +1,5 @@
 import React from 'react';
+import ModalDialog from './ModalDialog';
 import { X } from 'lucide-react';
 import { formatPracticeDate, getPracticeCarpoolLegs } from '../utils/schedule';
 
@@ -28,10 +29,7 @@ export default function AssignModal({
   );
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-xs p-4"
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
+    <ModalDialog onClose={onClose} ariaLabel={`Assign ${displayName || player.name}`} maxWidthClass="max-w-md">
       <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto  rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
           <div>
@@ -125,6 +123,6 @@ export default function AssignModal({
           </button>
         </div>
       </div>
-    </div>
+    </ModalDialog>
   );
 }

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import ModalDialog from './ModalDialog';
 import { formatPracticeDate, getPracticeCarpoolLegs } from '../utils/schedule';
 
 export default function DriveModal({
@@ -104,10 +105,7 @@ export default function DriveModal({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
+    <ModalDialog onClose={onClose} ariaLabel="Offer to Drive" maxWidthClass="max-w-md">
       <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-800 p-5  space-y-4 shadow-2xl">
         <div className="flex items-center justify-between">
           <div>
@@ -217,6 +215,6 @@ export default function DriveModal({
           {busy ? 'Saving...' : 'Confirm Drive'}
         </button>
       </div>
-    </div>
+    </ModalDialog>
   );
 }

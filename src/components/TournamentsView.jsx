@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Badge } from './ui';
 import { CalendarPlus, MapPin, Pencil, Plus, Sparkles, Trash2, Trophy, X } from 'lucide-react';
 import ConfirmModal from './ConfirmModal';
 import { exportTournamentIcs } from '../utils/calendar';
@@ -156,9 +157,7 @@ export default function TournamentsView({
                             {t.name}
                           </h3>
                           {isNext && (
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider leading-tight bg-[var(--btn-primary-bg)] text-white shrink-0">
-                              Next
-                            </span>
+                            <Badge tone="primary" className="shrink-0">Next</Badge>
                           )}
                         </div>
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Badge } from './ui';
 import { Check, MapPin, MessageCircle, MessageSquare, Pencil, Trash2, UserPlus } from 'lucide-react';
 import CarRow from './CarRow';
 import ConfirmModal from './ConfirmModal';
@@ -491,33 +492,29 @@ export default function PracticeCard({
                   {fullDay}
                 </span>
                 {timingLabel && !isCancelled && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider leading-tight bg-[var(--btn-primary-bg)] text-white whitespace-nowrap">
-                    {timingLabel}
-                  </span>
+                  <Badge tone="primary">{timingLabel}</Badge>
                 )}
                 {isCarpoolMember && isSatisfied && hasAnyCarpool && (
-                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold leading-none bg-emerald-500/15 text-emerald-400 whitespace-nowrap">
-                    All Set
-                  </span>
+                  <Badge tone="success">All Set</Badge>
                 )}
                 {isCarpoolMember && hasAnySub && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold leading-tight bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  <Badge tone="warning">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                     {subTo && subFrom
                       ? 'Needs Sub (Both)'
                       : subTo
                         ? 'Needs Sub (To)'
                         : 'Needs Sub (From)'}
-                  </span>
+                  </Badge>
                 )}
                 {isCarpoolMember && !isCancelled && carpoolMode !== 'both' && (
-                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold leading-tight bg-slate-800 text-slate-300 border border-slate-700">
+                  <Badge tone="neutral">
                     {carpoolMode === 'from_only'
                       ? 'Carpool From Only'
                       : carpoolMode === 'to_only'
                         ? 'Carpool To Only'
                         : 'No Carpool'}
-                  </span>
+                  </Badge>
                 )}
               </div>
               {adminPracticeActions}
