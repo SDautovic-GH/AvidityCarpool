@@ -135,10 +135,13 @@ export default function TournamentsView({
                 key={t.id}
                 data-scroll-card-id={t.id}
                 className={`rounded-2xl bg-slate-900 border ${
-                  isActiveCard ? 'border-blue-500/55' : 'border-slate-700/80'
-                } ${isPast ? 'opacity-65' : ''} p-3.5 sm:p-4 space-y-3 min-w-0 overflow-hidden`}
+                  isPast ? 'opacity-65' : ''
+                } p-3.5 sm:p-4 space-y-3 min-w-0 overflow-hidden`}
               >
-                  <div className="-mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 bg-slate-800/65 border-b border-slate-700/70 flex items-start gap-2.5 min-w-0">
+                  <div
+                    data-active={isActiveCard ? 'true' : undefined}
+                    className="card-header-tint -mx-3.5 -mt-3.5 sm:-mx-4 sm:-mt-4 px-3.5 sm:px-4 py-3 flex items-start gap-2.5 min-w-0"
+                  >
                     <div
                       className={`w-14 h-11 rounded-xl ${
                         isNext
