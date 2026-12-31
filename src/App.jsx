@@ -214,7 +214,7 @@ export default function App() {
   const [notifModalOpen, setNotifModalOpen] = useState(false);
   const [displayModalOpen, setDisplayModalOpen] = useState(false);
   const [notifLastReadMs, setNotifLastReadMs] = useState(0);
-  const [toast, setToast] = useState('');
+  const [toast, setToast] = useState(null);
 
   const hasModalOpen = Boolean(
     driveModal ||
@@ -1289,10 +1289,20 @@ export default function App() {
                     runAction(async () => {
                       const pid = playerId || currentParent?.playerId;
                       await leaveCar(practiceId, leg, carId, pid);
+                      const otherLeg = leg === 'to' ? 'from' : 'to';
                       if (otherCarId) {
-                        const otherLeg = leg === 'to' ? 'from' : 'to';
                         await leaveCar(practiceId, otherLeg, otherCarId, pid);
                       }
+                      showToast(otherCarId ? 'Left both rides' : 'Left ride', {
+                        label: 'Undo',
+                        onClick: () =>
+                          runAction(async () => {
+                            await joinCar(practiceId, leg, carId, pid);
+                            if (otherCarId) {
+                              await joinCar(practiceId, otherLeg, otherCarId, pid);
+                            }
+                          }, otherCarId ? 'Restored both rides' : 'Restored ride'),
+                      });
                     })
                   }
                   onToggleNeedSub={(practiceId, leg, carId, otherCarId) =>
@@ -1325,10 +1335,20 @@ export default function App() {
                   onAdminRemoveRider={(practiceId, leg, carId, playerId, otherCarId) =>
                     runAction(async () => {
                       await leaveCar(practiceId, leg, carId, playerId);
+                      const otherLeg = leg === 'to' ? 'from' : 'to';
                       if (otherCarId) {
-                        const otherLeg = leg === 'to' ? 'from' : 'to';
                         await leaveCar(practiceId, otherLeg, otherCarId, playerId);
                       }
+                      showToast(otherCarId ? 'Removed rider from both legs' : 'Removed rider', {
+                        label: 'Undo',
+                        onClick: () =>
+                          runAction(async () => {
+                            await joinCar(practiceId, leg, carId, playerId);
+                            if (otherCarId) {
+                              await joinCar(practiceId, otherLeg, otherCarId, playerId);
+                            }
+                          }, 'Restored rider'),
+                      });
                     })
                   }
                   onAddNote={(practiceId, text, teamWide) =>
@@ -1729,9 +1749,22 @@ export default function App() {
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-100 shadow-lg"
+          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-3 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-100 shadow-lg whitespace-nowrap"
         >
-          {toast}
+          <span>{toast.message}</span>
+          {toast.action && (
+            <button
+              type="button"
+              onClick={() => {
+                const action = toast.action;
+                setToast(null);
+                action.onClick?.();
+              }}
+              className="btn-primary text-xs px-3 py-1 min-h-[26px]"
+            >
+              {toast.action.label}
+            </button>
+          )}
         </div>
       )}
     </div>
