@@ -496,7 +496,7 @@ export default function PracticeCard({
                   </span>
                 )}
                 {isCarpoolMember && isSatisfied && hasAnyCarpool && (
-                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold leading-tight bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 whitespace-nowrap">
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold leading-none bg-emerald-500/15 text-emerald-400 whitespace-nowrap">
                     All Set
                   </span>
                 )}
