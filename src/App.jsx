@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ArrowUp, Bell, Eye, BookOpen, Calendar, CalendarPlus, Car, ChevronDown, LayoutGrid, List, LogOut, MoreHorizontal, Plus, Settings, Trophy, Users } from 'lucide-react';
+import { ArrowUp, Bell, Eye, BookOpen, Calendar, CalendarPlus, Car, ChevronDown, LayoutGrid, List, LogOut, MoreHorizontal, Plus, Settings, Trophy, Users, WifiOff } from 'lucide-react';
 import {
   auth,
   isFirebaseConfigured,
@@ -41,6 +41,20 @@ import {
 export default function App() {
   const [user, setUser] = useState(null);
   const [authReady, setAuthReady] = useState(!isFirebaseConfigured);
+  const [isOffline, setIsOffline] = useState(
+    () => typeof navigator !== 'undefined' && navigator.onLine === false
+  );
+
+  useEffect(() => {
+    const handleOnline = () => setIsOffline(false);
+    const handleOffline = () => setIsOffline(true);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   const [tab, setTab] = useState(() => {
     try {
@@ -1700,8 +1714,23 @@ export default function App() {
         </button>
       )}
 
+      {isOffline && (
+        <div
+          role="alert"
+          className="fixed top-[calc(0.75rem+env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 text-amber-200 backdrop-blur-md text-xs font-semibold whitespace-nowrap"
+        >
+          <WifiOff className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+          <span>You&apos;re offline — changes sync when reconnected</span>
+        </div>
+      )}
+
       {toast && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-100 shadow-lg">
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-100 shadow-lg"
+        >
           {toast}
         </div>
       )}

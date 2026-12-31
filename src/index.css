@@ -279,6 +279,21 @@ div.inline-flex.rounded-full {
       min-height: 38px;
     }
   }
+
+  /* Invisible vertical hit-area expansion on touch devices (~44px tap comfort without enlarging visual pills) */
+  @media (pointer: coarse) {
+    .btn-primary,
+    .btn-secondary {
+      position: relative;
+    }
+
+    .btn-primary::after,
+    .btn-secondary::after {
+      content: "";
+      position: absolute;
+      inset: -5px -2px;
+    }
+  }
 }
 
 /* Native <select> sizing & desktop enhancement (skip selects that use appearance-none with custom icon) */
