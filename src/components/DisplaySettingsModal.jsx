@@ -259,7 +259,9 @@ export default function DisplaySettingsModal({
               ))}
             </div>
 
-            <div className="settings-nav-footer">Avidity Carpool</div>
+            <div className="settings-nav-footer">
+              Avidity Carpool · v{typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1'}
+            </div>
           </nav>
 
           <div className="settings-detail">
