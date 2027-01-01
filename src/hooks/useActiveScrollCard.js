@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Tracks which card element (`[data-scroll-card-id="..."]`) currently sits
- * in the upper reading zone of the viewport using IntersectionObserver.
- * Falls back to `defaultId` when nothing is intersecting or list is empty.
+ * Tracks which card element (`[data-scroll-card-id="..."]`) should be active
+ * as the user scrolls. A card activates as soon as its top edge crosses up
+ * past two-thirds down the viewport (one-third up from the bottom) on both
+ * desktop and mobile. Falls back to `defaultId` when nothing matches.
  */
 export function useActiveScrollCard(itemIds = [], defaultId = null, enabled = true) {
   const [activeId, setActiveId] = useState(defaultId);
@@ -32,18 +33,27 @@ export function useActiveScrollCard(itemIds = [], defaultId = null, enabled = tr
 
     const pickActive = () => {
       if (visibleMap.size === 0) return;
-      const targetY = window.innerHeight * 0.25;
-      let bestId = null;
-      let bestDist = Infinity;
+      const triggerY = window.innerHeight * (2 / 3);
+      let crossedId = null;
+      let crossedTop = -Infinity;
+      let firstId = null;
+      let firstTop = Infinity;
+
       for (const [id, el] of visibleMap.entries()) {
         const rect = el.getBoundingClientRect();
-        const dist = Math.abs(rect.top - targetY);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestId = id;
+        if (rect.top < firstTop) {
+          firstTop = rect.top;
+          firstId = id;
+        }
+        // Pick the latest card whose top has crossed above the 2/3 viewport line
+        if (rect.top <= triggerY && rect.top > crossedTop) {
+          crossedTop = rect.top;
+          crossedId = id;
         }
       }
-      if (bestId) setActiveId(bestId);
+
+      const nextId = crossedId || firstId;
+      if (nextId) setActiveId(nextId);
     };
 
     const observer = new IntersectionObserver(
@@ -60,7 +70,8 @@ export function useActiveScrollCard(itemIds = [], defaultId = null, enabled = tr
         pickActive();
       },
       {
-        rootMargin: '-18% 0px -55% 0px',
+        // Active zone spans from top down to 2/3 of viewport height (1/3 from bottom)
+        rootMargin: '0px 0px -33% 0px',
         threshold: 0,
       }
     );
