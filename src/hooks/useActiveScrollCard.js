@@ -1,76 +1,103 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Tracks all card elements (`[data-scroll-card-id="..."]`) currently occupying
- * the middle two quarters (25%–75%) of the viewport using IntersectionObserver.
- * Cards stay highlighted throughout the middle half of the screen on both
- * desktop and mobile instead of switching off prematurely when the next card enters.
+ * Tracks the single card element (`[data-scroll-card-id="..."]`) that occupies
+ * the most area inside the middle two quarters (25%–75%) of the viewport.
+ * Strictly returns at most ONE active card ID at a time, holding it smoothly
+ * through the middle of the screen on both desktop and mobile.
  */
 export function useActiveScrollCards(itemIds = [], defaultId = null, enabled = true) {
-  const [activeIds, setActiveIds] = useState(
-    () => new Set(defaultId ? [defaultId] : [])
-  );
+  const [activeId, setActiveId] = useState(defaultId);
 
-  // Key changes whenever the rendered card list order/membership changes
   const listKey = itemIds.join('|');
 
   useEffect(() => {
     if (!enabled || itemIds.length === 0) {
-      setActiveIds(new Set(defaultId ? [defaultId] : []));
+      setActiveId(defaultId);
       return undefined;
     }
 
-    const elements = itemIds
-      .map((id) => document.querySelector(`[data-scroll-card-id="${CSS.escape(id)}"]`))
-      .filter(Boolean);
+    const getElements = () =>
+      itemIds
+        .map((id) => ({
+          id,
+          el: document.querySelector(`[data-scroll-card-id="${CSS.escape(id)}"]`),
+        }))
+        .filter((item) => Boolean(item.el));
 
-    if (elements.length === 0) {
-      setActiveIds(new Set(defaultId ? [defaultId] : []));
-      return undefined;
-    }
+    let rafId = 0;
 
-    const visibleSet = new Set();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const id = entry.target.getAttribute('data-scroll-card-id');
-          if (!id) continue;
-          if (entry.isIntersecting) {
-            visibleSet.add(id);
-          } else {
-            visibleSet.delete(id);
-          }
-        }
-        if (visibleSet.size > 0) {
-          setActiveIds(new Set(visibleSet));
-        } else {
-          setActiveIds(new Set(defaultId ? [defaultId] : []));
-        }
-      },
-      {
-        // Active zone spans the middle two quarters (25% to 75%) of the viewport
-        rootMargin: '-25% 0px -25% 0px',
-        threshold: 0,
+    const pickActive = () => {
+      rafId = 0;
+      const items = getElements();
+      if (items.length === 0) {
+        setActiveId(defaultId);
+        return;
       }
-    );
 
-    for (const el of elements) observer.observe(el);
+      const vh = window.innerHeight;
+      const bandTop = vh * 0.25;
+      const bandBottom = vh * 0.75;
+      const centerY = vh * 0.5;
 
-    return () => observer.disconnect();
+      let bestId = null;
+      let bestOverlap = 0;
+      let bestCenterDist = Infinity;
+
+      for (const { id, el } of items) {
+        const rect = el.getBoundingClientRect();
+        const overlap = Math.max(
+          0,
+          Math.min(rect.bottom, bandBottom) - Math.max(rect.top, bandTop)
+        );
+        const cardCenter = rect.top + rect.height / 2;
+        const centerDist = Math.abs(cardCenter - centerY);
+
+        if (
+          overlap > bestOverlap ||
+          (overlap === bestOverlap && overlap > 0 && centerDist < bestCenterDist)
+        ) {
+          bestOverlap = overlap;
+          bestCenterDist = centerDist;
+          bestId = id;
+        }
+      }
+
+      if (bestId) {
+        setActiveId(bestId);
+      } else if (defaultId && itemIds.includes(defaultId)) {
+        setActiveId(defaultId);
+      } else {
+        setActiveId(items[0].id);
+      }
+    };
+
+    const schedulePick = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(pickActive);
+      }
+    };
+
+    pickActive();
+    window.addEventListener('scroll', schedulePick, { passive: true });
+    window.addEventListener('resize', schedulePick, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedulePick);
+      window.removeEventListener('resize', schedulePick);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [listKey, defaultId, enabled]);
 
-  return activeIds;
+  return new Set(activeId ? [activeId] : []);
 }
 
 /**
- * Backwards-compatible single-ID helper returning the first active card ID.
+ * Single-ID helper returning the active card ID.
  */
 export function useActiveScrollCard(itemIds = [], defaultId = null, enabled = true) {
   const activeIds = useActiveScrollCards(itemIds, defaultId, enabled);
-  for (const id of itemIds) {
-    if (activeIds.has(id)) return id;
-  }
+  for (const id of activeIds) return id;
   return defaultId;
 }
