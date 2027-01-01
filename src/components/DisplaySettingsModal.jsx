@@ -37,7 +37,7 @@ export const VIEW_OPTIONS = [
   { key: 'scan', label: 'Scan' },
 ];
 
-export const ZOOM_MIN = 80;
+export const ZOOM_MIN = 100;
 export const ZOOM_MAX = 150;
 export const ZOOM_STEP = 5;
 
