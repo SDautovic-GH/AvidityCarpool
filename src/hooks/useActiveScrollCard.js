@@ -1,20 +1,22 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Tracks which card element (`[data-scroll-card-id="..."]`) should be active
- * as the user scrolls. A card activates as soon as its top edge crosses up
- * past two-thirds down the viewport (one-third up from the bottom) on both
- * desktop and mobile. Falls back to `defaultId` when nothing matches.
+ * Tracks all card elements (`[data-scroll-card-id="..."]`) currently occupying
+ * the middle two quarters (25%–75%) of the viewport using IntersectionObserver.
+ * Cards stay highlighted throughout the middle half of the screen on both
+ * desktop and mobile instead of switching off prematurely when the next card enters.
  */
-export function useActiveScrollCard(itemIds = [], defaultId = null, enabled = true) {
-  const [activeId, setActiveId] = useState(defaultId);
+export function useActiveScrollCards(itemIds = [], defaultId = null, enabled = true) {
+  const [activeIds, setActiveIds] = useState(
+    () => new Set(defaultId ? [defaultId] : [])
+  );
 
   // Key changes whenever the rendered card list order/membership changes
   const listKey = itemIds.join('|');
 
   useEffect(() => {
     if (!enabled || itemIds.length === 0) {
-      setActiveId(defaultId);
+      setActiveIds(new Set(defaultId ? [defaultId] : []));
       return undefined;
     }
 
@@ -23,38 +25,11 @@ export function useActiveScrollCard(itemIds = [], defaultId = null, enabled = tr
       .filter(Boolean);
 
     if (elements.length === 0) {
-      setActiveId(defaultId);
+      setActiveIds(new Set(defaultId ? [defaultId] : []));
       return undefined;
     }
 
-    setActiveId((prev) => (prev && itemIds.includes(prev) ? prev : defaultId || itemIds[0]));
-
-    const visibleMap = new Map();
-
-    const pickActive = () => {
-      if (visibleMap.size === 0) return;
-      const triggerY = window.innerHeight * (2 / 3);
-      let crossedId = null;
-      let crossedTop = -Infinity;
-      let firstId = null;
-      let firstTop = Infinity;
-
-      for (const [id, el] of visibleMap.entries()) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < firstTop) {
-          firstTop = rect.top;
-          firstId = id;
-        }
-        // Pick the latest card whose top has crossed above the 2/3 viewport line
-        if (rect.top <= triggerY && rect.top > crossedTop) {
-          crossedTop = rect.top;
-          crossedId = id;
-        }
-      }
-
-      const nextId = crossedId || firstId;
-      if (nextId) setActiveId(nextId);
-    };
+    const visibleSet = new Set();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -62,16 +37,20 @@ export function useActiveScrollCard(itemIds = [], defaultId = null, enabled = tr
           const id = entry.target.getAttribute('data-scroll-card-id');
           if (!id) continue;
           if (entry.isIntersecting) {
-            visibleMap.set(id, entry.target);
+            visibleSet.add(id);
           } else {
-            visibleMap.delete(id);
+            visibleSet.delete(id);
           }
         }
-        pickActive();
+        if (visibleSet.size > 0) {
+          setActiveIds(new Set(visibleSet));
+        } else {
+          setActiveIds(new Set(defaultId ? [defaultId] : []));
+        }
       },
       {
-        // Active zone spans from top down to 2/3 of viewport height (1/3 from bottom)
-        rootMargin: '0px 0px -33% 0px',
+        // Active zone spans the middle two quarters (25% to 75%) of the viewport
+        rootMargin: '-25% 0px -25% 0px',
         threshold: 0,
       }
     );
@@ -82,5 +61,16 @@ export function useActiveScrollCard(itemIds = [], defaultId = null, enabled = tr
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [listKey, defaultId, enabled]);
 
-  return activeId;
+  return activeIds;
+}
+
+/**
+ * Backwards-compatible single-ID helper returning the first active card ID.
+ */
+export function useActiveScrollCard(itemIds = [], defaultId = null, enabled = true) {
+  const activeIds = useActiveScrollCards(itemIds, defaultId, enabled);
+  for (const id of itemIds) {
+    if (activeIds.has(id)) return id;
+  }
+  return defaultId;
 }

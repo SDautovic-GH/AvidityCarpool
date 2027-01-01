@@ -8,7 +8,7 @@ import {
   signOut,
 } from './firebase';
 import { useCarpoolData } from './hooks/useCarpoolData';
-import { useActiveScrollCard } from './hooks/useActiveScrollCard';
+import { useActiveScrollCards } from './hooks/useActiveScrollCard';
 import AuthScreen from './components/AuthScreen';
 import PracticeCard from './components/PracticeCard';
 import PracticeQuickScan from './components/PracticeQuickScan';
@@ -531,7 +531,7 @@ export default function App() {
     [practices, todayIso]
   );
 
-  const activePracticeCardId = useActiveScrollCard(
+  const activePracticeCardIds = useActiveScrollCards(
     visiblePractices.map((p) => p.id),
     firstUpcomingId || visiblePractices[0]?.id || null,
     (tab === 'all' || tab === 'my-drives') && viewMode === 'cards'
@@ -1258,7 +1258,7 @@ export default function App() {
                   key={practice.id}
                   practice={practice}
                   isFirstUpcoming={practice.id === firstUpcomingId}
-                  isActiveCard={practice.id === activePracticeCardId}
+                  isActiveCard={activePracticeCardIds.has(practice.id)}
                   isPast={practice.isoDate < todayIso}
                   players={carpoolPlayers}
                   allPlayers={players}

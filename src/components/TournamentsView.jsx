@@ -6,7 +6,7 @@ import ConfirmModal from './ConfirmModal';
 import { exportTournamentIcs } from '../utils/calendar';
 import { getMapUrl } from '../utils/maps';
 import { DEFAULT_2627_TOURNAMENTS } from '../utils/schedule';
-import { useActiveScrollCard } from '../hooks/useActiveScrollCard';
+import { useActiveScrollCards } from '../hooks/useActiveScrollCard';
 
 const EMPTY_FORM = {
   existingId: null,
@@ -34,7 +34,7 @@ export default function TournamentsView({
   const now = new Date();
   const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
   const nextId = tournaments.find((t) => (t.sortDate || '') >= todayIso)?.id || null;
-  const activeTournamentId = useActiveScrollCard(
+  const activeTournamentIds = useActiveScrollCards(
     tournaments.map((t) => t.id),
     nextId || tournaments[0]?.id || null,
     tournaments.length > 0
@@ -127,7 +127,7 @@ export default function TournamentsView({
             const [monthPart, ...restParts] = (t.dateLabel || '').split(' ');
             const dayPart = restParts.join(' ');
             const isNext = t.id === nextId;
-            const isActiveCard = t.id === activeTournamentId;
+            const isActiveCard = activeTournamentIds.has(t.id);
             const isPast = Boolean(t.sortDate && t.sortDate < todayIso);
 
             return (
