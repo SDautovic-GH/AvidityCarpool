@@ -1496,15 +1496,7 @@ export default function App() {
             className="sm:hidden fixed inset-x-0 bottom-0 z-40 px-4 pb-[max(8px,calc(env(safe-area-inset-bottom)-10px))] pointer-events-none flex justify-center"
           >
             <div
-              style={{
-                background: 'rgba(20, 26, 42, 0.72)',
-                border: '0.5px solid rgba(255, 255, 255, 0.22)',
-                boxShadow:
-                  '0 10px 32px rgba(0, 0, 0, 0.55), inset 0 0.5px 0 0 rgba(255, 255, 255, 0.16)',
-                WebkitBackdropFilter: 'blur(24px) saturate(180%) brightness(1.06)',
-                backdropFilter: 'blur(24px) saturate(180%) brightness(1.06)',
-              }}
-              className="pointer-events-auto flex items-center justify-between gap-1 h-[46px] w-full max-w-[320px] px-1 py-[3px] rounded-full"
+              className="bottom-nav-pill pointer-events-auto flex items-center justify-between gap-1 h-[46px] w-full max-w-[320px] px-1 py-[3px] rounded-full"
             >
               {mobileTabs.map(({ id, label, Icon, badge, badgeBg }) => {
                 const active = tab === id;
@@ -1522,24 +1514,13 @@ export default function App() {
                     title={label}
                     aria-label={label}
                     aria-current={active ? 'page' : undefined}
-                    style={
-                      active
-                        ? {
-                            background: 'rgba(59, 130, 246, 0.20)',
-                            border: '0.5px solid rgba(96, 165, 250, 0.35)',
-                            boxShadow: 'inset 0 0.5px 0 rgba(255, 255, 255, 0.12)',
-                          }
-                        : undefined
-                    }
-                    className={`flex-1 min-w-0 h-full rounded-full flex items-center justify-center transition active:scale-95 ${
-                      active ? 'text-blue-400' : 'text-white/90 hover:text-white'
-                    }`}
+                    className="bottom-nav-item flex-1 min-w-0 h-full rounded-full flex items-center justify-center transition active:scale-95"
                   >
                     <span className="relative inline-flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                       {badge > 0 && (
                         <span
-                          className={`absolute -top-[5px] -right-[8px] px-1 min-w-[15px] h-[15px] rounded-full text-[9px] font-bold leading-[15px] text-center tabular-nums ring-[1.5px] ring-[#121214]/95 ${badgeBg}`}
+                          className={`bottom-nav-badge absolute -top-[5px] -right-[8px] px-1 min-w-[15px] h-[15px] rounded-full text-[9px] font-bold leading-[15px] text-center tabular-nums ${badgeBg}`}
                         >
                           {badge}
                         </span>
