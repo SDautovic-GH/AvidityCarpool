@@ -38,7 +38,7 @@ export const VIEW_OPTIONS = [
 ];
 
 export const ZOOM_MIN = 100;
-export const ZOOM_MAX = 150;
+export const ZOOM_MAX = 160;
 export const ZOOM_STEP = 5;
 
 function PillSelectRow({ label, hint, value, onChange, options, ariaLabel }) {
